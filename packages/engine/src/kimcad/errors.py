@@ -29,3 +29,20 @@ class ToolMissingError(RuntimeError):
             f"Run `python scripts/fetch_tools.py` to download it, "
             f"or point binaries.{tool.lower()} in config/local.yaml at your own copy."
         )
+
+
+class TemplateResolutionError(RuntimeError):
+    """A plan asks a template family for a part that cannot be built as declared.
+
+    Raised by the value resolver before any geometry exists, so an impossible request is
+    REFUSED with an actionable sentence instead of being silently clamped into a different
+    part. The pipeline turns it into a clarification (the user can change the number), never
+    a traceback and never a build.
+
+    The first case is a feature that does not fit its own envelope: a 50 mm bore in a 50 mm
+    plate used to be gap-clamped to 49 mm and built; it is now refused, because the 49 mm
+    part is not what was asked for and leaves a wall the family itself considers illegal.
+    """
+
+    def __init__(self, message: str):
+        super().__init__(message)

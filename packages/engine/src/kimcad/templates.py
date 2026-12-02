@@ -33,6 +33,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from kimcad.errors import TemplateResolutionError
 from kimcad.ir import DesignPlan
 
 
@@ -85,6 +86,13 @@ class ParamSpec(BaseModel):
     generic ``name=value``). ``dim_keys`` are the :class:`~kimcad.ir.DesignPlan`
     ``dimensions`` keys this parameter is derived from, tried in order; ``bbox_axis`` is
     the fallback onto the plan's ``bounding_box_mm`` when no named dimension matches.
+
+    ``prompt_anchors`` narrows the words the PROMPT BINDER treats as this parameter's name,
+    separately from ``dim_keys`` (which stay the plan-side contract). It exists because a
+    dimension key can be a perfectly good plan key and a bad prose anchor: a plate's own
+    "50 mm diameter" is its width, not its bore, so ``pierced_mount_pad.hole_d`` carries
+    ``diameter`` as a dim_key but anchors in prose only on explicit cavity words. When
+    ``None``, the anchors are derived from ``dim_keys`` (the pre-existing behaviour).
     """
 
     model_config = ConfigDict(frozen=True)
@@ -99,6 +107,7 @@ class ParamSpec(BaseModel):
     integer: bool = False
     dim_keys: tuple[str, ...] = ()
     bbox_axis: int | None = None
+    prompt_anchors: tuple[str, ...] | None = None
 
 
 class BBoxTerm(BaseModel):
@@ -141,6 +150,11 @@ class TemplateFamily(BaseModel):
     # sized to a generic insert). The tier is INERT to the Printability Gate — every family,
     # whatever its label, is render-verified against its analytic bbox identically.
     tier: Literal["benchmarked", "baseline"] = "benchmarked"
+    # How many SEPARATE solids the module is designed to emit (1 unless it ships a set: a box
+    # plus its lid, a cleat pair). The pipeline's stray-body guard compares the rendered body
+    # count with this, so genuine two-piece families are not mistaken for a part that broke
+    # apart. A module that emits more than one solid MUST declare it here.
+    parts: int = Field(default=1, ge=1)
 
     def _resolve(self, ref: str, values: dict[str, float]) -> float:
         if ref in values:
@@ -244,24 +258,118 @@ def _apply_gaps(family: TemplateFamily, values: dict[str, float]) -> dict[str, f
     return values
 
 
-def _finalize(family: TemplateFamily, raw: dict[str, float]) -> dict[str, float]:
+def _finalize(
+    family: TemplateFamily,
+    raw: dict[str, float],
+    *,
+    refuse_impossible_fit: bool = False,
+    sourced: set[str] | None = None,
+) -> dict[str, float]:
     """The shared value tail for both entry points: per parameter, coerce the raw value to a
     finite number (non-numeric/NaN/inf → the family default), clamp it into the parameter's
     range, back-fill any missing key with its default, drop unknown keys, then honor the
     ordering constraints. The single guarantee that only finite, in-range, geometrically-valid
-    numbers reach :func:`emit_scad`."""
+    numbers reach :func:`emit_scad`.
+
+    ``refuse_impossible_fit`` is set on the PLAN-RESOLUTION path only: when a requested feature
+    is at or past the size of the dimension it must fit inside, the resolution is refused
+    (:class:`~kimcad.errors.TemplateResolutionError`) instead of gap-clamped into a different
+    part. ``sourced`` names the params whose value the user actually stated (plan key, bounding
+    box, typed feature): only those are refused. A DEFAULT that no longer fits the user's stated
+    envelope is still clamped — refusing there would reject a legal request for a smaller part
+    because of a size it never asked for. The slider path (``clamp_values``) always clamps: a
+    drag is an explicit edit of a legal range, not a statement of intent that can be
+    contradicted."""
     out: dict[str, float] = {}
     for p in family.params:
         out[p.name] = _clamp(_coerce_finite(raw.get(p.name, p.default), p.default), p.min, p.max)
+    if refuse_impossible_fit:
+        _refuse_impossible_fits(family, out, sourced or set())
     return _apply_gaps(family, out)
 
 
+def _refuse_impossible_fits(
+    family: TemplateFamily, values: dict[str, float], sourced: set[str]
+) -> None:
+    """Raise when a STATED bore is at least as large as the dimension it must sit inside — e.g. a
+    bore as wide as the plate. That is not a value to clamp: the part would be cut in two, or
+    leave a zero-thickness wall. Values that merely violate the family's wall margin (between
+    ``coef*large - gap`` and ``coef*large``) still clamp, because they fit.
+
+    Two deliberate narrowings. (a) Only a param the user stated is refused: an out-of-the-box
+    default that no longer fits a smaller requested envelope is clamped, so "a 24 mm pot" still
+    builds. (b) Only bore-like params (dim keys naming a hole/bore) are refused: the same gap
+    mechanism also expresses "this margin must stay under that fraction of the part" for walls,
+    insets and cavities, where hitting the ceiling is a normal clamp. Only the resolution path
+    calls this; a live-slider value is range-edited in the UI."""
+    spec = {p.name: p for p in family.params}
+    bores = {p.name for p in family.params if _is_bore_param(p)}
+    for small, large, gap, coef in family.gaps:
+        if small not in bores or small not in sourced:
+            continue
+        if small not in values or large not in values or coef <= 0:
+            continue
+        limit = coef * values[large]
+        if values[small] >= limit:
+            small_p, large_p = spec[small], spec[large]
+            # coef 1.0 means "the bore is as big as the part": literally cut apart. A smaller
+            # coefficient is a design margin (a wall, a seating allowance); say so, because the
+            # part is not severed — the stated value simply exceeds what this family allows.
+            why = (
+                "it would cut the part apart or leave no wall"
+                if coef >= 1.0
+                else f"this design allows at most {limit:g} mm there"
+            )
+            raise TemplateResolutionError(
+                f"The {small_p.label.lower()} of {values[small]:g} mm cannot fit inside the "
+                f"{large_p.label.lower()} of {values[large]:g} mm: {why}. Ask for a smaller "
+                f"{small_p.label.lower()}, or make the part larger."
+            )
+
+
+def _feature_bore_diameter(plan: DesignPlan) -> float | None:
+    """The diameter a typed hole/bore feature commits to, when the plan carries exactly one
+    such value. ``None`` when there is no feature, no diameter, or several different
+    diameters (ambiguous — the plan keys and the family default stay in charge)."""
+    diameters = {
+        float(f.diameter_mm)
+        for f in plan.features
+        if f.diameter_mm is not None
+        and str(getattr(f.type, "value", f.type)) in {"hole", "bore"}
+    }
+    return next(iter(diameters)) if len(diameters) == 1 else None
+
+
+def _is_bore_param(p: ParamSpec) -> bool:
+    """Whether this parameter names a HOLE/BORE, by DIM KEY words rather than by name, so a
+    family that calls it ``hole_d`` and one that calls it ``id`` (with ``bore`` among its keys)
+    both qualify while a width, wall or inset never does. Used for two decisions only: which
+    param a typed bore feature may supply, and which gap rule must refuse rather than clamp."""
+    words = {w for k in p.dim_keys for w in re.findall(r"[a-z]+", k.lower())}
+    return bool(words & {"hole", "bore"})
+
+
+def _bore_params(family: TemplateFamily) -> list[ParamSpec]:
+    """The family params a typed bore diameter can describe (see :func:`_is_bore_param`)."""
+    return [p for p in family.params if _is_bore_param(p)]
+
+
 def derive_values(family: TemplateFamily, plan: DesignPlan) -> dict[str, float]:
-    """Map a plan onto the family's parameters: prefer a named ``dimensions`` key, fall
-    back to the matching ``bounding_box_mm`` axis, then the family default — and clamp
-    every result into the parameter's range (and honor ordering constraints) so a wild or
-    non-finite model number can't escape the slider bounds."""
+    """Map a plan onto the family's parameters. Precedence, highest first:
+
+    1. a named ``dimensions`` key (which by this point includes anything the prompt binder
+       bound, so an explicitly stated size beats a guessed one);
+    2. the matching ``bounding_box_mm`` axis;
+    3. a typed bore feature's ``diameter_mm`` — the planner often records "central hole
+       diameter of 5mm" as a Feature and leaves ``dimensions`` without a bore key, and that
+       typed intent must not lose to the family default (the 5 mm request built at 8 mm);
+    4. the family default.
+
+    Every result is clamped into the parameter's range and ordering constraints. A request
+    whose feature cannot fit its own envelope is refused rather than clamped
+    (:func:`_refuse_impossible_fits`)."""
     raw: dict[str, float] = {}
+    sourced: set[str] = set()
     for p in family.params:
         value: float | None = None
         for key in p.dim_keys:
@@ -272,7 +380,14 @@ def derive_values(family: TemplateFamily, plan: DesignPlan) -> dict[str, float]:
             value = plan.bounding_box_mm[p.bbox_axis]
         if value is not None:  # else _finalize back-fills the family default
             raw[p.name] = value
-    return _finalize(family, raw)
+            sourced.add(p.name)
+    typed_bore = _feature_bore_diameter(plan)
+    if typed_bore is not None:
+        candidates = [p for p in _bore_params(family) if p.name not in sourced]
+        if len(candidates) == 1:
+            raw[candidates[0].name] = typed_bore
+            sourced.add(candidates[0].name)
+    return _finalize(family, raw, refuse_impossible_fit=True, sourced=sourced)
 
 
 # QA-GG-002 (gauntletgate): generic filler words that must NOT act as a dimension anchor.
@@ -282,13 +397,33 @@ _MM_UNITS = frozenset({"mm", "millimeter", "millimeters", "millimetre", "millime
 
 def _anchor_words(p: ParamSpec) -> set[str]:
     """The whole-words that, when they sit next to an explicit ``<N> mm`` in the prompt, identify
-    this param — derived from its ``dim_keys`` (the canonical DIMENSION names: "cable_d",
-    "diameter", "width", …). Deliberately NOT the label: a label like "Clip width" carries the
-    OBJECT noun ("clip"), which would false-anchor an unrelated number ("8 mm cable clip")."""
+    this param — derived from ``prompt_anchors`` when a family narrows them, else from its
+    ``dim_keys`` (the canonical DIMENSION names: "cable_d", "diameter", "width", …).
+    Deliberately NOT the label: a label like "Clip width" carries the OBJECT noun ("clip"),
+    which would false-anchor an unrelated number ("8 mm cable clip")."""
+    keys = p.prompt_anchors if p.prompt_anchors is not None else p.dim_keys
     words: set[str] = set()
-    for k in p.dim_keys:
+    for k in keys:
         words.update(re.findall(r"[a-z]+", k.lower()))
     return {w for w in words if len(w) >= 3 and w not in _ANCHOR_STOPWORDS}
+
+
+# Canonical cavity phrases, collapsed BEFORE tokenizing so a two-word hole description keeps
+# anchoring after "diameter" stops being a prose anchor on its own ("5 mm diameter hole" and
+# "hole diameter of 5 mm" both still bind; "50 mm diameter plate" no longer does).
+_HOLE_PHRASES = (
+    ("hole diameter", "hole"),
+    ("bore diameter", "bore"),
+    ("diameter hole", "hole"),
+    ("diameter bore", "bore"),
+)
+
+
+def _canonical_hole_phrases(prompt: str) -> str:
+    lowered = prompt.lower()
+    for phrase, word in _HOLE_PHRASES:
+        lowered = lowered.replace(phrase, word)
+    return lowered
 
 
 def bind_prompt_dimensions(prompt: str, family: TemplateFamily, plan: DesignPlan) -> list[str]:
@@ -300,7 +435,7 @@ def bind_prompt_dimensions(prompt: str, family: TemplateFamily, plan: DesignPlan
     in range. An unanchored or ambiguous number ("80 x 60 x 40 mm box", "90 mm across") is left to
     the existing plan/bbox path. Mutates ``plan.dimensions`` in place; returns notes for the record.
     """
-    tokens = re.findall(r"[a-z]+|\d+(?:\.\d+)?", prompt.lower())
+    tokens = re.findall(r"[a-z]+|\d+(?:\.\d+)?", _canonical_hole_phrases(prompt))
     numbers: list[tuple[int, float]] = [
         (i, float(tok))
         for i, tok in enumerate(tokens)
@@ -1695,6 +1830,7 @@ def _build_default_families() -> tuple[TemplateFamily, ...]:
         name="gift_box_lid",
         summary="A telescoping two-part gift box printed side by side: a tray base and an overlapping shoulder lid.",
         tier="baseline",
+        parts=2,  # tray + lid, printed side by side (disjoint solids by design)
         object_types=("gift box lid", "gift box", "telescoping box", "two part box",
                       "shoulder lid box", "lidded gift box", "keepsake box lid"),
         library_file="dishes.scad",
@@ -2251,6 +2387,7 @@ def _build_default_families() -> tuple[TemplateFamily, ...]:
         name="art_french_cleat_pair",
         summary="A matched pair of interlocking 45-degree wall cleats (wall half + art half), printed side by side, to hang and self-level a piece.",
         tier="baseline",
+        parts=2,  # wall half + art half, printed side by side (disjoint solids by design)
         object_types=(
             "french cleat pair", "art french cleat", "interlocking wall cleat",
             "picture french cleat", "45 degree wall cleat", "art hanging cleat pair",
@@ -2452,7 +2589,12 @@ def _build_default_families() -> tuple[TemplateFamily, ...]:
             ParamSpec(name="height", label="Height", default=6.0, min=2.0, max=60.0, step=1.0,
                       dim_keys=("height", "thickness"), bbox_axis=2),
             ParamSpec(name="hole_d", label="Hole diameter", default=8.0, min=2.0, max=80.0, step=0.5,
-                      dim_keys=("hole_d", "hole_diameter", "bore", "diameter")),
+                      dim_keys=("hole_d", "hole_diameter", "bore", "diameter"),
+                      # Prose anchors are CAVITY words only. "diameter" stays a valid plan key
+                      # (a planner may emit {"diameter": 5}), but in prose it also describes the
+                      # plate itself, and "a 50 mm diameter plate with a 5 mm bore" must bind 5,
+                      # not claim 50 for the bore and build a 49 mm hole.
+                      prompt_anchors=("hole", "bore")),
         ),
         bbox_x=(BBoxTerm(ref="width"),),
         bbox_y=(BBoxTerm(ref="depth"),),
@@ -2646,6 +2788,7 @@ def _build_default_families() -> tuple[TemplateFamily, ...]:
         name="snap_fit_box",
         summary="A two-part friction/snap-fit box: an open-top walled base plus a mating lid that drops over the base rim, printed side by side along X.",
         tier="baseline",
+        parts=2,  # base + lid, printed side by side (disjoint solids by design)
         # Trims: "snap-fit box" normalizes to "snap fit box" (self-dup, dropped); "lidded box"
         # -> hinged_lid_box; "two part box" -> gift_box_lid. So every normalized alias is owned
         # by exactly one family. "box with lid" is the common typed phrase and is unowned, so the
@@ -2678,6 +2821,7 @@ def _build_default_families() -> tuple[TemplateFamily, ...]:
         name="hinged_lid_box",
         summary="A small parts/tackle box: an open-top base and a separate press-on lid with a downward inner lip that seats inside the base rim, printed side by side.",
         tier="baseline",
+        parts=2,  # base + lid, printed side by side (disjoint solids by design)
         # "lidded box" claimed here (trimmed from snap_fit_box) so each normalized alias has one owner.
         object_types=(
             "hinged lid box", "press-on lid box", "tackle box", "parts box with lid",

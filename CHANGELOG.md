@@ -13,6 +13,14 @@ exists to fix what that review found. **It is not finished — see "Known open" 
 
 ### Fixed
 
+- **A stated bore was replaced by the plate's own width.** "A 50 x 50 mm plate with a 5 mm bore"
+  built a plate with a 49 mm hole: the prompt binder let the plate's 50 mm diameter claim the
+  bore, and a bore the planner recorded as a typed feature was ignored (5 mm asked, 8 mm built).
+  The bore now comes from a named dimension, then the bounding box, then a typed hole/bore
+  feature, then the family default — and a bore that cannot fit its part is refused with a
+  sentence instead of being clamped into a different part. A 60 mm bore in a 50 mm plate used to
+  split it into four bodies with only a warning; it is now a clarification, and a template render
+  that comes apart is a failure rather than a part.
 - **The app showed error codes instead of English.** When the engine replied without a report,
   the UI rendered the literal text `model_unavailable` or `clarification_needed` instead of the
   sentence the engine had actually sent — and the engine's clarifying question was read by no
