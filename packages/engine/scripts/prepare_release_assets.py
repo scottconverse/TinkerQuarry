@@ -14,7 +14,7 @@ Engine release (historical default — engine version from pyproject, unsigned):
 
 Signed product release (what the desktop installer uses):
     python scripts/prepare_release_assets.py <installer.exe> \\
-        --version 1.5.2 --tag v1.5.2 --engine-version 0.9.4 --signed \\
+        --version 1.5.2 --tag v1.5.2 --engine-version 0.9.5 --signed \\
         --release-gate "Local: pnpm test:release passed on <commit>"
 
 Attach all three (artifact + both attestation files) to the GitHub release.

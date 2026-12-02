@@ -7,7 +7,7 @@ manufacturing constraints, slices it, and prepares the output for download or pr
 private by default: no account, no telemetry, no cloud model unless you explicitly configure one.
 
 [![Release](https://img.shields.io/badge/release-latest-2563eb)](https://github.com/scottconverse/TinkerQuarry/releases/latest)
-[![Engine](https://img.shields.io/badge/engine-0.9.4-16a34a)](packages/engine/pyproject.toml)
+[![Engine](https://img.shields.io/badge/engine-0.9.5-16a34a)](packages/engine/pyproject.toml)
 [![License](https://img.shields.io/badge/license-GPL--2.0--only-1d7a4e)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20beta-0078D6)](docs/USER-MANUAL.md)
 [![Gate](https://img.shields.io/badge/gate-v1.5.2%20current-15803d)](docs/STATUS.md)
@@ -30,7 +30,7 @@ CAD for formal drawings, or safety-critical design validation.
 
 ## What Is In TinkerQuarry
 
-The current release is **TinkerQuarry v1.5.2** with **KimCad engine 0.9.4**. It supersedes v1.5.1,
+The current release is **TinkerQuarry v1.5.2** with **KimCad engine 0.9.5**. It supersedes v1.5.1,
 which shipped as an unsigned beta; v1.5.0 was published, failed its gate, and remains withdrawn to
 pre-release (see [docs/STATUS.md](docs/STATUS.md)). The package versions intentionally differ because
 the desktop product, internal engine, share web surface, and shared helpers are separately versioned

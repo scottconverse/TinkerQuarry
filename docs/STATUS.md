@@ -4,7 +4,7 @@
 **Product release:** **v1.5.2 is the current release**, superseding v1.5.1. v1.5.1 shipped as an
 unsigned beta on 2026-07-23; v1.5.2's installer is code-signed with Azure Trusted Signing. v1.5.0 was
 published, failed its gate, and remains withdrawn to pre-release.
-**Engine:** KimCad 0.9.4
+**Engine:** KimCad 0.9.5
 **Current gate:** the v1.5.2 evidence below is the local full release-gate run on the tagged commit.
 The GitHub Actions release gate could not run for this release because no self-hosted runner is
 registered; that gap is disclosed on the release page.
@@ -42,8 +42,8 @@ intended behavior.
 | Rust/Tauri tests | Passed | `pnpm test:rust` in the v1.5.2 gate |
 | Rust dependency audit | Passed with scoped upstream exception | `pnpm test:rust:audit` ignores only `RUSTSEC-2026-0194` and `RUSTSEC-2026-0195`, both from the currently latest `plist -> quick-xml` dependency path |
 | Native release build | Passed | `scripts\native-release.cmd` built `TinkerQuarry_1.5.2_x64-setup.exe` |
-| Tauri runtime smoke | Passed | `pnpm test:e2e:tauri` against a fresh isolated profile: engine health `0.9.4`, OpenSCAD + OrcaSlicer present |
-| Installed NSIS smoke | Passed | `pnpm test:e2e:tauri:installed`: installs the built setup.exe into a temp dir and drives the native build/slice/send workflow; engine health `0.9.4` |
+| Tauri runtime smoke | Passed | `pnpm test:e2e:tauri` against a fresh isolated profile: engine health `0.9.5`, OpenSCAD + OrcaSlicer present |
+| Installed NSIS smoke | Passed | `pnpm test:e2e:tauri:installed`: installs the built setup.exe into a temp dir and drives the native build/slice/send workflow; engine health `0.9.5` |
 
 Each release's installer, its SHA-256 (`SHA256SUMS.txt`), and its release manifest live on that
 release's own page; the manifest pins the exact commit the artifacts were built from. Start from
@@ -96,7 +96,7 @@ Known limits:
 | `apps/ui/package.json` | 1.5.2 |
 | `apps/ui/src-tauri/tauri.conf.json` | 1.5.2 |
 | `apps/ui/src-tauri/Cargo.toml` | 1.5.2 |
-| KimCad engine | 0.9.4 |
+| KimCad engine | 0.9.5 |
 | `apps/web` | 0.6.0 |
 | `packages/shared` | 0.4.0 |
 

@@ -7,10 +7,11 @@ uses separate version numbers for the product, engine, share web app, and shared
 
 ## [1.5.2] - 2026-12-02
 
-A correctness release for the plate and bore templates, plus the installer licence payload and
-the release-proof hardening that landed after v1.5.1. It ships the same KimCad engine 0.9.4 as
-v1.5.1. The SolidCraft adapter prototype is not part of this release: it is off by default and is
-not bundled in the installer.
+A correctness release for the plate, bore, and ornament-cap templates, plus the installer licence
+payload and the release-proof hardening that landed after v1.5.1. It ships **KimCad engine 0.9.5**;
+the engine delta from v1.5.1 is the connected-part rule and the ornament-cap fix below. The
+SolidCraft adapter prototype is not part of this release: it is off by default and is not bundled
+in the installer.
 
 ### Fixed
 
@@ -33,6 +34,10 @@ not bundled in the installer.
 - **A template that came apart was shipped as a part.** A 60 mm bore in a 50 mm plate split it
   into four separate bodies with only a warning. A template render whose result is not a single
   connected part is now a failure instead of an output, and the impossible fit is a clarification.
+- **The ornament cap's hang loop was a separate, floating ring.** The loop's bottom arc met the
+  cap crown at a single tangent point — no shared volume — so the renderer produced two bodies,
+  and the connected-part rule above then refused the part. A small connector now fuses the loop to
+  the crown; the declared 22 × 22 × 26 mm envelope is unchanged.
 
 ### Changed
 

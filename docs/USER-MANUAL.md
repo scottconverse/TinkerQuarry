@@ -1,7 +1,7 @@
 # TinkerQuarry User Manual
 
 **Product:** TinkerQuarry v1.5.2 Windows beta
-**Engine:** KimCad 0.9.4
+**Engine:** KimCad 0.9.5
 **Last updated:** 2026-12-02
 **License:** GPL-2.0-only
 
@@ -270,7 +270,7 @@ twins.
 | `apps/ui` | 1.5.2 | React/Tauri Studio package |
 | Tauri config | 1.5.2 | Native Windows app metadata |
 | Tauri Rust package | 1.5.2 | Native shell crate metadata |
-| KimCad engine | 0.9.4 | Internal Python engine and `/api/health` version |
+| KimCad engine | 0.9.5 | Internal Python engine and `/api/health` version |
 | `apps/web` | 0.6.0 | Optional share web surface |
 | `packages/shared` | 0.4.0 | Shared TypeScript helpers |
 | OpenSCAD | 2026.03.16 | Bundled Windows snapshot, Manifold default |
@@ -278,7 +278,7 @@ twins.
 
 These numbers are intentionally not collapsed into one version. The current release is **v1.5.2**
 (it supersedes v1.5.1; v1.5.0 was published, failed its gate, and remains withdrawn to
-pre-release). The engine reports 0.9.4.
+pre-release). The engine reports 0.9.5.
 
 ## Repository Layout
 
@@ -487,7 +487,7 @@ Current-tree gate evidence:
 - UI, engine (full pytest with `--strict-no-skips`), web, and Rust/Tauri unit suites: all green
   in the v1.5.2 local release gate (exact counts are in the release record — not pinned here, so
   they can't go stale).
-- `scripts\native-release.cmd`: passed (native tauri-CLI NSIS rebuild + runtime smoke, engine 0.9.4
+- `scripts\native-release.cmd`: passed (native tauri-CLI NSIS rebuild + runtime smoke, engine 0.9.5
   health `ok`).
 - `pnpm test:e2e:tauri`: passed against the release executable.
 - `pnpm test:e2e:tauri:installed`: passed against the installed NSIS copy.

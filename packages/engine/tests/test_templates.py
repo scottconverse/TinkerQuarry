@@ -571,6 +571,39 @@ def test_family_renders_watertight_with_its_declared_bbox(name):
 
 @pytest.mark.real_tool
 @pytest.mark.skipif(not _binary_present(), reason="OpenSCAD binary not fetched")
+def test_ornament_cap_renders_as_one_connected_body():
+    """The ornament cap's hang loop sits on the cap crown; before the fix its bottom arc was
+    exactly TANGENT to the top face, a single contact point with zero overlap, so OpenSCAD
+    emitted the ring as a second, floating body (a part that falls off the cap). The
+    connected-part rule from #37 exposed it. Pin one body, and pin the declared envelope so a
+    future connector cannot inflate the part."""
+    from kimcad.openscad_runner import render_scad
+    from kimcad.validation import load_mesh, validate_mesh
+
+    fam = default_registry().family("ornament_cap")
+    values = clamp_values(fam, {})
+    scad = emit_scad(fam, values)
+    expected = fam.expected_bbox(values)
+    cfg = Config.load()
+    with tempfile.TemporaryDirectory() as td:
+        r = render_scad(
+            scad,
+            binary=cfg.binary_path("openscad"),
+            out_dir=Path(td),
+            basename="t",
+            output_format=cfg.default_output_format(),
+            timeout_s=cfg.limit("openscad_timeout_simple_s"),
+            max_output_bytes=cfg.limit("max_output_bytes"),
+        )
+        _mesh, report = validate_mesh(load_mesh(r.output_path))
+    assert report.n_bodies == 1, f"expected one connected body, got {report.n_bodies}"
+    assert report.watertight
+    for axis, got, exp in zip("XYZ", report.bounding_box_mm, expected):
+        assert abs(got - exp) <= 0.01, f"ornament_cap {axis}: got {got:.4f}, declared {exp:.4f}"
+
+
+@pytest.mark.real_tool
+@pytest.mark.skipif(not _binary_present(), reason="OpenSCAD binary not fetched")
 def test_wall_hook_bbox_is_exact_at_the_plate_height_minimum():
     """ENG-501: at the plate_h slider minimum the module's arm floor used to lift the true Z top
     2 mm above the analytic plate_h, failing the gate at that one slider end. With the min raised
