@@ -1,4 +1,4 @@
-"""Thin SolidCraft adapter prototype (TASK-17) — behind a flag, one family only.
+"""Thin SolidCraft adapter prototype (TASK-17, corrected after the TASK-19 real-engine check).
 
 SolidCraft is an out-of-process third-party geometry engine, so this module follows the
 PrintProof3D shape: a configured binary, an explicit argv, a scrubbed environment, a timeout,
@@ -12,19 +12,41 @@ VERSION PIN (decided 2026-12-02, recorded here and in docs/solidcraft-adapter.md
 
     SolidCraft 0.52.0, commit 4ae1032c, design format solidcraft/75.
 
-Reasons: every measured benchmark figure was produced on 0.52.0; 0.53.0 changes geometry
-behaviour that has not been measured; and 0.52.0 does not refuse a format-76 document — it
-warns on stderr and continues. Migration to 0.53.0 is conditional on re-running the benchmark
-there. The pin values live in :data:`PIN` and nowhere else.
+The commit is provenance, not enforcement: ``solidcraft-cli --version`` prints the version and
+no commit, so the adapter can only enforce the version and the design format. The commit names
+the benchmarked build; TASK-19 matched the installed binary's sha256 to the benchmark manifest.
+
+Reasons for the pin: every measured benchmark figure was produced on 0.52.0; 0.53.0 changes
+geometry behaviour that has not been measured; and 0.52.0 does not refuse a format-76 document,
+it warns on stderr and continues. Migration to 0.53.0 is conditional on re-running the
+benchmark there. The pin values live in :data:`PIN` and nowhere else.
 
 Two gates, because a clean exit is not validation:
 
 * :func:`check_document_format` refuses any document whose design format is not exactly
   ``solidcraft/75``. This is the gate 0.52.0 does not perform itself.
-* :func:`check_build_result` refuses a mesh with more than the expected number of bodies, or a
-  volume implausible against the template's analytic envelope. A 60 mm bore in a 50 mm plate
-  exits 0 with no warnings and returns four disconnected bodies (1,227 mm³ against a 25,000 mm³
-  envelope); neither the exit status nor the warning stream reports anything wrong.
+* :func:`check_build_result` refuses a mesh with more or fewer bodies than the family declares,
+  or a volume implausible against the template's analytic envelope.
+
+**The result gate is defence in depth, not the production path's first line.** The production
+plan -> match route cannot produce the motivating failure: asking for a 60 mm bore in a 50 mm
+plate raises ``TemplateResolutionError`` in template matching before the engine is ever called.
+The gate was proven on the archived promoted observation ``observations-bore-60mm/plate60.sc``
+(0.52.0, format 75) and on an explicitly constructed ``TemplateMatch``: engine exit 0, empty
+stderr, four disconnected bodies, 1,227.22 mm3 B-rep (4.9% of the 25,000 mm3 envelope). Body
+count is the arm that fires first; the 5% volume floor sits below that 4.9% failure so it backs
+the body check without shadowing it. The gate still catches a severed result from any route
+that reaches the adapter with a match the resolver did not produce (a hand-built match, direct
+parameter editing later, or an external document).
+
+Every volume or body-count claim is chord-bound: the STL is meshed at :data:`STL_CHORD_MM`
+(0.05 mm, the benchmark's chord) and every refusal records the chord and the engine output it
+was produced from.
+
+The saved document is **cache-free**, matching the benchmark's cache-free artifact (its
+``document.json`` is identical apart from the document name) rather than a ~35 KB cached
+container: the build writes a working document, then ``exec ... file.save_as`` with
+``{"cache": false}`` rewrites the container the adapter keeps and gates.
 
 The prototype adapts exactly one family, ``pierced_mount_pad`` (the plate), and is enabled by
 ``solidcraft.enabled`` in config, which defaults to ``false``.
@@ -54,6 +76,11 @@ SOLIDCRAFT_COMMIT = "4ae1032cb75d15c45d07621107834ada04294aa7"
 SOLIDCRAFT_DESIGN_FORMAT = "solidcraft/75"
 SOLIDCRAFT_CONTAINER_FORMAT = "solidcraft-container/1"
 
+# The STL chord, in mm. Every measured figure in the benchmark evidence was meshed at 0.05 mm,
+# and a volume or body-count claim is only meaningful together with the chord it was meshed at,
+# so the adapter sets it explicitly and records it in every refusal.
+STL_CHORD_MM = 0.05
+
 # The one family this prototype adapts. A second family is a deliberate change to the pin
 # review, not a config knob: every family needs its parameter map proven against the document
 # format before it can be added.
@@ -73,10 +100,10 @@ DEFAULT_TIMEOUT_S = 120.0
 
 # Volume plausibility against the template's analytic envelope. A part can never exceed its
 # own bounding box; the small upper tolerance absorbs tessellation/repair noise. The lower
-# bound is deliberately loose (5%) so it cannot reject a legal thin plate — the tightest legal
-# pierced_mount_pad (170 x 170 x 2 mm, 169 mm bore) is still ~22% filled — while the documented
-# 60 mm-bore failure is 4.9%. Body count catches splits independently, so this lower bound is a
-# second, orthogonal check, not the only one.
+# bound is deliberately loose (5%) so it cannot reject a legal thin plate (the tightest legal
+# pierced_mount_pad, 170 x 170 x 2 mm, 169 mm bore, is still ~22% filled). The documented
+# 60 mm-bore failure measures 4.9%, so 5% backs up the body-count check without shadowing it;
+# body count is the primary detector because it does not depend on a tessellated volume.
 MIN_ENVELOPE_FILL = 0.05
 MAX_ENVELOPE_FILL = 1.01
 
@@ -106,7 +133,33 @@ class UnsupportedDesignFormat(SolidCraftError):
 
 
 class ImplausibleBuildResult(SolidCraftError):
-    """A clean SolidCraft run produced geometry the template cannot have asked for."""
+    """A clean SolidCraft run produced geometry the template cannot have asked for.
+
+    ``stdout`` and ``stderr`` keep the engine's output from the build, save, and export calls,
+    so a refusal is diagnosable rather than bare. ``chord_mm`` names the STL chord the mesh
+    was meshed at, because body-count and volume claims are only meaningful with it.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        stdout: str = "",
+        stderr: str = "",
+        chord_mm: float | None = None,
+    ):
+        self.stdout = stdout
+        self.stderr = stderr
+        self.chord_mm = chord_mm
+        detail = ""
+        if chord_mm is not None:
+            detail += f" The STL was meshed at chord {chord_mm:g} mm."
+        if stdout.strip() or stderr.strip():
+            detail += (
+                f" Engine stdout: {stdout.strip()!r};"
+                f" engine stderr: {stderr.strip()!r}."
+            )
+        super().__init__(message + detail)
 
 
 @dataclass(frozen=True)
@@ -231,18 +284,25 @@ def check_build_result(
     expected_bbox: tuple[float, float, float],
     *,
     parts: int = 1,
+    stdout: str = "",
+    stderr: str = "",
+    chord_mm: float | None = None,
 ) -> float:
     """Refuse a result that is not plausibly the requested solid. Returns the envelope fill.
 
     Two independent refusals:
 
-    * body count — more (or fewer) solids than the family declares. This is the documented
-      silent split: a 60 mm bore in a 50 mm plate exits 0 with no warning and returns four
-      disconnected bodies.
-    * volume against the analytic envelope — a part cannot be bigger than its own bounding
-      box, and a solid that has lost most of its material is not the part either.
+    * body count, more (or fewer) solids than the family declares. This is the documented
+      silent split: the archived 60 mm-bore-in-a-50 mm-plate document built at exit 0 with no
+      warning and returned four disconnected bodies. Template matching refuses that input in
+      the production plan path, so the gate is defence in depth rather than the first line.
+    * volume against the analytic envelope: a part cannot be bigger than its own bounding box,
+      and a solid that has lost most of its material is not the part either. The 5% floor sits
+      below the archived failure's 4.9%, so it backs the body check without shadowing it.
 
     Neither exit status nor the absence of warnings is consulted; only the mesh is.
+    ``stdout``/``stderr`` and ``chord_mm`` are attached to every refusal so the engine output
+    and the mesh's chord survive with it.
     """
     bodies = body_count(report)
     if bodies != parts:
@@ -251,8 +311,11 @@ def check_build_result(
         raise ImplausibleBuildResult(
             f"The SolidCraft build came out as {bodies} disconnected bodies instead of "
             f"{expected_text}, so the geometry was cut apart rather than cut. A clean exit "
-            "and no warnings do not make it a valid part. Nothing was built — check the bore "
-            f"against the {w:g} x {d:g} x {h:g} mm envelope."
+            "and no warnings do not make it a valid part. Nothing was built, check the bore "
+            f"against the {w:g} x {d:g} x {h:g} mm envelope.",
+            stdout=stdout,
+            stderr=stderr,
+            chord_mm=chord_mm,
         )
 
     envelope = float(expected_bbox[0]) * float(expected_bbox[1]) * float(expected_bbox[2])
@@ -260,15 +323,21 @@ def check_build_result(
     if not math.isfinite(envelope) or envelope <= 0 or not math.isfinite(volume):
         raise ImplausibleBuildResult(
             "The SolidCraft build's volume or the template envelope was not a finite positive "
-            "number, so the result cannot be validated. Nothing was built."
+            "number, so the result cannot be validated. Nothing was built.",
+            stdout=stdout,
+            stderr=stderr,
+            chord_mm=chord_mm,
         )
     fill = volume / envelope
     if fill < MIN_ENVELOPE_FILL or fill > MAX_ENVELOPE_FILL:
         raise ImplausibleBuildResult(
             f"The SolidCraft build measured {volume:.1f} mm³, {fill:.1%} of its "
-            f"{envelope:.0f} mm³ envelope — outside the plausible range "
+            f"{envelope:.0f} mm³ envelope, outside the plausible range "
             f"({MIN_ENVELOPE_FILL:.0%} to {MAX_ENVELOPE_FILL:.0%}). A clean exit and no "
-            "warnings do not make it a valid part. Nothing was built."
+            "warnings do not make it a valid part. Nothing was built.",
+            stdout=stdout,
+            stderr=stderr,
+            chord_mm=chord_mm,
         )
     return fill
 
@@ -414,6 +483,7 @@ class SolidCraftAdapter:
         started = time.monotonic()
         out_dir.mkdir(parents=True, exist_ok=True)
         build_json = out_dir / f"{basename}.solidcraft-build.json"
+        build_document = out_dir / f"{basename}.solidcraft-build.sc"
         document = out_dir / f"{basename}.sc"
         build_json.write_text(
             json.dumps({"commands": build_commands(match)}, indent=2), encoding="utf-8"
@@ -425,18 +495,40 @@ class SolidCraftAdapter:
                 "run",
                 str(build_json),
                 "--save",
-                str(document),
+                str(build_document),
                 "--results",
                 "--json-out",
                 str(out_dir / f"{basename}.solidcraft-build-results.json"),
             ],
             "build",
         )
-        if not document.is_file():
+        if not build_document.is_file():
             raise SolidCraftError(
                 "SolidCraft exited cleanly but wrote no document "
+                f"({build_document.name}); refusing to treat that as a build."
+            )
+        # The engine's own save carries a cache. Re-save cache-free so the document the adapter
+        # keeps has the benchmark's stable container shape, not a ~35 KB container whose cache
+        # differs between builds.
+        save_result = self._run(
+            [
+                str(self.binary),
+                "exec",
+                "--in",
+                str(build_document),
+                "file.save_as",
+                json.dumps(
+                    {"path": str(document), "cache": False, "overwrite": True}
+                ),
+            ],
+            "save",
+        )
+        if not document.is_file():
+            raise SolidCraftError(
+                "SolidCraft's cache-free save exited cleanly but wrote no document "
                 f"({document.name}); refusing to treat that as a build."
             )
+        build_document.unlink(missing_ok=True)
         # Gate 1: the engine warns and continues on a format it does not own. We do not.
         check_document_format(document)
 
@@ -448,7 +540,10 @@ class SolidCraftAdapter:
                 {
                     "commands": [
                         {"command": "file.export_step", "params": {"path": str(step_path)}},
-                        {"command": "file.export_stl", "params": {"path": str(mesh_path)}},
+                        {
+                            "command": "file.export_stl",
+                            "params": {"path": str(mesh_path), "chord": STL_CHORD_MM},
+                        },
                     ]
                 },
                 indent=2,
@@ -476,14 +571,21 @@ class SolidCraftAdapter:
 
         # Gate 2: exit 0 and an empty warning stream are not validation.
         _, report = validate_mesh(load_mesh(mesh_path))
-        check_build_result(report, match.expected_bbox(), parts=match.family.parts)
+        check_build_result(
+            report,
+            match.expected_bbox(),
+            parts=match.family.parts,
+            stdout=build_result.stdout + save_result.stdout + export_result.stdout,
+            stderr=build_result.stderr + save_result.stderr + export_result.stderr,
+            chord_mm=STL_CHORD_MM,
+        )
 
         return SolidCraftBuild(
             render=RenderResult(
                 output_path=mesh_path,
                 output_format="stl",
-                stdout=build_result.stdout + export_result.stdout,
-                stderr=build_result.stderr + export_result.stderr,
+                stdout=build_result.stdout + save_result.stdout + export_result.stdout,
+                stderr=build_result.stderr + save_result.stderr + export_result.stderr,
                 duration_s=time.monotonic() - started,
                 sanitize=SanitizeResult(code=""),
                 backend="solidcraft",
