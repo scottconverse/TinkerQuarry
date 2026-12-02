@@ -529,16 +529,18 @@ class Pipeline:
         # is the size the user asked for instead of a silent template default. Conservative — only a
         # unique, in-range, anchored "<N> mm" the plan left unbound is applied (see the helper).
         _fam = self.registry.family_for_plan(plan)
-        if _fam is not None:
-            _stated = bind_prompt_dimensions(prompt, _fam, plan)
-            if _stated:
-                plan.assumptions.extend(_stated)
         try:
+            if _fam is not None:
+                _stated = bind_prompt_dimensions(prompt, _fam, plan)
+                if _stated:
+                    plan.assumptions.extend(_stated)
             match = self.registry.match(plan)
         except TemplateResolutionError as e:
             # Guard (BORE-FIX): the plan asks the family for a feature that cannot fit its own
-            # envelope (a bore as wide as the plate). Refuse with the resolver's actionable
-            # sentence instead of building the gap-clamped near-miss it used to build.
+            # envelope (a bore as wide as the plate), or states a size the family must not guess
+            # at (a bare "50 mm plate"). Refuse with the resolver's actionable sentence instead of
+            # building the gap-clamped near-miss it used to build. The binder is inside the try
+            # because it raises the same error for a stated size it cannot honour.
             return PipelineResult(
                 status=PipelineStatus.clarification_needed,
                 prompt=prompt,

@@ -21,6 +21,16 @@ exists to fix what that review found. **It is not finished — see "Known open" 
   sentence instead of being clamped into a different part. A 60 mm bore in a 50 mm plate used to
   split it into four bodies with only a warning; it is now a clarification, and a template render
   that comes apart is a failure rather than a part.
+- **A stated plate diameter was ignored.** "A 50 mm diameter plate with a 5 mm bore" built the
+  60 x 40 family default with the right bore: the plate's own diameter described nothing. It now
+  sets the plate's width and depth together, so the part is the 50 mm square that was asked for
+  ("a 50 mm square plate" reads the same way). A phrasing that does not say which way the size
+  runs — "a 50 mm plate", two different stated diameters, a diameter against a stated width, or
+  a diameter past what the template can print — is a clarification instead of a guess.
+- **A refusal quoted a number you never gave.** The message named the clamped value (a 200 mm
+  bore was reported as 80 mm, the slider maximum) and presented an unstated dimension as if you
+  had asked for it. It now quotes the value as stated, and labels a dimension the request never
+  supplied as the family default.
 - **The app showed error codes instead of English.** When the engine replied without a report,
   the UI rendered the literal text `model_unavailable` or `clarification_needed` instead of the
   sentence the engine had actually sent — and the engine's clarifying question was read by no

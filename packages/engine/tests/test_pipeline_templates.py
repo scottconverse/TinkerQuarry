@@ -202,12 +202,12 @@ FIXTURE_PROMPT = (
 PLATE_BBOX = (50.0, 50.0, 10.0)
 
 
-def _plate_plan(*, dimensions=None, features=None) -> DesignPlan:
+def _plate_plan(*, dimensions=None, features=None, bbox=PLATE_BBOX) -> DesignPlan:
     return DesignPlan(
         object_type="plate",
         summary="a rectangular plate",
         dimensions=dimensions or {},
-        bounding_box_mm=list(PLATE_BBOX),
+        bounding_box_mm=list(bbox) if bbox is not None else None,
         features=features or [],
         printer="bambu_p2s",
         material="pla",
@@ -290,6 +290,49 @@ def test_plate_impossible_bore_is_a_clarification_and_builds_nothing(tmp_path):
     assert state["n"] == 0, "no geometry may be built for a refused request"
     assert provider.openscad_calls == 0
     assert result.template is None
+
+
+def test_plate_stated_diameter_sets_the_envelope_without_a_plan_bbox(tmp_path):
+    # The planner gave no bounding box and stated only the thickness, so the prompt's "50 mm
+    # diameter plate" is the only planar size statement. It must set the plate's extents (a 50 mm
+    # square) instead of leaving the 60 x 40 family default, and the 5 mm bore must still land.
+    plan = _plate_plan(bbox=None, dimensions={"height": 6})
+    pipe, provider, state = _plate_pipeline(plan, extents=(50.0, 50.0, 6.0))
+    result = pipe.run("a 50 mm diameter plate with a 5 mm bore", tmp_path)
+
+    assert result.status is PipelineStatus.completed
+    assert provider.openscad_calls == 0
+    assert result.template is not None
+    assert (result.template.values["width"], result.template.values["depth"]) == (50.0, 50.0)
+    assert result.template.values["hole_d"] == 5.0
+    assert result.report.gate_status == "pass"
+    assert result.report.target_bbox_mm == [50.0, 50.0, 6.0]
+    assert "width = 50;" in result.scad and "hole_d = 5;" in result.scad
+
+
+def test_ambiguous_plate_size_is_a_clarification_and_builds_nothing(tmp_path):
+    # "a 50 mm plate" does not say which way the 50 mm runs; ask instead of building a guess.
+    plan = _plate_plan(bbox=None, dimensions={"height": 6})
+    pipe, provider, state = _plate_pipeline(plan, extents=(50.0, 50.0, 6.0))
+    result = pipe.run("a 50 mm plate", tmp_path)
+
+    assert result.status is PipelineStatus.clarification_needed
+    assert result.clarification and "square" in result.clarification
+    assert state["n"] == 0, "no geometry may be built for an ambiguous request"
+    assert provider.openscad_calls == 0
+    assert result.template is None
+
+
+def test_plate_refusal_names_the_stated_bore_not_the_clamped_value(tmp_path):
+    # The plan's 200 mm bore is clamped to the 80 mm slider max; the refusal must still quote the
+    # 200 mm that was asked for.
+    pipe, _, state = _plate_pipeline(_plate_plan(dimensions={"hole_d": 200}))
+    result = pipe.run("", tmp_path)
+
+    assert result.status is PipelineStatus.clarification_needed
+    assert result.clarification and "200 mm" in result.clarification
+    assert "80 mm" not in result.clarification
+    assert state["n"] == 0
 
 
 def _shattered_renderer():
