@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from kimcad.config import Config, Material, Printer
+from kimcad.errors import TemplateResolutionError
 from kimcad.hardening import HardenReport, harden_mesh
 from kimcad.ir import DesignPlan, first_clarification
 from kimcad.llm_provider import PlanParseError, Provider
@@ -528,11 +529,24 @@ class Pipeline:
         # is the size the user asked for instead of a silent template default. Conservative — only a
         # unique, in-range, anchored "<N> mm" the plan left unbound is applied (see the helper).
         _fam = self.registry.family_for_plan(plan)
-        if _fam is not None:
-            _stated = bind_prompt_dimensions(prompt, _fam, plan)
-            if _stated:
-                plan.assumptions.extend(_stated)
-        match = self.registry.match(plan)
+        try:
+            if _fam is not None:
+                _stated = bind_prompt_dimensions(prompt, _fam, plan)
+                if _stated:
+                    plan.assumptions.extend(_stated)
+            match = self.registry.match(plan)
+        except TemplateResolutionError as e:
+            # Guard (BORE-FIX): the plan asks the family for a feature that cannot fit its own
+            # envelope (a bore as wide as the plate), or states a size the family must not guess
+            # at (a bare "50 mm plate"). Refuse with the resolver's actionable sentence instead of
+            # building the gap-clamped near-miss it used to build. The binder is inside the try
+            # because it raises the same error for a stated size it cannot honour.
+            return PipelineResult(
+                status=PipelineStatus.clarification_needed,
+                prompt=prompt,
+                plan=plan,
+                clarification=str(e),
+            )
         if match is None and not allow_experimental:
             # No deterministic template fits, and the experimental LLM-OpenSCAD generator wasn't
             # allowed for this request (the consumer default — it's OFF until the user opts in). Offer
@@ -1021,6 +1035,28 @@ class Pipeline:
 
         mesh = load_mesh(render.output_path)
         mesh, mesh_report = validate_mesh(mesh)
+        expected_parts = match.family.parts
+        if mesh_report.stray_bodies + 1 > expected_parts:
+            # Guard (BORE-FIX): a template family builds a KNOWN number of solids (``parts``:
+            # one for almost every family, two for the box+lid and cleat-pair designs). More
+            # bodies than that means the geometry came apart — most often a cut that severed
+            # the part, the classic case being a bore wider than the plate it sits in. A build
+            # that leaves debris is not the requested part, so refuse it here rather than pass
+            # a gate that only compares the overall envelope (which a shattered part can still
+            # match). A family that really ships two pieces declares ``parts=2`` and is not
+            # affected. This is a defect, not a user error, so it surfaces as a render failure
+            # with the body count, never a warning.
+            bodies = mesh_report.stray_bodies + 1
+            expected_text = (
+                "a single solid"
+                if expected_parts == 1
+                else f"the {expected_parts} separate parts this design is made of"
+            )
+            return None, scad, None, mesh_report, None, 1, (
+                f"The part came out as {bodies} disconnected bodies instead of {expected_text}, "
+                "so the geometry was destroyed rather than cut. Nothing was built — check the "
+                "feature sizes against the part's envelope."
+            )
         gate = run_gate(mesh_report, plan, self.printer, self.material)
         return render, scad, mesh, mesh_report, gate, 1, None
 

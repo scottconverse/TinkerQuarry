@@ -10,7 +10,8 @@ Stages ``dist/staging/`` as the EXACT tree the installer lays down, then compile
       config/            the shipped templates (default.yaml; local.yaml is per-user)
       library/           the OpenSCAD include library the prompts reference
       tools/             OpenSCAD + OrcaSlicer (reuses the repo's fetched copies;
-                         falls back to scripts/fetch_tools.py)
+                         falls back to scripts/fetch_tools.py), each carrying its own
+                         licence text beside the binary, plus PrintProof3D and its text
       kimcad_launcher.py the entry point (sets KIMCAD_INSTALL_ROOT in-process)
 
 The launcher contract: the Start-Menu shortcut runs
@@ -39,6 +40,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 STAGING = DIST / "staging"
+
+# The sibling module is imported by path-based loaders (tests) as well as run as a script, so
+# make this directory importable rather than relying on the caller's sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from tool_licences import (  # noqa: E402  (after the sys.path insert)
+    TOOL_LICENCES,
+    ensure_licence,
+    licence_texts,
+    missing_licence_message,
+)
 
 # The EXACT interpreter the test suite proved (the dev venv is 3.13.13) — pinned.
 # Bump policy (11.5-audit FINDING-005): bump ONLY together with the dev venv (rebuild it,
@@ -187,8 +199,63 @@ def stage_site_packages(skip_pip: bool) -> None:
     assert not cache_leftovers, f"release staging kept Python cache folders: {cache_leftovers[:5]}"
 
 
+def stage_licences() -> None:
+    """Ship the project licence AND the third-party notices.
+
+    ``LICENSE`` alone is not enough: the installer bundles OpenSCAD, OrcaSlicer and
+    PrintProof3D plus a Python runtime and a compiled SPA, and ``THIRD_PARTY_LICENSES.md`` is
+    the reviewed record of those components' licences. It used to live only in the repository,
+    so a shipped build carried the GPL text with no notice file for anything it bundles.
+    ``verify_staged_licences()`` (run by the build's staging smoke) is what proves it landed.
+    """
+    shutil.copy2(ROOT / "LICENSE", STAGING / "LICENSE")
+    shutil.copy2(ROOT / "THIRD_PARTY_LICENSES.md", STAGING / "THIRD_PARTY_LICENSES.md")
+
+
+# The two licence files every shipped payload must contain.
+REQUIRED_LICENCE_FILES = ("LICENSE", "THIRD_PARTY_LICENSES.md")
+# Native engines staged under tools/<dir>/, and the notice marker each must be named by.
+STAGED_TOOL_NOTICES = {
+    "openscad": "OpenSCAD",
+    "orcaslicer": "OrcaSlicer",
+    "printproof3d": "PrintProof3D",
+}
+
+
+def verify_staged_licences() -> None:
+    """Fail the build when the staged tree cannot account for what it ships.
+
+    Three structural conditions (no legal judgement): both licence files exist, the notices file
+    names every native engine actually staged under ``tools/``, and each of those engines carries
+    its OWN licence text beside its binary — GPL-2.0-or-later (OpenSCAD) and AGPL-3.0 (OrcaSlicer)
+    require the text to travel with the distribution, so "the notices file mentions it" is not
+    enough. Called from ``smoke_staging`` so it runs on every build rather than when someone
+    remembers."""
+    missing = [n for n in REQUIRED_LICENCE_FILES if not (STAGING / n).is_file()]
+    assert not missing, f"staged payload is missing licence files: {missing}"
+    notices = (STAGING / "THIRD_PARTY_LICENSES.md").read_text(encoding="utf-8", errors="replace")
+    unnamed = [
+        marker
+        for tool, marker in STAGED_TOOL_NOTICES.items()
+        if (STAGING / "tools" / tool).exists() and marker not in notices
+    ]
+    assert not unnamed, (
+        "THIRD_PARTY_LICENSES.md does not name every staged native engine: "
+        f"{unnamed} — add a §3 notice entry before shipping"
+    )
+    textless = [
+        tool
+        for tool in STAGED_TOOL_NOTICES
+        if (STAGING / "tools" / tool).exists()
+        and not licence_texts(STAGING / "tools" / tool)
+    ]
+    assert not textless, " ".join(
+        missing_licence_message(tool, STAGING / "tools" / tool) for tool in textless
+    )
+
+
 def stage_payload() -> None:
-    print("payload: config/, library/, the launcher …")
+    print("payload: config/, library/, the launcher, the licences …")
     for name in ("config", "library"):
         src = ROOT / name
         dst = STAGING / name
@@ -199,7 +266,7 @@ def stage_payload() -> None:
     # under %LOCALAPPDATA% for installed apps).
     (STAGING / "config" / "local.yaml").unlink(missing_ok=True)
     shutil.copy2(ROOT / "installer" / "kimcad_launcher.py", STAGING / "kimcad_launcher.py")
-    shutil.copy2(ROOT / "LICENSE", STAGING / "LICENSE")
+    stage_licences()
 
 
 # Slice 11.7: the PrintProof3D validation engine reached STABLE v0.6.2 (2026-06-23) —
@@ -217,6 +284,10 @@ def stage_printproof3d() -> None:
     target = STAGING / "tools" / "printproof3d"
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(cache, target / "printproof3d.exe")
+    # The release publishes only .exe assets, so the MIT text comes from the pinned tag file
+    # rather than from the download. It ships beside the binary like the other engines'.
+    licence = ensure_licence("printproof3d", target)
+    print(f"  licence: {licence.name} ({licence.stat().st_size} bytes)")
 
 
 def stage_tools() -> None:
@@ -230,6 +301,11 @@ def stage_tools() -> None:
         target.mkdir(parents=True)
         for n in needed:
             shutil.copytree(repo_tools / n, target / n)
+            # A fetched tree already carries the text (fetch_tools.py guarantees it); a tree
+            # copied from elsewhere gets the pinned one, and verify_staged_licences() is what
+            # proves the payload ends up with it.
+            licence = ensure_licence(n, target / n)
+            print(f"  licence: {n}/{licence.name} ({licence.stat().st_size} bytes)")
         print("  reused the repo's fetched, checksum-pinned copies")
         return
     # Fresh build box: fetch into the repo first (the pinned fetcher), then re-run.
@@ -239,7 +315,9 @@ def stage_tools() -> None:
 
 def smoke_staging() -> None:
     """The staged tree must IMPORT and report the right version under the EMBEDDED
-    python (not the dev venv) before an installer is built from it."""
+    python (not the dev venv) before an installer is built from it, and it must carry the
+    licence files for everything it ships."""
+    verify_staged_licences()
     print("smoke: the staged tree under the embedded interpreter …")
     out = subprocess.run(
         [str(STAGING / "python" / "python.exe"), str(STAGING / "kimcad_launcher.py"),

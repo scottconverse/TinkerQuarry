@@ -17,7 +17,8 @@ from pathlib import Path
 import pytest
 
 from kimcad.config import Config
-from kimcad.ir import DesignPlan
+from kimcad.errors import TemplateResolutionError
+from kimcad.ir import DesignPlan, Feature
 from kimcad.templates import (
     _SLICEABLE_CAP_MM,
     BBoxTerm,
@@ -385,8 +386,14 @@ def test_tube_gap_keeps_bore_inside_the_outer_wall():
 
 
 def test_derive_honors_gap_constraint():
+    # BORE-FIX: a bore at or past the outer diameter is REFUSED on the resolution path. It used
+    # to be gap-clamped (id 50 on od 10 became id 3), which built a different part from the one
+    # asked for. Clamping still applies when the bore FITS and only breaks the wall margin.
     fam = default_registry().family("tube")
-    vals = derive_values(fam, _plan("tube", dimensions={"od": 10, "id": 50}))
+    with pytest.raises(TemplateResolutionError, match="cannot fit inside"):
+        derive_values(fam, _plan("tube", dimensions={"od": 10, "id": 50}))
+    vals = derive_values(fam, _plan("tube", dimensions={"od": 10, "id": 9.5}))
+    assert vals["id"] == 9.0  # fits inside od, only the 1 mm wall margin had to give
     assert vals["id"] < vals["od"]
 
 
@@ -644,3 +651,248 @@ def test_prompt_binder_never_overrides_a_plan_supplied_dimension() -> None:
     # The model already bound cable_d; the binder must not clobber it, and must not mis-bind width.
     dims, notes = _bind("an 8 mm cable clip", "cable clip", {"cable_d": 12.0})
     assert dims == {"cable_d": 12.0} and notes == []
+
+
+# --- BORE-FIX: plate bore resolution, and refusing an impossible bore --------------------------
+
+# The exact prose of the KimCadCodex plate fixture this defect was found with.
+FIXTURE_PROMPT = (
+    "create a rectangular plate of size 50x50mm and depth 10mm, "
+    "with a central hole diameter of 5mm."
+)
+
+
+def _plate(*, dimensions=None, bbox=(50.0, 50.0, 10.0), features=None) -> DesignPlan:
+    return DesignPlan(
+        object_type="plate",
+        summary="a rectangular plate",
+        dimensions=dimensions or {},
+        bounding_box_mm=list(bbox) if bbox is not None else None,
+        features=features or [],
+        printer="bambu_p2s",
+        material="pla",
+    )
+
+
+def _resolve(prompt: str, plan: DesignPlan):
+    """Pipeline order: family, then prompt binding, then the value match."""
+    reg = default_registry()
+    fam = reg.family_for_plan(plan)
+    assert fam is not None and fam.name == "pierced_mount_pad"
+    notes = bind_prompt_dimensions(prompt, fam, plan)
+    return reg.match(plan), notes
+
+
+def _hole_feature(diameter: float) -> Feature:
+    return Feature(type="hole", description="central hole", diameter_mm=diameter)
+
+
+def test_typed_hole_feature_supplies_the_bore_when_the_plan_has_no_bore_key() -> None:
+    # The planner recorded the hole as a typed Feature and left `dimensions` without a bore key.
+    # That typed intent must win over the family default (it used to build 8 mm).
+    match, notes = _resolve("", _plate(features=[_hole_feature(5)]))
+    assert match is not None and match.values["hole_d"] == 5.0
+    assert notes == []
+
+
+def test_fixture_prose_binds_the_bore_when_no_plan_key_supplies_it() -> None:
+    match, notes = _resolve(FIXTURE_PROMPT, _plate())
+    assert match is not None
+    assert match.values["hole_d"] == 5.0
+    assert any("hole" in n.lower() for n in notes)
+
+
+def test_plate_own_diameter_cannot_claim_the_bore() -> None:
+    # Regression for the 49 mm bore: "50 mm diameter" describes the PLATE. The first number used
+    # to claim hole_d (50, then gap-clamped to 49) and the real 5 mm bore was skipped.
+    match, _ = _resolve("a 50 mm diameter plate with a 5 mm bore", _plate())
+    assert match is not None
+    assert match.values["hole_d"] == 5.0
+    assert match.values["width"] == 50.0 and match.values["depth"] == 50.0
+
+
+def test_explicit_plan_bore_key_still_beats_prose() -> None:
+    # Precedence is unchanged: an explicit plan dimension wins, and the binder leaves it alone.
+    match, notes = _resolve("a 5 mm bore", _plate(dimensions={"hole_d": 8}))
+    assert match is not None and match.values["hole_d"] == 8.0
+    assert notes == []
+
+
+def test_typed_feature_does_not_override_an_explicit_plan_key() -> None:
+    match, _ = _resolve("", _plate(dimensions={"hole_d": 5}, features=[_hole_feature(20)]))
+    assert match is not None and match.values["hole_d"] == 5.0
+
+
+def test_hole_diameter_phrase_still_binds_after_narrowing() -> None:
+    # Removing bare "diameter" from the plate's prose anchors must not lose the hole phrasing:
+    # the two-word cavity phrase is canonicalized before tokenizing.
+    for prompt in ("a plate with a hole diameter of 5 mm", "a plate with a 5 mm diameter hole"):
+        match, _ = _resolve(prompt, _plate())
+        assert match is not None and match.values["hole_d"] == 5.0, prompt
+
+
+def test_empty_prompt_replay_keeps_the_resolved_bore() -> None:
+    # A saved design reopens by replaying the stored parameter values with no prompt. That path
+    # must keep the bore the design was built with; it is the reason the match values are stored.
+    first, _ = _resolve(FIXTURE_PROMPT, _plate())
+    assert first is not None and first.values["hole_d"] == 5.0
+    replay, _ = _resolve("", _plate(dimensions=dict(first.values)))
+    assert replay is not None and replay.values["hole_d"] == 5.0, "stored values must win"
+    # Documented limitation: a replay of the ORIGINAL plan (bbox only, no dimensions, no prompt)
+    # has nothing to recover the prose from, so the family default applies.
+    bare, _ = _resolve("", _plate())
+    assert bare is not None and bare.values["hole_d"] == 8.0
+
+
+def test_plate_without_a_bore_request_keeps_the_family_default() -> None:
+    match, notes = _resolve("a 50 x 50 mm plate, 10 mm thick", _plate())
+    assert match is not None and match.values["hole_d"] == 8.0
+    assert notes == []
+
+
+def test_impossible_bore_is_refused_not_clamped() -> None:
+    # A bore at least as wide as the plate is refused with an actionable sentence. It used to be
+    # gap-clamped to width-1 and built as a 49 mm hole, which is not the part that was asked for.
+    with pytest.raises(TemplateResolutionError, match="cannot fit inside"):
+        _resolve("a 50 mm bore in a 50 mm plate", _plate())
+    with pytest.raises(TemplateResolutionError, match="cannot fit inside"):
+        _resolve("a plate with a 60 mm bore", _plate())
+
+
+# --- BORE-FIX follow-up: a stated plate diameter IS the envelope, and refusals quote it --------
+
+
+def test_plate_square_statement_sets_both_extents() -> None:
+    # "a 50 mm square plate" is the same statement in other words; it must bind, not be refused as
+    # a bare size.
+    match, notes = _resolve("a 50 mm square plate", _plate(bbox=None))
+    assert match is not None
+    assert (match.values["width"], match.values["depth"]) == (50.0, 50.0)
+    assert any("square" in n.lower() for n in notes)
+
+
+def test_plate_thickness_alongside_a_bare_size_is_not_ambiguous() -> None:
+    # "6 mm thick" commits its own number (thickness), so the thickness is never mistaken for a
+    # bare plate size; the lone 50 mm is still refused as ambiguous on its own.
+    with pytest.raises(TemplateResolutionError, match="50"):
+        _resolve("a 50 mm plate, 6 mm thick", _plate(bbox=None))
+    match, _ = _resolve("a 50 mm diameter plate, 6 mm thick", _plate(bbox=None))
+    assert match is not None
+    assert (match.values["width"], match.values["depth"]) == (50.0, 50.0)
+
+
+def test_plate_diameter_sets_a_square_envelope_when_the_plan_has_no_bbox() -> None:
+    # "a 50 mm diameter plate" states the plate's own size. With no bbox from the planner the
+    # envelope used to stay at the 60 x 40 family default, so the built part was not the one
+    # asked for. A stated diameter is the plate's planar size: a square at that diameter.
+    match, notes = _resolve("a 50 mm diameter plate", _plate(bbox=None))
+    assert match is not None
+    assert (match.values["width"], match.values["depth"]) == (50.0, 50.0)
+    assert match.values["height"] == 6.0, "the thickness was not stated; the default stands"
+    assert match.expected_bbox() == (50.0, 50.0, 6.0)
+    assert any("diameter" in n.lower() for n in notes)
+
+
+def test_plate_diameter_and_bore_both_bind_without_a_plan_bbox() -> None:
+    # The exact regression: the 50 mm used to describe nothing at all, so the part built at
+    # 60 x 40 x 6 with a 5 mm bore.
+    match, _ = _resolve("a 50 mm diameter plate with a 5 mm bore", _plate(bbox=None))
+    assert match is not None
+    assert (match.values["width"], match.values["depth"]) == (50.0, 50.0)
+    assert match.values["hole_d"] == 5.0
+    assert match.expected_bbox() == (50.0, 50.0, 6.0)
+
+
+def test_plate_diameter_agreeing_with_a_plan_bbox_stays_silent() -> None:
+    # A planner-supplied 50 x 50 bbox and a stated 50 mm diameter agree: nothing to note or ask.
+    match, notes = _resolve("a 50 mm diameter plate", _plate())
+    assert match is not None and match.values["width"] == 50.0
+    assert notes == []
+
+
+def test_bare_plate_size_is_a_clarification_not_a_square_guess() -> None:
+    # "a 50 mm plate" does not say which way the 50 mm runs: a 50 mm square, or 50 mm in one
+    # direction with the depth unchanged? It used to build the 60 x 40 default silently, and
+    # guessing a square would be equally wrong, so ask.
+    with pytest.raises(TemplateResolutionError, match="square"):
+        _resolve("a 50 mm plate", _plate(bbox=None))
+
+
+def test_a_dimension_chain_is_not_a_bare_plate_size() -> None:
+    # "50 x 50 mm plate" is a width/depth list, not the ambiguous lone size above: it must not
+    # draw the clarification (the plan's bbox supplies the envelope here).
+    match, _ = _resolve("a 50 x 50 mm plate, 10 mm thick", _plate())
+    assert match is not None
+    assert (match.values["width"], match.values["depth"]) == (50.0, 50.0)
+
+
+def test_two_stated_plate_diameters_are_a_clarification() -> None:
+    with pytest.raises(TemplateResolutionError, match="diameters"):
+        _resolve("a 50 mm diameter plate with a 60 mm diameter lip", _plate(bbox=None))
+
+
+def test_plate_diameter_conflicting_with_a_stated_axis_is_a_clarification() -> None:
+    # A 50 mm diameter says both extents are 50; a stated 60 mm width contradicts it. Refusing
+    # names both numbers instead of silently discarding one of them.
+    with pytest.raises(TemplateResolutionError, match="60"):
+        _resolve("a 50 mm diameter plate, 60 mm width", _plate(bbox=None))
+
+
+def test_plate_diameter_out_of_the_slider_range_is_a_clarification() -> None:
+    # 500 mm is past the plate's 170 mm maximum: it cannot bind, and building the 60 x 40 default
+    # would answer a different request.
+    with pytest.raises(TemplateResolutionError, match="170"):
+        _resolve("a 500 mm diameter plate", _plate(bbox=None))
+
+
+def test_refusal_names_the_stated_bore_not_the_clamped_value() -> None:
+    # The plan states a 200 mm bore. It is clamped to the 80 mm slider max before the fit check,
+    # and the old message reported that 80 mm — a number the user never asked for.
+    with pytest.raises(TemplateResolutionError) as excinfo:
+        _resolve("", _plate(dimensions={"hole_d": 200}))
+    message = str(excinfo.value)
+    assert "200 mm" in message
+    assert "80 mm" not in message
+
+
+def test_refusal_labels_an_unstated_envelope_dimension_as_the_default() -> None:
+    # "a 50 mm bore" states only the bore. The refusal used to present the family's 40 mm depth as
+    # if the user had asked for it; it must say that 40 mm is the default it fell back to.
+    with pytest.raises(TemplateResolutionError) as excinfo:
+        _resolve("a 50 mm bore", _plate(bbox=None))
+    message = str(excinfo.value)
+    assert "50 mm" in message
+    assert "default" in message
+
+
+def test_a_family_default_bore_is_clamped_not_refused() -> None:
+    # The refusal is for values the USER stated. When the stated envelope is small and the bore is
+    # just the family default, the default is clamped into the envelope: "a 24 mm pot" must build,
+    # not be rejected because its unrequested drain no longer fits.
+    pot = default_registry().family("succulent_pot")
+    assert pot is not None
+    values = derive_values(pot, _plan("succulent_pot", dimensions={"od": 24.0}))
+    assert values["od"] == 24.0
+    assert values["drain_d"] < values["od"], "the default drain should shrink, not abort the plan"
+
+    tube = default_registry().family("tube")
+    assert tube is not None
+    values = derive_values(tube, _plan("tube", dimensions={"od": 8.0}))
+    assert values["id"] < values["od"], "the default inner diameter should clamp, not refuse"
+
+
+def test_a_stated_bore_that_cannot_fit_the_stated_envelope_is_refused() -> None:
+    tube = default_registry().family("tube")
+    assert tube is not None
+    with pytest.raises(TemplateResolutionError, match="cannot fit inside"):
+        derive_values(tube, _plan("tube", dimensions={"od": 10.0, "id": 50.0}))
+
+
+def test_multi_piece_families_declare_how_many_solids_they_emit() -> None:
+    # The pipeline refuses a render whose body count exceeds family.parts (a part that came
+    # apart). A family that genuinely prints several pieces must declare it, or every build
+    # would be refused as "destroyed". This pins the audit: these four modules emit a base
+    # and a lid (or a cleat pair) separated by a gap in the SCAD.
+    multi = {f.name for f in default_registry().families() if f.parts > 1}
+    assert multi == {"gift_box_lid", "snap_fit_box", "hinged_lid_box", "art_french_cleat_pair"}
+    assert all(f.parts >= 1 for f in default_registry().families())

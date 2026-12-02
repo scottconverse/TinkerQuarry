@@ -7,6 +7,12 @@ paths ``config/default.yaml`` expects:
     tools/openscad/openscad.exe       (or ``openscad`` / ``OpenSCAD`` per platform)
     tools/orcaslicer/orca-slicer.exe
 
+Each install also gets the build's own licence text beside the executable (``COPYING``,
+``LICENSE.txt``), taken from the archive when it ships one and otherwise from the pinned
+upstream text in ``tool_licences.py``. GPL-2.0-or-later and AGPL-3.0 require that text to travel
+with the binary, so a fetch that cannot obtain it fails rather than leaving a payload the
+installer would ship without it.
+
 Usage:
 
     python scripts/fetch_tools.py                 # fetch everything for this OS
@@ -30,6 +36,12 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
+
+# The sibling module is imported by path-based loaders (tests) as well as run as a script, so
+# make this directory importable rather than relying on the caller's sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from tool_licences import ensure_licence  # noqa: E402  (after the sys.path insert)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TOOLS_DIR = PROJECT_ROOT / "tools"
@@ -159,7 +171,7 @@ def _find_exe_root(extract_root: Path, exe_name: str) -> Path:
     return min(matches, key=lambda p: len(p.relative_to(extract_root).parts)).parent
 
 
-def _install_zip(pin: ToolPin, archive_path: Path) -> Path:
+def _install_zip(name: str, pin: ToolPin, archive_path: Path) -> Path:
     dest_dir = TOOLS_DIR / pin.dest_subdir
     with tempfile.TemporaryDirectory() as tmp:
         extract_root = Path(tmp)
@@ -169,6 +181,10 @@ def _install_zip(pin: ToolPin, archive_path: Path) -> Path:
         if dest_dir.exists():
             shutil.rmtree(dest_dir)
         shutil.copytree(payload_root, dest_dir)
+        # The licence text has to land beside the binary, not stay in the (deleted) extraction
+        # dir: GPL-2.0-or-later and AGPL-3.0 require it to travel with the distribution.
+        licence = ensure_licence(name, dest_dir, archive_root=extract_root)
+        print(f"  licence: {licence.name} ({licence.stat().st_size} bytes)")
     return dest_dir / pin.exe_name
 
 
@@ -219,7 +235,7 @@ def fetch_tool(name: str, *, force: bool) -> Path:
     try:
         _download(pin.url, archive_path)
         _verify_checksum(name, pin, archive_path)
-        installed = _install_zip(pin, archive_path)
+        installed = _install_zip(name, pin, archive_path)
     finally:
         archive_path.unlink(missing_ok=True)
     print(f"{name}: installed -> {installed}")
