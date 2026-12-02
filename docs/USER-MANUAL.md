@@ -1,8 +1,8 @@
 # TinkerQuarry User Manual
 
-**Product:** TinkerQuarry v1.5.1 Windows beta (unreleased)
+**Product:** TinkerQuarry v1.5.2 Windows beta
 **Engine:** KimCad 0.9.4
-**Last updated:** 2026-07-21
+**Last updated:** 2026-12-02
 **License:** GPL-2.0-only
 
 This manual has three sections:
@@ -70,9 +70,11 @@ Apart from those two, the app should be read as private by default, not cloud by
    [latest GitHub Release](https://github.com/scottconverse/TinkerQuarry/releases/latest).
 
    > **Do not install v1.5.0.** It was published, then failed a full review and was moved back
-   > to pre-release; v1.5.1 is the current release. The link above always resolves to whatever
+   > to pre-release; v1.5.2 is the current release. The link above always resolves to whatever
    > is current, which is why it is not pinned to a version here.
-2. Double-click the installer.
+2. Double-click the installer. The v1.5.2 installer is code-signed (Azure Trusted Signing,
+   verified publisher Scott Converse); SmartScreen may still warn while the certificate builds
+   reputation.
 3. Launch **TinkerQuarry**.
 4. Choose your default printer and material.
 5. Start with a simple part.
@@ -264,18 +266,18 @@ twins.
 
 | Surface | Version | Notes |
 | --- | ---: | --- |
-| Product release | v1.5.1 (current release, supersedes v1.4.0) | Desktop product, README, docs, installer filename |
-| `apps/ui` | 1.5.1 | React/Tauri Studio package |
-| Tauri config | 1.5.1 | Native Windows app metadata |
-| Tauri Rust package | 1.5.1 | Native shell crate metadata |
+| Product release | v1.5.2 (current release, supersedes v1.5.1) | Desktop product, README, docs, installer filename |
+| `apps/ui` | 1.5.2 | React/Tauri Studio package |
+| Tauri config | 1.5.2 | Native Windows app metadata |
+| Tauri Rust package | 1.5.2 | Native shell crate metadata |
 | KimCad engine | 0.9.4 | Internal Python engine and `/api/health` version |
 | `apps/web` | 0.6.0 | Optional share web surface |
 | `packages/shared` | 0.4.0 | Shared TypeScript helpers |
 | OpenSCAD | 2026.03.16 | Bundled Windows snapshot, Manifold default |
 | PrintProof3D | 0.6.2 | Arm's-length printability tool |
 
-These numbers are intentionally not collapsed into one version. The current release is **v1.5.1**
-(it supersedes v1.4.0; v1.5.0 was published, failed its gate, and remains withdrawn to
+These numbers are intentionally not collapsed into one version. The current release is **v1.5.2**
+(it supersedes v1.5.1; v1.5.0 was published, failed its gate, and remains withdrawn to
 pre-release). The engine reports 0.9.4.
 
 ## Repository Layout
@@ -482,13 +484,15 @@ time.
 
 Current-tree gate evidence:
 
-- UI, engine (non-live pytest), web, and Rust/Tauri unit suites: all green on the v1.5.1 release
-  commit (exact counts are in PR #33 CI — not pinned here, so they can't go stale).
+- UI, engine (full pytest with `--strict-no-skips`), web, and Rust/Tauri unit suites: all green
+  in the v1.5.2 local release gate (exact counts are in the release record — not pinned here, so
+  they can't go stale).
 - `scripts\native-release.cmd`: passed (native tauri-CLI NSIS rebuild + runtime smoke, engine 0.9.4
   health `ok`).
-- Scoped adversarial re-gate + independent re-verify of the whole v1.5.1 delta: clear after fixes.
 - `pnpm test:e2e:tauri`: passed against the release executable.
 - `pnpm test:e2e:tauri:installed`: passed against the installed NSIS copy.
+- The GitHub Actions release gate did not run for v1.5.2: no self-hosted Windows runner is
+  registered. The local full gate above is the proof used, and the release page says so.
 
 The **only** source of truth for the published installer's checksum is `SHA256SUMS.txt` on the
 [release page you downloaded from](https://github.com/scottconverse/TinkerQuarry/releases) —
