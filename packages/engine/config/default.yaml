@@ -31,6 +31,21 @@ binaries:
   #   "<path>"       -> use this exact python.exe (must have cadquery), no auto-discovery
   # When no interpreter is found the CadQuery backend simply stays off (OpenSCAD still works).
   cadquery_python: null
+  # SolidCraft adapter prototype (TASK-17). NOT bundled and NOT staged: no redistribution
+  # permission exists for the headless CLI, and the binary is unsigned. Set an absolute path
+  # to a locally installed solidcraft-cli 0.52.0 to run the prototype; null (default) leaves
+  # it unavailable. When solidcraft.enabled is true and this is absent, the build fails
+  # closed — it never falls back to OpenSCAD. See docs/solidcraft-adapter.md.
+  solidcraft: null
+
+# SolidCraft adapter prototype (TASK-17). OFF by default: when false, every template family
+# (including pierced_mount_pad) builds through OpenSCAD exactly as before. When true, ONLY
+# the pierced_mount_pad family is routed through SolidCraft 0.52.0 (design format
+# solidcraft/75) and the adapter refuses any other document format, more than one body, or a
+# volume implausible against the family's envelope. This is a prototype seam, not a shipped
+# engine. See docs/solidcraft-adapter.md and the workstream design note.
+solidcraft:
+  enabled: false
 
 # Optional per-user paths (Stage 7). Sensible defaults; uncomment to relocate.
 # paths:
@@ -624,3 +639,4 @@ limits:
   max_output_bytes: 209715200   # 200 MB render guard
   slice_timeout_s: 600          # OrcaSlicer is CPU-bound on the 780M target; be generous
   cadquery_timeout_s: 120       # out-of-process CadQuery worker (OCCT) wall-clock limit
+  solidcraft_timeout_s: 120     # SolidCraft adapter prototype (CLI build + export)

@@ -113,11 +113,13 @@ class RenderResult:
     duration_s: float
     sanitize: SanitizeResult
     fell_back_to_stl: bool = False
-    # Which geometry backend produced this mesh ("openscad" | "cadquery"). Lets the report
-    # and the live-slider/export surfaces know whether an editable STEP is available.
+    # Which geometry backend produced this mesh ("openscad" | "cadquery" | "solidcraft").
+    # Lets the report and the live-slider/export surfaces know whether an editable STEP is
+    # available and which native source a design carries.
     backend: str = "openscad"
-    # The editable-CAD export (STEP), produced only by the CadQuery backend (Stage 8);
-    # None for OpenSCAD, which cannot emit a BREP/STEP.
+    # The editable-CAD export (STEP), produced by the CadQuery backend (Stage 8) or by the
+    # SolidCraft prototype adapter (TASK-17); None for OpenSCAD, which cannot emit a
+    # BREP/STEP.
     step_path: Path | None = None
 
 
