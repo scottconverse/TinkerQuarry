@@ -52,6 +52,13 @@ exists to fix what that review found. **It is not finished — see "Known open" 
 - The full release proof now runs automatically on a schedule and on every version tag, and
   installer signing refuses to proceed unless that proof succeeded at the exact commit being
   signed. Previously it had never run once — it was a script someone had to remember.
+- The installer now ships `THIRD_PARTY_LICENSES.md` beside its own licence file, and the licence
+  gate inspects the native engines in `tools/` and the front end's npm dependencies instead of
+  Python only. A binary or package that nothing documents is now a failure, not a silent ship.
+  Each native engine also carries its own licence text beside the binary (GPL-2.0-or-later and
+  AGPL-3.0 require the text to travel with it), the front-end notice table lists the full
+  production closure rather than the direct dependencies only, and the gate reports distinct
+  distribution records so its count no longer varies between runs on the same tree.
 
 ### Known open
 

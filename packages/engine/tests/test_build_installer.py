@@ -8,6 +8,8 @@ import ast
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -141,3 +143,216 @@ def test_verify_install_covers_the_five_contracts():
     text = (ROOT / "scripts" / "verify_install.py").read_text(encoding="utf-8")
     for marker in ("--version", "/api/health", "openscad", "/api/design", "LOCALAPPDATA"):
         assert marker in text, f"verify_install lost its {marker} check"
+
+
+# --- TASK-9: the shipped payload carries the third-party notices -------------------------------
+
+
+def _build_installer_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "build_installer_for_tests", ROOT / "scripts" / "build_installer.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_stage_licences_ships_the_third_party_notices(tmp_path, monkeypatch):
+    """The installer used to stage LICENSE only. A shipped build then carried the GPL text with
+    no notice file for OpenSCAD, OrcaSlicer, PrintProof3D, the Python runtime or the SPA."""
+    mod = _build_installer_module()
+    engine_root = tmp_path / "engine"
+    staging = tmp_path / "staging"
+    engine_root.mkdir()
+    staging.mkdir()
+    (engine_root / "LICENSE").write_text("GPL-2.0-only\n", encoding="utf-8")
+    (engine_root / "THIRD_PARTY_LICENSES.md").write_text("## 3. External engines\n", encoding="utf-8")
+    monkeypatch.setattr(mod, "ROOT", engine_root)
+    monkeypatch.setattr(mod, "STAGING", staging)
+
+    mod.stage_licences()
+
+    assert (staging / "LICENSE").is_file()
+    assert (staging / "THIRD_PARTY_LICENSES.md").read_text(encoding="utf-8").startswith("## 3.")
+
+
+def test_verify_staged_licences_requires_both_files_and_tool_notices(tmp_path, monkeypatch):
+    mod = _build_installer_module()
+    staging = tmp_path / "staging"
+    tools = staging / "tools" / "openscad"
+    tools.mkdir(parents=True)
+    (tools / "COPYING").write_text("GPL-2.0 text\n", encoding="utf-8")
+    (staging / "LICENSE").write_text("GPL-2.0-only\n", encoding="utf-8")
+    notices = staging / "THIRD_PARTY_LICENSES.md"
+    notices.write_text("OpenSCAD\nOrcaSlicer\nPrintProof3D\n", encoding="utf-8")
+    monkeypatch.setattr(mod, "STAGING", staging)
+
+    mod.verify_staged_licences()  # complete tree: clean
+
+    notices.unlink()
+    with pytest.raises(AssertionError, match="missing licence files"):
+        mod.verify_staged_licences()
+
+    notices.write_text("PrintProof3D only\n", encoding="utf-8")
+    with pytest.raises(AssertionError, match="does not name every staged native engine"):
+        mod.verify_staged_licences()
+
+
+def test_verify_staged_licences_requires_each_tool_to_carry_its_licence_text(
+    tmp_path, monkeypatch
+):
+    """Naming the engine in the notices file does not discharge a copyleft text obligation:
+    GPL-2.0-or-later (OpenSCAD) and AGPL-3.0 (OrcaSlicer) require the text to ship with it."""
+    mod = _build_installer_module()
+    staging = tmp_path / "staging"
+    (staging / "tools" / "orcaslicer").mkdir(parents=True)
+    (staging / "tools" / "orcaslicer" / "orca-slicer.exe").write_bytes(b"MZ")
+    (staging / "LICENSE").write_text("GPL-2.0-only\n", encoding="utf-8")
+    (staging / "THIRD_PARTY_LICENSES.md").write_text(
+        "OpenSCAD\nOrcaSlicer\nPrintProof3D\n", encoding="utf-8"
+    )
+    monkeypatch.setattr(mod, "STAGING", staging)
+
+    with pytest.raises(AssertionError, match="carries no licence text"):
+        mod.verify_staged_licences()
+
+    (staging / "tools" / "orcaslicer" / "LICENSE.txt").write_text("AGPL-3.0\n", encoding="utf-8")
+    mod.verify_staged_licences()
+
+
+def test_stage_tools_adds_the_pinned_licence_text_when_the_copy_lacks_it(
+    tmp_path, monkeypatch
+):
+    mod = _build_installer_module()
+    root = tmp_path / "engine"
+    for tool in ("openscad", "orcaslicer"):
+        (root / "tools" / tool).mkdir(parents=True)
+        (root / "tools" / tool / "engine.exe").write_bytes(b"MZ")
+    (root / "tools" / "orcaslicer" / "LICENSE.txt").write_text("AGPL-3.0\n", encoding="utf-8")
+    staging = tmp_path / "staging"
+    monkeypatch.setattr(mod, "ROOT", root)
+    monkeypatch.setattr(mod, "STAGING", staging)
+    ensured: list[str] = []
+
+    def fake_ensure(tool, tool_dir, **kwargs):
+        ensured.append(tool)
+        dest = tool_dir / ("COPYING" if tool == "openscad" else "LICENSE.txt")
+        if not dest.exists():
+            dest.write_text("GPL-2.0 text\n", encoding="utf-8")
+        return dest
+
+    monkeypatch.setattr(mod, "ensure_licence", fake_ensure)
+
+    mod.stage_tools()
+
+    assert ensured == ["openscad", "orcaslicer"], "every staged engine gets its text checked"
+    assert (staging / "tools" / "orcaslicer" / "LICENSE.txt").is_file()
+    assert (staging / "tools" / "openscad" / "COPYING").is_file()
+
+
+def test_stage_printproof3d_ships_its_mit_text(tmp_path, monkeypatch):
+    mod = _build_installer_module()
+
+    def fake_download(url, sha256, dest):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"MZ")
+
+    def fake_ensure(tool, target, **kwargs):
+        assert tool == "printproof3d"
+        (target / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+        return target / "LICENSE"
+
+    monkeypatch.setattr(mod, "DIST", tmp_path / "dist")
+    monkeypatch.setattr(mod, "STAGING", tmp_path / "staging")
+    monkeypatch.setattr(mod, "_download_verified", fake_download)
+    monkeypatch.setattr(mod, "ensure_licence", fake_ensure)
+
+    mod.stage_printproof3d()
+
+    target = tmp_path / "staging" / "tools" / "printproof3d"
+    assert (target / "printproof3d.exe").is_file()
+    assert (target / "LICENSE").is_file()
+    assert "MIT" in (target / "LICENSE").read_text(encoding="utf-8")
+
+
+# --- the licence-text manifest (scripts/tool_licences.py) -------------------------------------
+
+
+def _tool_licences_module():
+    import importlib.util
+    import sys
+
+    spec = importlib.util.spec_from_file_location(
+        "tool_licences_for_tests", ROOT / "scripts" / "tool_licences.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    # dataclass() resolves its string annotations through sys.modules[cls.__module__].
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_every_staged_tool_has_a_pinned_licence_text():
+    mod = _build_installer_module()
+    licences = _tool_licences_module()
+
+    for tool in mod.STAGED_TOOL_NOTICES:
+        spec = licences.TOOL_LICENCES[tool]
+        assert re.fullmatch(r"[0-9a-f]{64}", spec.sha256), f"{tool}: digest must be pinned"
+        assert spec.url.startswith("https://"), f"{tool}: the text must come from https"
+        assert spec.filename.lower() in licences.LICENCE_TEXT_NAMES
+        assert spec.license_id, f"{tool}: record what the text actually licenses"
+
+
+def test_download_licence_refuses_a_text_that_changed_upstream(tmp_path):
+    licences = _tool_licences_module()
+
+    class Response:
+        def __init__(self, body):
+            self.body = body
+
+        def read(self):
+            return self.body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    with pytest.raises(RuntimeError, match="changed"):
+        licences.download_licence(
+            "printproof3d", tmp_path, urlopen=lambda url, timeout=0: Response(b"other text")
+        )
+
+    pinned = b"MIT License\n\nCopyright (c) 2026\n"
+    import hashlib
+
+    body = Response(pinned)
+    licences.TOOL_LICENCES["printproof3d"] = licences.ToolLicence(
+        filename="LICENSE",
+        url="https://example.invalid/LICENSE",
+        sha256=hashlib.sha256(pinned).hexdigest(),
+        license_id="MIT",
+    )
+    dest = licences.download_licence(
+        "printproof3d", tmp_path, urlopen=lambda url, timeout=0: body
+    )
+    assert dest.name == "LICENSE" and dest.read_bytes() == pinned
+
+
+def test_stage_payload_calls_the_licence_stage():
+    # Structural guard: deleting the call would silently return to LICENSE-only staging.
+    text = (ROOT / "scripts" / "build_installer.py").read_text(encoding="utf-8")
+    assert "stage_licences()" in text
+    assert "verify_staged_licences()" in text
+
+
+def test_the_engine_ships_a_third_party_notice_file():
+    notices = ROOT / "THIRD_PARTY_LICENSES.md"
+    assert notices.is_file(), "the file build_installer stages must exist in the engine payload"
+    text = notices.read_text(encoding="utf-8")
+    for marker in ("OpenSCAD", "OrcaSlicer", "PrintProof3D"):
+        assert marker in text, f"THIRD_PARTY_LICENSES.md no longer names {marker}"

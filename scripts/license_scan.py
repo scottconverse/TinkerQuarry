@@ -5,10 +5,11 @@ environment plus the engine source tree:
 
     packages/engine/.venv/Scripts/python.exe scripts/license_scan.py
 
-Three checks, all license-driven, scoped to the SHIPPED bundle — the distributions named in
-``packages/engine/requirements.lock`` (what the installer venv contains). Dev-only tooling
-(pytest, playwright, coverage …) is installed in the same venv but never distributed, so it
-is out of scope by construction, not by exemption list.
+Five checks, all license-driven, scoped to the SHIPPED bundle — the distributions named in
+``packages/engine/requirements.lock`` (what the installer venv contains), plus the native tools
+and front-end packages that also ship. Dev-only tooling (pytest, playwright, coverage …) is
+installed in the same venv but never distributed, so it is out of scope by construction, not by
+exemption list.
 
 1. FORBIDDEN packages must not appear in the lock or the venv (the openai SDK and its tail —
    removed in v1.5-1; their return would mean someone re-added the dependency).
@@ -18,6 +19,19 @@ is out of scope by construction, not by exemption list.
 3. Every other shipped distribution must carry a license from the GPL-2.0-only-compatible
    allowlist. Unknown/unparseable metadata FAILS the gate — triage it into OVERRIDES with the
    verified license and a source, so every exception is explicit and reviewable.
+4. Native engines staged into ``packages/engine/tools/`` (shipped inside the installer and
+   invoked as subprocesses) are checked against an explicit allowlist, must each have a notice
+   entry in ``packages/engine/THIRD_PARTY_LICENSES.md`` §3, and must carry their OWN licence text
+   beside the binary. A binary can carry any license; metadata cannot be read from it reliably, so
+   the allowlist plus the notice is the control, and GPL-2.0-or-later/AGPL-3.0 additionally
+   require the text itself to be distributed. An unknown directory in ``tools/``, or an allowed
+   one with no licence text, FAILS — the fix is to state what it is, its license, and where that
+   was verified.
+5. The production npm dependency CLOSURE of ``apps/ui`` (direct dependencies plus everything the
+   lockfile graph pulls in) is checked against the front-end section (§6) of the same notices
+   file. ``node_modules`` is not redistributed, but the compiled bundle is, so a production
+   package that no notice entry names — or one whose row records no licence — FAILS. Dev-only
+   npm tooling is out of scope by construction, exactly like the Python dev tooling above.
 
 License-expression semantics: only a real SPDX ``License-Expression`` (PEP 639) carries a
 formal grammar, so only there does ``OR`` mean a choice we may elect (ANY branch allowed
@@ -33,6 +47,7 @@ Exit 0 = clean; exit 1 = violations (each printed); exit 2 = usage error.
 from __future__ import annotations
 
 import ast
+import json
 import re
 import sys
 from importlib import metadata
@@ -41,6 +56,29 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 ENGINE_SRC = REPO / "packages" / "engine" / "src" / "kimcad"
 LOCK_FILE = REPO / "packages" / "engine" / "requirements.lock"
+# The installer stages these; see build_installer.stage_tools()/stage_licences().
+TOOLS_DIR = REPO / "packages" / "engine" / "tools"
+NOTICES_FILE = REPO / "packages" / "engine" / "THIRD_PARTY_LICENSES.md"
+UI_PACKAGE_JSON = REPO / "apps" / "ui" / "package.json"
+PNPM_LOCK = REPO / "pnpm-lock.yaml"
+ENGINE_SCRIPTS = REPO / "packages" / "engine" / "scripts"
+
+# The engine's own scripts are the record of which licence text each tool carries, and this
+# directory holds the lockfile reader; import both by path so the gate reads exactly what the
+# build and the §6 generator read, however the gate itself was loaded (script or test loader).
+sys.path.insert(0, str(ENGINE_SCRIPTS))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_licences import licence_texts, missing_licence_message  # noqa: E402
+from npm_notices import production_closure  # noqa: E402
+
+# Native engines that may be shipped in tools/<name>/. The VALUE is the marker its notice
+# entry must contain — the SPDX text itself lives in THIRD_PARTY_LICENSES.md §3, which is the
+# human review surface. Adding an entry here is a code-review event, like OVERRIDES.
+TOOLS_ALLOWED = {
+    "openscad": "OpenSCAD",
+    "orcaslicer": "OrcaSlicer",
+    "printproof3d": "PrintProof3D",
+}
 
 # Must not be installed in the bundle venv at all.
 FORBIDDEN = {"openai", "distro"}
@@ -209,18 +247,145 @@ def check_imports(src_root: Path = ENGINE_SRC) -> list[str]:
     return violations
 
 
+def _notices(notice_file: Path = NOTICES_FILE) -> str:
+    """The notices text, or "" when missing — a missing file then fails every notice check
+    (with one clear message per consumer) instead of raising a traceback."""
+    try:
+        return notice_file.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def check_tools(tools_dir: Path = TOOLS_DIR, notice_file: Path = NOTICES_FILE) -> list[str]:
+    """Native engines in ``tools/`` are distributed binaries: their license cannot be read from
+    metadata like a wheel's, so an explicit allowlist PLUS a notice entry is the control.
+
+    Three conditions, all mechanical: the directory is allowlisted, the notices file names the
+    engine, and the engine's own licence text sits beside its binary (GPL-2.0-or-later and
+    AGPL-3.0 require the text to travel with the distribution — a notices entry does not
+    discharge that). An absent/empty ``tools/`` is not a violation: nothing was fetched, so
+    nothing ships."""
+    if not tools_dir.is_dir():
+        return []
+    notice = _notices(notice_file)
+    violations: list[str] = []
+    for child in sorted(tools_dir.iterdir()):
+        name = child.name.lower()
+        marker = TOOLS_ALLOWED.get(name)
+        if marker is None:
+            violations.append(
+                f"unknown native tool '{child.name}' in {tools_dir.name}/ — add it to "
+                "TOOLS_ALLOWED with its license AND a THIRD_PARTY_LICENSES.md §3 notice entry "
+                "(state what it is, its license, and where that was verified)"
+            )
+            continue
+        if marker not in notice:
+            violations.append(
+                f"native tool '{child.name}' ships without a THIRD_PARTY_LICENSES.md notice "
+                f"mentioning {marker}"
+            )
+        if not licence_texts(child):
+            violations.append(missing_licence_message(name, child))
+    return violations
+
+
+def check_npm_frontend(
+    package_json: Path = UI_PACKAGE_JSON,
+    notice_file: Path = NOTICES_FILE,
+    lock_file: Path | None = None,
+) -> list[str]:
+    """Every package in the front end's PRODUCTION dependency closure must be named in the
+    notices file's front-end section by its exact backticked package name and record a licence
+    (a table row such as "| `react` | 18.3.1 | MIT |").
+
+    The closure, not just ``package.json``'s direct list: the compiled SPA bundles everything the
+    direct dependencies pull in, and the first version of this check covered 46 direct rows while
+    another 72 packages shipped unnamed. ``lock_file`` defaults to the repository lockfile when
+    ``package_json`` is the real UI manifest; pass one explicitly to check another tree, or
+    ``None`` to fall back to the direct dependencies only (no lockfile, no closure to read).
+
+    Dev-only packages are not distributed and stay out of scope. This deliberately does not infer
+    licences from ``package.json`` (most npm packages do not declare one there): the notices file
+    is the reviewed record, and the gate's job is to make sure nothing ships that the record does
+    not name — including a row that records no licence at all (UNKNOWN)."""
+    package_json = Path(package_json)
+    if not package_json.is_file():
+        return []
+    try:
+        pkg = json.loads(package_json.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"cannot read {package_json} for the front-end license check: {e}"]
+    deps = sorted((pkg.get("dependencies") or {}).keys())
+    if not deps:
+        return []
+    notice = _notices(notice_file)
+    start = notice.find("## 6. Front-end dependencies")
+    if start == -1:
+        return [
+            "THIRD_PARTY_LICENSES.md has no '## 6. Front-end dependencies' section (§6) — the "
+            "front-end notice record is missing entirely"
+        ]
+    section = notice[start:]
+    names = set(deps)
+    lock = lock_file
+    if lock is None and package_json.resolve() == UI_PACKAGE_JSON.resolve():
+        lock = PNPM_LOCK
+    if lock is not None and Path(lock).is_file():
+        try:
+            closure = production_closure(Path(lock).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            return [f"cannot read the front-end dependency closure from {Path(lock).name}: {e}"]
+        names |= {name for name, _ in closure}
+    violations = [
+        f"front-end production package '{dep}' has no entry in THIRD_PARTY_LICENSES.md §6 — "
+        "add the package with its license (or remove it from the dependency graph)"
+        for dep in sorted(names)
+        # Backticked exact name: a bare substring test let 'ai' match "maintained" and 'react'
+        # match "@react-three/fiber", so the notice could name nothing and still pass.
+        if f"`{dep}`" not in section
+    ]
+    for dep in sorted(names):
+        row = re.search(
+            rf"^\| `{re.escape(dep)}` \|[^|]*\| *UNKNOWN *\|", section, re.MULTILINE
+        )
+        if row:
+            violations.append(
+                f"front-end production package '{dep}' is recorded in §6 with no licence "
+                "(UNKNOWN) — determine it and regenerate the table"
+            )
+    return violations
+
+
+def distinct_installed() -> int:
+    """Distinct ``(name, version)`` records installed, NOT metadata directories.
+
+    A venv can hold more than one metadata directory for the same record (an interrupted
+    ``pip install`` leaves ``xxx-1.0.dist-info`` beside a second copy), which made the PASS line
+    print two different counts for the same tree. Counting distinct records can only ever report
+    one number, and the checks above already de-duplicate by name."""
+    records = set()
+    for dist in metadata.distributions():
+        name = _canon(dist.metadata.get("Name") or "")
+        if name:
+            records.add((name, dist.version or ""))
+    return len(records)
+
+
 def main() -> int:
     if not ENGINE_SRC.is_dir():
         print(f"ERROR: engine source not found at {ENGINE_SRC}", file=sys.stderr)
         return 2
-    violations = check_installed() + check_imports()
+    violations = check_installed() + check_imports() + check_tools() + check_npm_frontend()
     if violations:
         print("LICENSE GATE: FAIL")
         for v in violations:
             print(f"  {v}")
         return 1
-    n = sum(1 for _ in metadata.distributions())
-    print(f"LICENSE GATE: PASS ({n} distributions checked, imports clean)")
+    print(
+        f"LICENSE GATE: PASS ({distinct_installed()} distinct distributions checked, imports "
+        f"clean, {len(TOOLS_ALLOWED)} native tools allowed and carrying their licence text, "
+        "front-end closure notices complete)"
+    )
     return 0
 
 
