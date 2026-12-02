@@ -40,7 +40,7 @@ intended behavior.
 | Engine coverage | Passed | full engine pytest lane green, `--strict-no-skips`, in the v1.5.2 local release gate |
 | Browser e2e | Passed | Playwright lane green in the v1.5.2 local release gate |
 | Rust/Tauri tests | Passed | `pnpm test:rust` in the v1.5.2 gate |
-| Rust dependency audit | Passed with scoped upstream exception | `pnpm test:rust:audit` ignores only `RUSTSEC-2026-0194` and `RUSTSEC-2026-0195`, both from the currently latest `plist -> quick-xml` dependency path |
+| Rust dependency audit | Passed with scoped exceptions | `pnpm test:rust:audit` ignores `RUSTSEC-2026-0194` and `RUSTSEC-2026-0195` (the upstream-unfixed `plist -> quick-xml` path) and `RUSTSEC-2026-0462` (`rmcp` Streamable HTTP client response buffering). The app enables only rmcp's server features (`server`, `transport-streamable-http-server`); no client transport feature is enabled directly or transitively, so the vulnerable client code is not compiled. The fix requires a major rmcp 3.x port, tracked separately. `url` 2.5.9 and `cookie` 0.18.3 are upgraded for their advisories rather than ignored. |
 | Native release build | Passed | `scripts\native-release.cmd` built `TinkerQuarry_1.5.2_x64-setup.exe` |
 | Tauri runtime smoke | Passed | `pnpm test:e2e:tauri` against a fresh isolated profile: engine health `0.9.5`, OpenSCAD + OrcaSlicer present |
 | Installed NSIS smoke | Passed | `pnpm test:e2e:tauri:installed`: installs the built setup.exe into a temp dir and drives the native build/slice/send workflow; engine health `0.9.5` |
