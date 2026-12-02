@@ -29,6 +29,10 @@ on:
   push:
     branches:
       - main
+  # Manual trigger. This workflow is the only producer of the required checks on `main`, so a
+  # ref that needs them (a PR head after a dropped synchronize event, for example) can be run
+  # on demand instead of waiting for another push. A dispatch counts as code, so every job runs.
+  workflow_dispatch:
 
 jobs:
   # Docs-only changes start no CI run (docs get push, merge and publish only).
