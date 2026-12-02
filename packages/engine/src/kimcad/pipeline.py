@@ -50,6 +50,11 @@ from kimcad.slicer import (
     resolve_slice_settings,
     slice_model,
 )
+from kimcad.solidcraft_adapter import (
+    PROTOTYPE_FAMILY,
+    SolidCraftAdapter,
+    SolidCraftError,
+)
 from kimcad.templates import (
     TemplateMatch,
     TemplateRegistry,
@@ -402,6 +407,7 @@ class Pipeline:
         max_render_retries: int = 2,
         plan_retries: int = 1,
         history: HistoryStore | None = None,
+        solidcraft_adapter: SolidCraftAdapter | None = None,
     ):
         self.config = config
         self.printer = printer
@@ -422,6 +428,10 @@ class Pipeline:
         # closed. Default 1 on the user path; the measurement harnesses (`kimcad bench`,
         # `kimcad bakeoff`) pin 0 so they keep seeing a model's RAW single-sample reliability.
         self.plan_retries = max(0, plan_retries)
+        # The SolidCraft prototype seam (TASK-17), OFF by default. Injected so the adapter is
+        # tested offline; when None it is built from config on first use and the flag decides
+        # whether it is ever reached. See solidcraft_adapter.py for the gates.
+        self.solidcraft_adapter = solidcraft_adapter
 
     def _default_renderer(self, scad: str, out_dir: Path, basename: str) -> RenderResult:
         return render_scad(
@@ -1016,6 +1026,13 @@ class Pipeline:
         in-range parameters — no model call), render once, and run the Gate against the
         template's declared envelope.
 
+        Prototype seam (TASK-17): when ``solidcraft.enabled`` is on and the family is
+        ``PROTOTYPE_FAMILY``, SolidCraft builds the geometry instead of the OpenSCAD
+        renderer, and the native document text rides the ``scad`` slot. The adapter's own
+        format/body/volume gates run first; the shared tail below still applies the
+        pipeline-level stray-body guard, so a misbehaving adapter cannot bypass it. OFF by
+        default: the OpenSCAD path is byte-for-byte unchanged when the flag is false.
+
         No feedback loop: re-rendering identical SCAD can't change the outcome, so a
         render/blocked error is surfaced directly rather than retried, and a part that
         fails the Gate (e.g. too big for the build volume) fails closed — the fix is to
@@ -1023,15 +1040,30 @@ class Pipeline:
         the same 7-tuple as the LLM path with ``attempts`` fixed at 1.
         """
         emit = progress or (lambda _phase: None)
-        scad = match.scad()
-        try:
-            # No "generating" phase here — the template SCAD is a pure function, no model call.
-            emit("rendering")
-            render = self.renderer(scad, out_dir, basename)
-        except (RenderError, BlockedCodeError) as e:
-            # A proven library module shouldn't fail to render; surface it as a real defect
-            # rather than mask it with an LLM fallback (no-match is the only fallback path).
-            return None, scad, None, None, None, 1, str(e)
+        use_solidcraft = (
+            self.config.solidcraft_enabled() and match.family.name == PROTOTYPE_FAMILY
+        )
+        if use_solidcraft:
+            try:
+                emit("rendering")
+                build = self._solidcraft_adapter_for_build().render(match, out_dir, basename)
+            except SolidCraftError as e:
+                # Fail closed and loudly. Never fall back to OpenSCAD: a silent fallback
+                # would hide the very result (format drift, a severed part) this seam
+                # exists to catch.
+                return None, "", None, None, None, 1, str(e)
+            render, scad = build.render, build.document_text
+        else:
+            scad = match.scad()
+            try:
+                # No "generating" phase here — the template SCAD is a pure function, no model
+                # call.
+                emit("rendering")
+                render = self.renderer(scad, out_dir, basename)
+            except (RenderError, BlockedCodeError) as e:
+                # A proven library module shouldn't fail to render; surface it as a real defect
+                # rather than mask it with an LLM fallback (no-match is the only fallback path).
+                return None, scad, None, None, None, 1, str(e)
 
         mesh = load_mesh(render.output_path)
         mesh, mesh_report = validate_mesh(mesh)
@@ -1059,6 +1091,16 @@ class Pipeline:
             )
         gate = run_gate(mesh_report, plan, self.printer, self.material)
         return render, scad, mesh, mesh_report, gate, 1, None
+
+    def _solidcraft_adapter_for_build(self) -> SolidCraftAdapter:
+        """The injected adapter, or one built from config. Constructing it is cheap and does
+        not touch the binary; a missing binary surfaces at ``render`` as a refusal."""
+        if self.solidcraft_adapter is not None:
+            return self.solidcraft_adapter
+        return SolidCraftAdapter(
+            binary=self.config.solidcraft_binary(),
+            timeout_s=self.config.solidcraft_timeout_s(),
+        )
 
     @staticmethod
     def _feed_back(thread: list[dict[str, str]], scad: str, message: str) -> None:

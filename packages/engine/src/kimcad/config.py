@@ -255,6 +255,33 @@ class Config:
         p = p if p.is_absolute() else (PROJECT_ROOT / p)
         return p if p.exists() else None
 
+    def solidcraft_enabled(self) -> bool:
+        """The SolidCraft adapter prototype flag (TASK-17). OFF by default.
+
+        When false (the shipped default), the plate template builds through OpenSCAD exactly
+        as before. When true, only ``pierced_mount_pad`` is routed through SolidCraft and the
+        adapter fails closed on a wrong document format, extra bodies, or an implausible
+        volume. This is a prototype seam, not a shipped engine."""
+        return bool(self._d.get("solidcraft", {}).get("enabled", False))
+
+    def solidcraft_binary(self) -> Path | None:
+        """The SolidCraft CLI, or None when it isn't configured or present.
+
+        Not bundled: no redistribution permission exists and the binary is unsigned, so the
+        default is null. Unlike :meth:`printproof3d_binary`, absence is not soft at the call
+        site — the adapter refuses the build rather than falling back to OpenSCAD."""
+        raw = self._d.get("binaries", {}).get("solidcraft")
+        if not raw or raw is False:
+            return None
+        p = Path(raw)
+        p = p if p.is_absolute() else (PROJECT_ROOT / p)
+        return p if p.is_file() else None
+
+    def solidcraft_timeout_s(self) -> int:
+        """Wall-clock limit for one SolidCraft CLI invocation (default 120s)."""
+        return int(self._d.get("limits", {}).get("solidcraft_timeout_s", 120))
+
+
     def cadquery_interpreter(self) -> Path | None:
         """Resolve the Python interpreter the CadQuery backend runs in, or None when CadQuery
         isn't available (the backend then stays off — graceful absence, like
