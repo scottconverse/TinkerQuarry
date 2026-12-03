@@ -9,9 +9,15 @@ const host = process.env.TAURI_DEV_HOST;
 // token on state-changing POSTs (the engine, run with TINKERQUARRY_DEV_TOKEN, accepts it).
 // Shared between the dev server and `vite preview` (the release e2e lane) so both substrates
 // reach the engine identically.
+// The release e2e lane can move the engine off the default port (`TQ_E2E_ENGINE_PORT` in
+// playwright.config.ts). The proxy has to follow it, or the SPA's /api calls reach whatever else
+// is bound to 8765 and every journey times out instead of failing on its own assertion.
+// @ts-expect-error process is a nodejs global
+const enginePort = process.env.TQ_E2E_ENGINE_PORT || '8765';
+
 const engineProxy = {
   '/api': {
-    target: 'http://127.0.0.1:8765',
+    target: `http://127.0.0.1:${enginePort}`,
     changeOrigin: true,
     // @ts-expect-error process is a nodejs global
     headers: { 'X-KimCad-Session': process.env.TINKERQUARRY_DEV_TOKEN || 'tq-dev-token' },
