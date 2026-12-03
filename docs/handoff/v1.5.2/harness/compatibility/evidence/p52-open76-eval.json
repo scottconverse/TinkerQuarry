@@ -1,0 +1,156 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 7117.809724509618,
+      "bbox": {
+        "max": [
+          50.0,
+          50.0,
+          10.000000000000002
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        25.0,
+        25.0,
+        5.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 15,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 6
+      },
+      "faces": 7,
+      "kernel": {
+        "edges": 15,
+        "faces": 7,
+        "shells": 1,
+        "vertices": 10
+      },
+      "mass_g": 31.996709092304325,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Plate",
+      "notes": [],
+      "vertices": 10,
+      "volume_mm3": 24803.65045915064
+    }
+  ],
+  "body_count": 1,
+  "newer_file": {
+    "format": 76,
+    "not_understood": [],
+    "notice": "Saved by a newer SolidCraft (format 76, this version reads up to 75). If something's missing, update.",
+    "reads_up_to": 75,
+    "unknown_changes": []
+  },
+  "params": [
+    {
+      "comment": "plate width",
+      "error": null,
+      "expression": "50 mm",
+      "model": false,
+      "name": "plate_w",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "plate depth",
+      "error": null,
+      "expression": "50 mm",
+      "model": false,
+      "name": "plate_d",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "plate height",
+      "error": null,
+      "expression": "10 mm",
+      "model": false,
+      "name": "plate_h",
+      "unit": "mm",
+      "value": 10.0
+    },
+    {
+      "comment": "driving bore diameter",
+      "error": null,
+      "expression": "5 mm",
+      "model": false,
+      "name": "bore_d",
+      "unit": "mm",
+      "value": 5.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bore_d",
+      "model": true,
+      "name": "d4",
+      "unit": "mm",
+      "value": 5.0
+    }
+  ],
+  "sketches": [
+    {
+      "curves": 1,
+      "dof": 0,
+      "id": 2,
+      "name": "Bore",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    }
+  ],
+  "timeline": [
+    {
+      "error": null,
+      "id": 1,
+      "ms": 5.5535000000000005,
+      "name": "Plate",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 2,
+      "ms": 0.45990000000000003,
+      "name": "Bore",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 3,
+      "ms": 18.281599999999997,
+      "name": "Bore Cut",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    }
+  ],
+  "total": {
+    "area_mm2": 7117.809724509618,
+    "edges": 15,
+    "faces": 7,
+    "mass_g": 31.996709092304325,
+    "open_bodies_skipped": 0,
+    "vertices": 10,
+    "volume_mm3": 24803.65045915064
+  },
+  "warnings": [
+    "Saved by a newer SolidCraft (format 76, this version reads up to 75). If something's missing, update."
+  ]
+}

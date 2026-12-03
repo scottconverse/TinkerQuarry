@@ -1,0 +1,1422 @@
+{
+  "repo": "WORKSPACE/solidcraft-resolver\\tinkerquarry",
+  "source_root": "WORKSPACE/solidcraft-resolver\\tinkerquarry\\packages\\engine\\src",
+  "fixture_sha256_source": "fixtures/sample-design-plan-plate.json",
+  "fixture_raw": {
+    "object_type": "plate",
+    "user_intent": "create a rectangular plate of size 50x50mm and depth 10mm, with a central hole diameter of 5mm.",
+    "units": "mm",
+    "dimensions": {
+      "x_mm": 50.0,
+      "y_mm": 50.0,
+      "z_mm": 10.0
+    },
+    "features": [
+      {
+        "kind": "hole",
+        "description": "central hole diameter of 5mm.",
+        "critical": true
+      }
+    ],
+    "assumptions": [
+      "the central hole is centered at the center of the plate."
+    ],
+    "open_questions": [],
+    "printer_profile": null,
+    "material": null
+  },
+  "fixture_tinkerquarry_parse": {
+    "raw": {
+      "ok": false,
+      "errors": [
+        {
+          "loc": [
+            "summary"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "features",
+            0,
+            "type"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ]
+    },
+    "after_normalize": {
+      "ok": false,
+      "errors": [
+        {
+          "loc": [
+            "summary"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        },
+        {
+          "loc": [
+            "features",
+            0,
+            "type"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "label": "fixture: translated plan + fixture prose as the prompt",
+      "prompt": "create a rectangular plate of size 50x50mm and depth 10mm, with a central hole diameter of 5mm.",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "central hole diameter of 5mm.",
+          "diameter_mm": null,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "fixture: translated plan, prompt carries no bore number",
+      "prompt": "make me the plate from the design plan",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0
+      },
+      "plan_bbox": null,
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "central hole diameter of 5mm.",
+          "diameter_mm": null,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "fixture: typed feature only (diameter_mm=5), bbox 50/50/10, empty dimensions",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {},
+      "plan_bbox": [
+        50.0,
+        50.0,
+        10.0
+      ],
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "central hole diameter of 5mm",
+          "diameter_mm": 5.0,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {},
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "fixture: raw KimCadCodex dimension keys (x_mm/y_mm/z_mm) fed through unchanged",
+      "prompt": "create a rectangular plate of size 50x50mm and depth 10mm, with a central hole diameter of 5mm.",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "x_mm": 50.0,
+        "y_mm": 50.0,
+        "z_mm": 10.0,
+        "depth": 50.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "central hole diameter of 5mm",
+          "diameter_mm": null,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 60.0,
+          "depth": 50.0,
+          "height": 6.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated depth of 50 mm.",
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "x_mm": 50.0,
+          "y_mm": 50.0,
+          "z_mm": 10.0,
+          "depth": 50.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "x_mm": 50.0,
+          "y_mm": 50.0,
+          "z_mm": 10.0,
+          "depth": 50.0,
+          "hole_d": 5.0,
+          "width": 60.0,
+          "height": 6.0
+        },
+        "expected_bbox_mm": [
+          60.0,
+          50.0,
+          6.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 60; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 6; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "anchored: '5 mm bore'",
+      "prompt": "a 50 x 50 x 10 mm plate with a 5 mm bore",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "anchored: '5 mm hole'",
+      "prompt": "a 50 x 50 x 10 mm plate with a 5 mm hole",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "anchored: '5 mm diameter'",
+      "prompt": "a 50 x 50 x 10 mm plate with a 5 mm diameter hole",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "anchored: '5mm' glued to unit",
+      "prompt": "create a rectangular plate of size 50x50mm and depth 10mm, with a central hole diameter of 5mm.",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "unanchored: '5 mm' with no dimension word",
+      "prompt": "a 50 x 50 x 10 mm plate, 5 mm please",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "unanchored: 'of 5' (number not followed by mm)",
+      "prompt": "a plate with a central hole of diameter 5",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "unanchored: 'Ø5' (no mm token)",
+      "prompt": "a 50 x 50 x 10 mm plate with a Ø5 hole",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "out of range: '500 mm bore'",
+      "prompt": "a 50 x 50 x 10 mm plate with a 500 mm bore",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "order trap: plate diameter stated first",
+      "prompt": "a 50 mm diameter plate with a 5 mm bore",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 50.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 49.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 50 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 50.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 49.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 49.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 49; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "two bore-ish words, one number (still a unique claimant)",
+      "prompt": "a 50 x 50 x 10 mm plate with a hole and a bore, 5 mm",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan dimension key 'hole_d' = 5",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan dimension key 'hole' = 5",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole": 5.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan dimension key 'bore' = 5",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "bore": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "bore": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "bore": 5.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan dimension key 'diameter' = 5",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "diameter": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "diameter": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "diameter": 5.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan dimension key 'hole_diameter' = 5",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_diameter": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_diameter": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_diameter": 5.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan bbox only (50/50/10), no dimensions, no features",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {},
+      "plan_bbox": [
+        50.0,
+        50.0,
+        10.0
+      ],
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {},
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "planner already wrote hole_d=8 while the prose says '5 mm bore'",
+      "prompt": "a 50 x 50 x 10 mm plate with a 5 mm bore",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 8.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "empty prompt (plan replay / no prompt text available)",
+      "prompt": "",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0
+      },
+      "plan_bbox": null,
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "central hole diameter of 5mm.",
+          "diameter_mm": null,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "conflicting evidence: feature diameter_mm=20, plan hole_d=5",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "20 mm bore",
+          "diameter_mm": 20.0,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan hole_d=200 (out of range, clamped)",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 200.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 49.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 200.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 49.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 49.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 49; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "plan with nothing but object_type 'plate'",
+      "prompt": "a plate",
+      "plan_object_type": "plate",
+      "plan_dimensions": {},
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 60.0,
+          "depth": 40.0,
+          "height": 6.0,
+          "hole_d": 8.0
+        },
+        "bind_notes": [],
+        "plan_dimensions_after_bind": {},
+        "pipeline_merged_dimensions": {
+          "width": 60.0,
+          "depth": 40.0,
+          "height": 6.0,
+          "hole_d": 8.0
+        },
+        "expected_bbox_mm": [
+          60.0,
+          40.0,
+          6.0
+        ],
+        "hole_d": 8.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 60; // [10:1:170]\ndepth = 40; // [10:1:170]\nheight = 6; // [2:1:60]\nhole_d = 8; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "object_type 'mounting plate' alias",
+      "prompt": "a 50 x 50 x 10 mm mounting plate with a 5 mm bore",
+      "plan_object_type": "mounting plate",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [],
+      "result": {
+        "family": "pierced_mount_pad",
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "bind_notes": [
+          "Used your stated hole diameter of 5 mm."
+        ],
+        "plan_dimensions_after_bind": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "pipeline_merged_dimensions": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "expected_bbox_mm": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "hole_d": 5.0,
+        "emitted_scad": "use <library/parts.scad>;\nwidth = 50; // [10:1:170]\ndepth = 50; // [10:1:170]\nheight = 10; // [2:1:60]\nhole_d = 5; // [2:0.5:80]\npierced_mount_pad(width=width, depth=depth, height=height, hole_d=hole_d);\n"
+      }
+    },
+    {
+      "label": "derive_only: typed feature diameter_mm=5, empty dims, bbox 50/50/10",
+      "plan_dimensions": {},
+      "plan_bbox": [
+        50.0,
+        50.0,
+        10.0
+      ],
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "5 mm bore",
+          "diameter_mm": 5.0,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 8.0
+        },
+        "hole_d": 8.0,
+        "family": "pierced_mount_pad",
+        "bind_notes": []
+      }
+    },
+    {
+      "label": "derive_only: typed feature diameter_mm=5, empty dims, no bbox",
+      "plan_dimensions": {},
+      "plan_bbox": null,
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "5 mm bore",
+          "diameter_mm": 5.0,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "derived_values": {
+          "width": 60.0,
+          "depth": 40.0,
+          "height": 6.0,
+          "hole_d": 8.0
+        },
+        "hole_d": 8.0,
+        "family": "pierced_mount_pad",
+        "bind_notes": []
+      }
+    },
+    {
+      "label": "derive_only: typed feature diameter_mm=5 AND named dim hole_d=5",
+      "plan_dimensions": {
+        "width": 50.0,
+        "depth": 50.0,
+        "height": 10.0,
+        "hole_d": 5.0
+      },
+      "plan_bbox": null,
+      "plan_features": [
+        {
+          "type": "hole",
+          "description": "5 mm bore",
+          "diameter_mm": 5.0,
+          "width_mm": null,
+          "depth_mm": null,
+          "count": null,
+          "spacing_mm": null,
+          "position": null,
+          "notes": null
+        }
+      ],
+      "result": {
+        "derived_values": {
+          "width": 50.0,
+          "depth": 50.0,
+          "height": 10.0,
+          "hole_d": 5.0
+        },
+        "hole_d": 5.0,
+        "family": "pierced_mount_pad",
+        "bind_notes": []
+      }
+    }
+  ],
+  "family_spec": {
+    "family": "pierced_mount_pad",
+    "object_types": [
+      "plate",
+      "mounting plate",
+      "pierced mount pad",
+      "drilled mount pad",
+      "bored mount pad",
+      "through hole pad",
+      "bolt down pad",
+      "centered hole pad"
+    ],
+    "params": [
+      {
+        "name": "width",
+        "default": 60.0,
+        "min": 10.0,
+        "max": 170.0,
+        "step": 1.0,
+        "dim_keys": [
+          "width"
+        ],
+        "bbox_axis": 0,
+        "prompt_anchor_words": [
+          "width"
+        ]
+      },
+      {
+        "name": "depth",
+        "default": 40.0,
+        "min": 10.0,
+        "max": 170.0,
+        "step": 1.0,
+        "dim_keys": [
+          "depth"
+        ],
+        "bbox_axis": 1,
+        "prompt_anchor_words": [
+          "depth"
+        ]
+      },
+      {
+        "name": "height",
+        "default": 6.0,
+        "min": 2.0,
+        "max": 60.0,
+        "step": 1.0,
+        "dim_keys": [
+          "height",
+          "thickness"
+        ],
+        "bbox_axis": 2,
+        "prompt_anchor_words": [
+          "height",
+          "thickness"
+        ]
+      },
+      {
+        "name": "hole_d",
+        "default": 8.0,
+        "min": 2.0,
+        "max": 80.0,
+        "step": 0.5,
+        "dim_keys": [
+          "hole_d",
+          "hole_diameter",
+          "bore",
+          "diameter"
+        ],
+        "bbox_axis": null,
+        "prompt_anchor_words": [
+          "bore",
+          "diameter",
+          "hole"
+        ]
+      }
+    ],
+    "gaps": [
+      [
+        "hole_d",
+        "width",
+        1.0,
+        1.0
+      ],
+      [
+        "hole_d",
+        "depth",
+        1.0,
+        1.0
+      ]
+    ],
+    "tier": "benchmarked"
+  },
+  "anchor_overlaps": {}
+}

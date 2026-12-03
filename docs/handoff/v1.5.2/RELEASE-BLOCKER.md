@@ -1,0 +1,23 @@
+# Windows release blocker
+
+**Status: no complete release gate, no 1.5.2 tag, no release installer or signature.**
+These are sanitized observations from prior runs, not a new validation run.
+The branch is an archive only. Do not run the commands below until authorized.
+
+| Prior check | Observation | What it proves |
+| --- | --- | --- |
+| [PR #39 CI](https://github.com/scottconverse/TinkerQuarry/actions/runs/47000348368) | `success` on `a295532459b5033582808a0df2bedc826e40f3f4` | The PR lanes passed; the Windows release gate is separate. |
+| Earlier live-tool engine suite | 1,976 passes, one `ornament_cap` failure, 99 skips before the CadQuery environment was set up | The cap and loop touched but did not fuse. `f445799` changed their geometry; the focused run subsequently passed 386 checks, including the one-body regression and family benchmark. Not a full pass at final head. |
+| Rust audit | `url` and `cookie` were upgraded; `RUSTSEC-2026-0462` was ignored on the stated server-only assumption | The candidate's audit is not an independent proof that the affected rmcp client is absent. |
+| Web e2e | 22 tests reported passing with `TQ_E2E_ENGINE_PORT=8932` and `TQ_E2E_UI_PORT=1433` after `a295532` | The overridden engine port must also reach Vite's proxy. Narrow check only, not Windows-native smoke. |
+| Native runtime failure | `title: ""`, `promptVisible: true`, `hasStartSurface: true`, `engine.ok: false`, then `Unexpected Tauri title:` and exit 1 | The page could render while earlier title and engine probes had failed. The title assertion alone does not explain the engine result. |
+| Separate retry | `title: "TinkerQuarry"`, prompt and start surface present, engine healthy with status 200 | A later isolated invocation reached a healthy native app. It does not erase the earlier failure or establish installed-workflow success. |
+| Full rerun | Terminated on the stop instruction before a complete successful result was recorded | No exit-zero release proof. Do not promote recovered build files. |
+
+## First steps when work resumes
+
+1. Correct the release claims in candidate docs. `docs/STATUS.md` and `docs/USER-MANUAL.md` claim 1.5.2 is current and signed; `docs/STATUS.md` also claims the tagged full gate exited zero. Review version references in `CHANGELOG.md`, `README.md`, and `docs/index.html`. Keep 1.5.1 (unsigned) as the published release and 1.5.2 as candidate. Preserve historical context without asserting successful publication.
+2. Check the resolved Windows feature graph on the exact candidate, for example `cargo tree --locked --manifest-path apps/ui/src-tauri/Cargo.toml --target x86_64-pc-windows-msvc -e features -i rmcp`. Compare the graph to the affected client transport in the advisory. Preserve the sanitized tree. If the affected client is compiled, fix the dependency or feature graph; do not rely on the exception.
+3. Diagnose the native failure without rerunning the entire matrix. From a prepared Windows checkout with the executable already built, the real entry points are `pnpm test:e2e:tauri` and `pnpm test:e2e:tauri:installed` (the second silently installs the candidate into an isolated temporary location). Use a disposable Windows environment: these scripts reset temporary smoke paths and terminate stray project engine processes. Use a free `TINKERQUARRY_TAURI_DEBUG_PORT` and a fresh profile for each cold-first-start run. The runtime script samples `document.title` and invokes the engine after `domcontentloaded`, before waiting for the start surface. Check WebView target identity, navigation readiness, title and engine invocation together, also on installed and repeated runs. Readiness ordering is a hypothesis, not a verified root cause. Do not bypass assertions. Do not share raw runtime output: it can include the engine session token.
+4. On Windows, `pnpm test:release` is still the end-to-end gate: `pnpm test:gate`, `scripts/native-release.cmd`, built-app smoke, installed NSIS smoke. For an authorized fresh checkout, use the repository's pinned pnpm and tool prerequisites, stage the engine with `pnpm --dir apps/ui stage:engine`, and use Chromium and the separate CadQuery runtime required by the configured suite. A Windows native build previously exhausted the commit limit under concurrency; `CARGO_BUILD_JOBS=1` helped. Review the candidate's release scripts for exact switches and check each lane at the final shipping source.
+5. Before any promotion, resolve the OrcaSlicer corresponding-source obligation for the existing and proposed releases, and the release runner/signing prerequisites in the [handoff](README.md). Do not treat a local smoke as authorization to tag, dispatch, sign, or publish.

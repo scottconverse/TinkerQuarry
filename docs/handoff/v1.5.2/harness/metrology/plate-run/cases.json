@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "id": "plate-5mm-rep1",
+      "diameter_mm": 5.0,
+      "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep1/plate5.stl",
+      "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep1/plate5.step"
+    },
+    {
+      "id": "plate-5mm-rep2",
+      "diameter_mm": 5.0,
+      "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep2/plate5.stl",
+      "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep2/plate5.step"
+    },
+    {
+      "id": "plate-5mm-rep3",
+      "diameter_mm": 5.0,
+      "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep3/plate5.stl",
+      "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep3/plate5.step"
+    },
+    {
+      "id": "plate-8mm-01",
+      "diameter_mm": 8.0,
+      "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-8mm-01/plate8.stl",
+      "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-8mm-01/plate8.step"
+    }
+  ],
+  "printproof3d": {
+    "exe": "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+    "repo": "WORKSPACE/solidcraft-metrology/PrintProof3D",
+    "printer": "WORKSPACE/solidcraft-metrology/profiles/metrology_printer.json",
+    "material": "WORKSPACE/solidcraft-metrology/profiles/metrology_material.json"
+  },
+  "not_performed": [
+    "SolidCraft was not run by this harness; artifact provenance was not verified.",
+    "Native .sc documents were hashed and sized only; their content and feature history were not read or validated.",
+    "The claimed feature history (Plate / Bore / Bore Cut, driving parameter) cannot be established from STL or STEP geometry and was not verified.",
+    "No GUI, desktop or interactive SolidCraft edit was performed or observed.",
+    "No physical measurement, CMM, caliper or printed-part check was performed.",
+    "No slicer or manufacturing validation was performed.",
+    "No repeat beyond the artifacts supplied (three 5 mm runs, one 8 mm run) was performed.",
+    "No material, structural, or print-fit claim is made.",
+    "PrintProof3D was run with harness-authored generic printer/material profiles, not a real machine profile."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "experiment": "solidcraft-headless-plate",
+  "pin": {
+    "repository": "https://github.com/tangency-labs/solidcraft",
+    "tag": "v0.52.0",
+    "commit": "4ae1032cb75d15c45d07621107834ada04294aa7"
+  },
+  "host": {
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "powershell": "7.6.6"
+  },
+  "generated_utc": "2026-12-02T04:45:59.0232459Z",
+  "assets": [
+    {
+      "name": "solidcraft-cli-0.52.0-windows-x64.zip",
+      "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-cli-0.52.0-windows-x64.zip",
+      "bytes": 99681837,
+      "sha256": "f4116ed0385ca3cb788ceba84bd01c0996685c0ca5dfeef20e6137d479909f85",
+      "expected_sha256": "f4116ed0385ca3cb788ceba84bd01c0996685c0ca5dfeef20e6137d479909f85",
+      "verified": true
+    },
+    {
+      "name": "solidcraft-windows-x64-portable.zip",
+      "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-windows-x64-portable.zip",
+      "bytes": 253142818,
+      "sha256": "f994c8b452f05cfb56569765ef3074c953f01b21260301d7944c1ca995ba04da",
+      "expected_sha256": "f994c8b452f05cfb56569765ef3074c953f01b21260301d7944c1ca995ba04da",
+      "verified": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/SHA256SUMS.txt",
+      "bytes": 5854,
+      "sha256": "321786c95717acbbafa9104dcaca651aaa546d6e1d1f0a118ecf073dbbba9b7b",
+      "expected_sha256": "321786c95717acbbafa9104dcaca651aaa546d6e1d1f0a118ecf073dbbba9b7b",
+      "verified": true
+    }
+  ],
+  "tool": {
+    "version": "solidcraft-cli 0.52.0",
+    "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+    "exe_sha256": "9792a31853f7b6f29b8e535f9a7c130ca64b6ec59eb2e562acaa2a6c36fa136c",
+    "exe_bytes": 311104512,
+    "design_format": "solidcraft/75",
+    "container_format": "solidcraft-container/1"
+  },
+  "analytics": {
+    "volume_5mm_mm3": 24803.65045915064,
+    "volume_8mm_mm3": 24497.345175425635,
+    "envelope": "50 x 50 x 10 mm"
+  },
+  "runs": [
+    {
+      "run_id": "plate-5mm-rep1",
+      "status": "complete",
+      "kind": "clean-5mm",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\plate-5mm-rep1",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\plate-5mm-rep1\\manifest.json"
+    },
+    {
+      "run_id": "plate-5mm-rep2",
+      "status": "complete",
+      "kind": "clean-5mm",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\plate-5mm-rep2",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\plate-5mm-rep2\\manifest.json"
+    },
+    {
+      "run_id": "plate-5mm-rep3",
+      "status": "complete",
+      "kind": "clean-5mm",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\plate-5mm-rep3",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\plate-5mm-rep3\\manifest.json"
+    },
+    {
+      "run_id": "plate-8mm-01",
+      "status": "complete",
+      "kind": "headless-edit-8mm",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\plate-8mm-01",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\plate-8mm-01\\manifest.json"
+    },
+    {
+      "run_id": "fails-invalid-diameter",
+      "status": "complete",
+      "kind": "failure-invalid-diameter",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\fails-invalid-diameter",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\fails-invalid-diameter\\manifest.json"
+    },
+    {
+      "run_id": "fails-zero-diameter",
+      "status": "complete",
+      "kind": "failure-zero-diameter",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\fails-zero-diameter",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\fails-zero-diameter\\manifest.json"
+    },
+    {
+      "run_id": "fails-broken-reference",
+      "status": "complete",
+      "kind": "failure-broken-reference",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\fails-broken-reference",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\fails-broken-reference\\manifest.json"
+    },
+    {
+      "run_id": "fails-unsupported-operation",
+      "status": "complete",
+      "kind": "failure-unsupported-operation",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\fails-unsupported-operation",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\fails-unsupported-operation\\manifest.json"
+    },
+    {
+      "run_id": "fails-unsupported-format",
+      "status": "complete",
+      "kind": "failure-unsupported-format",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\fails-unsupported-format",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\fails-unsupported-format\\manifest.json"
+    },
+    {
+      "run_id": "fails-interruption",
+      "status": "complete",
+      "kind": "interruption-before-save",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\fails-interruption",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\fails-interruption\\manifest.json"
+    },
+    {
+      "run_id": "retry-invalid-diameter",
+      "status": "complete",
+      "kind": "safe-retry",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\retry-invalid-diameter",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\retry-invalid-diameter\\manifest.json"
+    },
+    {
+      "run_id": "retry-zero-diameter",
+      "status": "complete",
+      "kind": "safe-retry",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\retry-zero-diameter",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\retry-zero-diameter\\manifest.json"
+    },
+    {
+      "run_id": "retry-broken-reference",
+      "status": "complete",
+      "kind": "safe-retry",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\retry-broken-reference",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\retry-broken-reference\\manifest.json"
+    },
+    {
+      "run_id": "retry-unsupported-operation",
+      "status": "complete",
+      "kind": "safe-retry",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\retry-unsupported-operation",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\retry-unsupported-operation\\manifest.json"
+    },
+    {
+      "run_id": "retry-unsupported-format",
+      "status": "complete",
+      "kind": "safe-retry",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\retry-unsupported-format",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\retry-unsupported-format\\manifest.json"
+    },
+    {
+      "run_id": "retry-interruption",
+      "status": "complete",
+      "kind": "safe-retry",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\retry-interruption",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\retry-interruption\\manifest.json"
+    },
+    {
+      "run_id": "observations-bore-60mm",
+      "status": "complete",
+      "kind": "boundary-observation",
+      "path": "WORKSPACE/solidcraft-phase1\\runs\\observations-bore-60mm",
+      "failed_checks": [],
+      "manifest": "WORKSPACE/solidcraft-phase1\\runs\\observations-bore-60mm\\manifest.json"
+    }
+  ],
+  "warnings": [],
+  "all_complete": true
+}

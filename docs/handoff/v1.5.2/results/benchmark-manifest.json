@@ -1,0 +1,1243 @@
+{
+  "benchmark": "SolidCraft v0.52.0 15-case benchmark with geometric gates",
+  "cli": {
+    "version": "solidcraft-cli 0.52.0",
+    "path": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+    "sha256": "9792a31853f7b6f29b8e535f9a7c130ca64b6ec59eb2e562acaa2a6c36fa136c"
+  },
+  "started_utc": "2026-12-02T05:52:01Z",
+  "total_elapsed_s": 136.92,
+  "total_cli_calls": 267,
+  "geometry_cases": 10,
+  "reps_per_geometry_case": 3,
+  "cases": [
+    {
+      "id": "01-plate5",
+      "title": "Plate 5 mm baseline",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 51,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+        "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+        "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce"
+      ],
+      "canonical_agree": true,
+      "reference": "50x50x10 minus a centered d5 through bore: 25000 - pi*2.5^2*10",
+      "feature": "one cylindrical bore face radius 2.5 mm at (25,25), axis +Z",
+      "body_counts": [
+        1,
+        1,
+        1
+      ],
+      "volumes": [
+        {
+          "Plate": 24803.65045915064
+        },
+        {
+          "Plate": 24803.65045915064
+        },
+        {
+          "Plate": 24803.65045915064
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.000000000000002
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.000000000000002
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.000000000000002
+          ]
+        }
+      ],
+      "step_bytes": [
+        11426,
+        11426,
+        11426
+      ],
+      "stl_triangles": [
+        2578,
+        2578,
+        2578
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 5.3
+    },
+    {
+      "id": "02-plate8",
+      "title": "Plate 8 mm repeat",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 51,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "f019c6c3b3720c1cd4c2dcbd792d2e4aebe3dd1af2a784c0b2081a4043f99ac8",
+        "f019c6c3b3720c1cd4c2dcbd792d2e4aebe3dd1af2a784c0b2081a4043f99ac8",
+        "f019c6c3b3720c1cd4c2dcbd792d2e4aebe3dd1af2a784c0b2081a4043f99ac8"
+      ],
+      "canonical_agree": true,
+      "reference": "50x50x10 minus a centered d8 through bore: 25000 - pi*4^2*10",
+      "feature": "one cylindrical bore face radius 4.0 mm at (25,25), axis +Z",
+      "body_counts": [
+        1,
+        1,
+        1
+      ],
+      "volumes": [
+        {
+          "Plate": 24497.345175425635
+        },
+        {
+          "Plate": 24497.345175425635
+        },
+        {
+          "Plate": 24497.345175425635
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.000000000000002
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.000000000000002
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.000000000000002
+          ]
+        }
+      ],
+      "step_bytes": [
+        11426,
+        11426,
+        11426
+      ],
+      "stl_triangles": [
+        1902,
+        1902,
+        1902
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 5.16
+    },
+    {
+      "id": "03-bracket",
+      "title": "Bracket, two mounting holes",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 48,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "3e21d01185654a25e6cec94ad28f73bc82bc522d4df36eeb9184aabb15acae38",
+        "3e21d01185654a25e6cec94ad28f73bc82bc522d4df36eeb9184aabb15acae38",
+        "3e21d01185654a25e6cec94ad28f73bc82bc522d4df36eeb9184aabb15acae38"
+      ],
+      "canonical_agree": true,
+      "reference": "60x40x6 base + 60x6x24 upright starting at z=6, minus two d6 holes through the base",
+      "feature": "two cylindrical hole faces radius 3.0 mm at (15,20) and (45,20)",
+      "body_counts": [
+        1,
+        1,
+        1
+      ],
+      "volumes": [
+        {
+          "Bracket": 22700.707993412303
+        },
+        {
+          "Bracket": 22700.707993412303
+        },
+        {
+          "Bracket": 22700.707993412303
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            30.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            30.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            30.0
+          ]
+        }
+      ],
+      "step_bytes": [
+        21449,
+        21449,
+        21449
+      ],
+      "stl_triangles": [
+        2538,
+        2538,
+        2538
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 5.9
+    },
+    {
+      "id": "04-enclosure",
+      "title": "Enclosure 80x60x30, 2 mm walls, open pocket",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 54,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "e0912718fefe4467e437e6d41dc02ff5d4e6a5bd47d0b75126f1f21c8434dfb4",
+        "e0912718fefe4467e437e6d41dc02ff5d4e6a5bd47d0b75126f1f21c8434dfb4",
+        "e0912718fefe4467e437e6d41dc02ff5d4e6a5bd47d0b75126f1f21c8434dfb4"
+      ],
+      "canonical_agree": true,
+      "reference": "80x60x30 outer minus 76x56x28 pocket at (2,2,2), 2 mm walls and floor, open top",
+      "feature": "wall faces 1800/1568 and 2400/2128 mm2, floor 4256 mm2, rim 544 mm2",
+      "body_counts": [
+        1,
+        1,
+        1
+      ],
+      "volumes": [
+        {
+          "Enclosure": 24831.999999999985
+        },
+        {
+          "Enclosure": 24831.999999999985
+        },
+        {
+          "Enclosure": 24831.999999999985
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            80.0,
+            60.0,
+            30.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            80.0,
+            60.0,
+            30.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            80.0,
+            60.0,
+            30.0
+          ]
+        }
+      ],
+      "step_bytes": [
+        17033,
+        17033,
+        17033
+      ],
+      "stl_triangles": [
+        672,
+        672,
+        672
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 4.44
+    },
+    {
+      "id": "05-fit",
+      "title": "Precision fit, d10 bore / d9.9 shaft",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 57,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "864f9df48d1b9adaad927abd5c399d025e694d896747c7ff7e6d5c1b046d80c3",
+        "864f9df48d1b9adaad927abd5c399d025e694d896747c7ff7e6d5c1b046d80c3",
+        "864f9df48d1b9adaad927abd5c399d025e694d896747c7ff7e6d5c1b046d80c3"
+      ],
+      "canonical_agree": true,
+      "reference": "40x40x10 plate minus d10 bore, plus d9.9 x 30 shaft at (20,20,-5); 0.1 mm diametral clearance",
+      "feature": "bore diameter 10.0, shaft 9.9, clearance 0.1, common axis +Z",
+      "body_counts": [
+        2,
+        2,
+        2
+      ],
+      "volumes": [
+        {
+          "FitPlate": 15214.601836602551,
+          "Shaft": 2309.3062198375183
+        },
+        {
+          "FitPlate": 15214.601836602551,
+          "Shaft": 2309.3062198375183
+        },
+        {
+          "FitPlate": 15214.601836602551,
+          "Shaft": 2309.3062198375183
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            25.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            25.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            25.0
+          ]
+        }
+      ],
+      "step_bytes": [
+        15410,
+        15410,
+        15410
+      ],
+      "stl_triangles": [
+        3276,
+        3276,
+        3276
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 6.9
+    },
+    {
+      "id": "06-thread",
+      "title": "Modeled M10x1.5 thread on d10x30 stud",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 51,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d",
+        "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d",
+        "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d"
+      ],
+      "canonical_agree": true,
+      "reference": "d10x30 cylinder 2356.194490192 minus 20-turn ISO 68-1 basic-profile Pappus groove 401.948572942 = 1954.245917250 mm3; tip chamfer is outside this estimate, within 0.5%",
+      "feature": "crest radius 5.0, ISO basic root 4.188101, pitch 1.5, >=20 cylindrical bands",
+      "body_counts": [
+        1,
+        1,
+        1
+      ],
+      "volumes": [
+        {
+          "Stud": 1949.800215877297
+        },
+        {
+          "Stud": 1949.800215877297
+        },
+        {
+          "Stud": 1949.800215877297
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            -4.999999999999999,
+            -5.0,
+            0.0
+          ],
+          "max": [
+            4.999999999999999,
+            4.999999999999999,
+            30.000000000000025
+          ]
+        },
+        {
+          "min": [
+            -4.999999999999999,
+            -5.0,
+            0.0
+          ],
+          "max": [
+            4.999999999999999,
+            4.999999999999999,
+            30.000000000000025
+          ]
+        },
+        {
+          "min": [
+            -4.999999999999999,
+            -5.0,
+            0.0
+          ],
+          "max": [
+            4.999999999999999,
+            4.999999999999999,
+            30.000000000000025
+          ]
+        }
+      ],
+      "step_bytes": [
+        722608,
+        722608,
+        722608
+      ],
+      "stl_triangles": [
+        18676,
+        18676,
+        18676
+      ],
+      "warnings": [
+        9,
+        9,
+        9
+      ],
+      "elapsed_s": 71.53
+    },
+    {
+      "id": "07-cosmetic-thread",
+      "title": "Cosmetic thread control",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 42,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59",
+        "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59",
+        "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59"
+      ],
+      "canonical_agree": true,
+      "reference": "plain d10x30 cylinder: pi*5^2*30; a cosmetic thread changes no geometry",
+      "feature": "3 B-rep faces, one cosmetic thread entry in model.threads",
+      "body_counts": [
+        1,
+        1,
+        1
+      ],
+      "volumes": [
+        {
+          "Stud": 2356.1944901923443
+        },
+        {
+          "Stud": 2356.1944901923443
+        },
+        {
+          "Stud": 2356.1944901923443
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            -4.999999999999999,
+            -4.999999999999999,
+            0.0
+          ],
+          "max": [
+            4.999999999999999,
+            5.0,
+            30.0
+          ]
+        },
+        {
+          "min": [
+            -4.999999999999999,
+            -4.999999999999999,
+            0.0
+          ],
+          "max": [
+            4.999999999999999,
+            5.0,
+            30.0
+          ]
+        },
+        {
+          "min": [
+            -4.999999999999999,
+            -4.999999999999999,
+            0.0
+          ],
+          "max": [
+            4.999999999999999,
+            5.0,
+            30.0
+          ]
+        }
+      ],
+      "step_bytes": [
+        5442,
+        5442,
+        5442
+      ],
+      "stl_triangles": [
+        1438,
+        1438,
+        1438
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 6.1
+    },
+    {
+      "id": "08-loft",
+      "title": "Loft d30 to d10 over 20 mm",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 45,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "0cce17a1d5c3583b6a6a3bf9c24cb3c0d699ba09843e59666fc3d4e339b517e8",
+        "0cce17a1d5c3583b6a6a3bf9c24cb3c0d699ba09843e59666fc3d4e339b517e8",
+        "0cce17a1d5c3583b6a6a3bf9c24cb3c0d699ba09843e59666fc3d4e339b517e8"
+      ],
+      "canonical_agree": true,
+      "reference": "circular frustum R=15 to r=5 over h=20: pi*h/3*(R^2+Rr+r^2)",
+      "feature": "two planar caps pi*15^2 and pi*5^2, one conical side, 3 faces",
+      "body_counts": [
+        1,
+        1,
+        1
+      ],
+      "volumes": [
+        {
+          "Frustum": 6806.784082777884
+        },
+        {
+          "Frustum": 6806.784082777884
+        },
+        {
+          "Frustum": 6806.784082777884
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            -15.0,
+            -15.0,
+            0.0
+          ],
+          "max": [
+            15.0,
+            15.0,
+            20.000000000000004
+          ]
+        },
+        {
+          "min": [
+            -15.0,
+            -15.0,
+            0.0
+          ],
+          "max": [
+            15.0,
+            15.0,
+            20.000000000000004
+          ]
+        },
+        {
+          "min": [
+            -15.0,
+            -15.0,
+            0.0
+          ],
+          "max": [
+            15.0,
+            15.0,
+            20.000000000000004
+          ]
+        }
+      ],
+      "step_bytes": [
+        6973,
+        6973,
+        6973
+      ],
+      "stl_triangles": [
+        2176,
+        2176,
+        2176
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 7.11
+    },
+    {
+      "id": "09-assembly",
+      "title": "Two-component assembly with a distance mate",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "negative_control": false,
+      "negative_control_ok": null,
+      "gates_passed": 57,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "68888ef66e51fb5de6de9fe9d596b4b7d0375439751048cae14825ba454f69cc",
+        "68888ef66e51fb5de6de9fe9d596b4b7d0375439751048cae14825ba454f69cc",
+        "68888ef66e51fb5de6de9fe9d596b4b7d0375439751048cae14825ba454f69cc"
+      ],
+      "canonical_agree": true,
+      "reference": "build-script.json contains the distance mate (Seat, offset 0) after component.from_bodies; declared envelope 0,0,0-65,40,40; base 40x40x10 + d10x30 pin",
+      "feature": "Base:1 and Pin:1, one distance joint Seat, pin z 10-40, no conflicts",
+      "body_counts": [
+        2,
+        2,
+        2
+      ],
+      "volumes": [
+        {
+          "Base": 16000.0,
+          "Pin": 2356.194490192346
+        },
+        {
+          "Base": 16000.0,
+          "Pin": 2356.194490192346
+        },
+        {
+          "Base": 16000.0,
+          "Pin": 2356.194490192346
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            64.9999999881825,
+            40.0,
+            40.00000000000001
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            64.9999999881825,
+            40.0,
+            40.00000000000001
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            64.9999999881825,
+            40.0,
+            40.00000000000001
+          ]
+        }
+      ],
+      "step_bytes": [
+        14863,
+        14863,
+        14863
+      ],
+      "stl_triangles": [
+        1536,
+        1536,
+        1536
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 6.74
+    },
+    {
+      "id": "10-oversize-bore",
+      "title": "Oversize d50 bore in a 40 mm plate (negative control)",
+      "reps": 3,
+      "status": "PASS (negative control)",
+      "geometry_gate": "FAIL as required",
+      "negative_control": true,
+      "negative_control_ok": true,
+      "gates_passed": 33,
+      "gates_failed": 6,
+      "failed_gates": [
+        {
+          "id": "body_count",
+          "gate": true,
+          "pass": false,
+          "expected": 2,
+          "actual": 5,
+          "note": null
+        },
+        {
+          "id": "volume_total",
+          "gate": true,
+          "pass": false,
+          "expected": {
+            "reference_mm3": 17523.90805644,
+            "rel_tol": 1e-06
+          },
+          "actual": {
+            "volume_mm3": 2761.87985473342,
+            "rel_err": 0.8423936118679632
+          },
+          "note": null
+        },
+        {
+          "id": "body_count",
+          "gate": true,
+          "pass": false,
+          "expected": 2,
+          "actual": 5,
+          "note": null
+        },
+        {
+          "id": "volume_total",
+          "gate": true,
+          "pass": false,
+          "expected": {
+            "reference_mm3": 17523.90805644,
+            "rel_tol": 1e-06
+          },
+          "actual": {
+            "volume_mm3": 2761.87985473342,
+            "rel_err": 0.8423936118679632
+          },
+          "note": null
+        },
+        {
+          "id": "body_count",
+          "gate": true,
+          "pass": false,
+          "expected": 2,
+          "actual": 5,
+          "note": null
+        },
+        {
+          "id": "volume_total",
+          "gate": true,
+          "pass": false,
+          "expected": {
+            "reference_mm3": 17523.90805644,
+            "rel_tol": 1e-06
+          },
+          "actual": {
+            "volume_mm3": 2761.87985473342,
+            "rel_err": 0.8423936118679632
+          },
+          "note": null
+        }
+      ],
+      "canonical_hashes": [
+        "632c60aa5ce7a70f4d6fb1a6d5f0b0668cd09174fc6b1c44e13c02902b58318d",
+        "632c60aa5ce7a70f4d6fb1a6d5f0b0668cd09174fc6b1c44e13c02902b58318d",
+        "632c60aa5ce7a70f4d6fb1a6d5f0b0668cd09174fc6b1c44e13c02902b58318d"
+      ],
+      "canonical_agree": true,
+      "reference": "a valid plate+shaft would be 17523.908056440 mm3; the d50 bore splits the plate into four corner pieces plus the shaft",
+      "feature": "expected 2 bodies; the body-count gate must fail at 5 closed bodies",
+      "body_counts": [
+        5,
+        5,
+        5
+      ],
+      "volumes": [
+        {
+          "FitPlate": 113.14340872397547,
+          "FitPlate (1)": 113.14340872397531,
+          "FitPlate (2)": 113.14340872397544,
+          "FitPlate (3)": 113.14340872397543,
+          "Shaft": 2309.3062198375183
+        },
+        {
+          "FitPlate": 113.14340872397547,
+          "FitPlate (1)": 113.14340872397531,
+          "FitPlate (2)": 113.14340872397544,
+          "FitPlate (3)": 113.14340872397543,
+          "Shaft": 2309.3062198375183
+        },
+        {
+          "FitPlate": 113.14340872397547,
+          "FitPlate (1)": 113.14340872397531,
+          "FitPlate (2)": 113.14340872397544,
+          "FitPlate (3)": 113.14340872397543,
+          "Shaft": 2309.3062198375183
+        }
+      ],
+      "envelopes": [
+        {
+          "min": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            25.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            25.0
+          ]
+        },
+        {
+          "min": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            25.0
+          ]
+        }
+      ],
+      "step_bytes": [
+        30949,
+        30949,
+        30949
+      ],
+      "stl_triangles": [
+        2018,
+        2018,
+        2018
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "elapsed_s": 8.93
+    },
+    {
+      "id": "11-invalid-dimensions",
+      "title": "Invalid dimensions, -5 and 0 mm bore",
+      "reps": 0,
+      "status": "PASS",
+      "geometry_gate": "N/A (refusal case)",
+      "gates_passed": 6,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [],
+      "canonical_agree": null,
+      "reference": "both must be refused before a document is written",
+      "feature": "verbatim radius-positive refusal",
+      "attempts": [
+        {
+          "label": "negative-five",
+          "bore": "-5 mm",
+          "returncode": 1,
+          "file_created": false,
+          "message": "error: step 7 (sketch.circle.center): invalid parameters for `sketch.circle.center`: radius must be positive"
+        },
+        {
+          "label": "zero",
+          "bore": "0 mm",
+          "returncode": 1,
+          "file_created": false,
+          "message": "error: step 7 (sketch.circle.center): invalid parameters for `sketch.circle.center`: radius must be positive"
+        }
+      ],
+      "elapsed_s": 0.35
+    },
+    {
+      "id": "12-unknown-command-missing-sketch",
+      "title": "Unknown command and missing sketch",
+      "reps": 0,
+      "status": "PASS",
+      "geometry_gate": "N/A (refusal case)",
+      "gates_passed": 6,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [],
+      "canonical_agree": null,
+      "reference": "both must be refused with the named reason",
+      "feature": "verbatim unknown-command and no-sketch refusals",
+      "attempts": [
+        {
+          "label": "unknown-command",
+          "expected": "unknown command `solid.not_a_command`",
+          "returncode": 1,
+          "file_created": false,
+          "message": "error: step 2 (solid.not_a_command): unknown command `solid.not_a_command`"
+        },
+        {
+          "label": "missing-sketch",
+          "expected": "no sketch `NoSuchSketch`",
+          "returncode": 1,
+          "file_created": false,
+          "message": "error: step 2 (solid.extrude): invalid parameters for `solid.extrude`: no sketch `NoSuchSketch`"
+        }
+      ],
+      "elapsed_s": 0.19
+    },
+    {
+      "id": "13-unsupported-writer",
+      "title": "Unsupported writer, fcstd",
+      "reps": 0,
+      "status": "PASS",
+      "geometry_gate": "N/A (refusal case)",
+      "gates_passed": 3,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [],
+      "canonical_agree": null,
+      "reference": "fcstd must be refused with the cadmpeg reason",
+      "feature": "verbatim FreeCAD writer refusal",
+      "attempt": {
+        "returncode": 1,
+        "message": "error: out.fcstd: FreeCAD files cannot be exported yet: cadmpeg's FreeCAD writer only writes back a FreeCAD file it read, and makes no new one from a design",
+        "file_created": false
+      },
+      "elapsed_s": 1.18
+    },
+    {
+      "id": "14-interrupted-build",
+      "title": "Interrupted build, no save, last-good unchanged",
+      "reps": 0,
+      "status": "PASS",
+      "geometry_gate": "N/A (state case)",
+      "gates_passed": 4,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [],
+      "canonical_agree": null,
+      "reference": "kill a thread build before it saves; last-good hash must not change",
+      "feature": "no partial save",
+      "attempt": {
+        "returncode": 1,
+        "killed": true,
+        "last_good_unchanged": true,
+        "elapsed_s": 0.726
+      },
+      "elapsed_s": 1.69
+    },
+    {
+      "id": "15-determinism",
+      "title": "Deterministic cold rebuild three times, then derived parameter change",
+      "reps": 3,
+      "status": "PASS",
+      "geometry_gate": "PASS",
+      "gates_passed": 20,
+      "gates_failed": 0,
+      "failed_gates": [],
+      "canonical_hashes": [
+        "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+        "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+        "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce"
+      ],
+      "canonical_agree": true,
+      "reference": "plate 5 mm three cold rebuilds, then bore_d=8 propagates to d4",
+      "feature": "cold hashes agree; d4=8 and volume 24497.3452 after change",
+      "changed": {
+        "volume_mm3": 24497.345175425635,
+        "params": [
+          {
+            "comment": "",
+            "error": null,
+            "expression": "50 mm",
+            "model": false,
+            "name": "plate_w",
+            "unit": "mm",
+            "value": 50.0
+          },
+          {
+            "comment": "",
+            "error": null,
+            "expression": "50 mm",
+            "model": false,
+            "name": "plate_d",
+            "unit": "mm",
+            "value": 50.0
+          },
+          {
+            "comment": "",
+            "error": null,
+            "expression": "10 mm",
+            "model": false,
+            "name": "plate_h",
+            "unit": "mm",
+            "value": 10.0
+          },
+          {
+            "comment": "",
+            "error": null,
+            "expression": "8 mm",
+            "model": false,
+            "name": "bore_d",
+            "unit": "mm",
+            "value": 8.0
+          },
+          {
+            "comment": "",
+            "error": null,
+            "expression": "bore_d",
+            "model": true,
+            "name": "d4",
+            "unit": "mm",
+            "value": 8.0
+          }
+        ],
+        "canonical": "f019c6c3b3720c1cd4c2dcbd792d2e4aebe3dd1af2a784c0b2081a4043f99ac8",
+        "design_sha256": "6d161c47b2b2d5e4dd38890a344fc03618459f3b169f622bd3406dc9c178b66b"
+      },
+      "cold": [
+        {
+          "volume_mm3": 24803.65045915064,
+          "body_count": 1,
+          "canonical": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+          "sha256": "f1659d1f15765fdfe8e4a4344d0011484dfb39c049057d3b30e51cb561e021fc"
+        },
+        {
+          "volume_mm3": 24803.65045915064,
+          "body_count": 1,
+          "canonical": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+          "sha256": "db1b639b3f8a26d756e18b6ebddc6039bc0243953c145164096b64a5cde4ab80"
+        },
+        {
+          "volume_mm3": 24803.65045915064,
+          "body_count": 1,
+          "canonical": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+          "sha256": "8669228783c8e7c8f7c4a61223d91f476b0e2c3f95a1e21bded4475c173caf45"
+        }
+      ],
+      "elapsed_s": 5.4
+    }
+  ],
+  "all_geometry_passed": true,
+  "negative_control_caught": true,
+  "failure_cases_passed": true,
+  "all_cases_ok": true,
+  "timing": {
+    "total_wall_clock_s": 136.92,
+    "total_cli_command_time_s": 117.3437,
+    "cli_calls": 267,
+    "note": "136.92 s is wall-clock for the main benchmark; 117.3437 s is the sum of per-call ms in commands.log. The 0.02 mm fine-chord check is additional and excluded."
+  },
+  "fine_chord_check": {
+    "file": "chord-002-check.json",
+    "chord_mm": 0.02,
+    "additional_cli_calls": 6,
+    "cases": {
+      "06-thread": {
+        "brep_volume_mm3": 1949.800215877297,
+        "fine_0_02": {
+          "triangles": 24112,
+          "stl_volume_mm3": 1947.5396232260762,
+          "rel_diff": -0.0011593970668444453
+        },
+        "baseline_0_05": {
+          "stl_volume_mm3": 1944.3442760750738,
+          "triangles": 18676,
+          "diff_mm3": -5.455939802223156,
+          "rel_diff": -0.0027982045328517413,
+          "canonical_sha256": "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d"
+        },
+        "all_three_identical": true
+      },
+      "07-cosmetic-thread": {
+        "brep_volume_mm3": 2356.1944901923443,
+        "fine_0_02": {
+          "triangles": 3650,
+          "stl_volume_mm3": 2347.1233110140183,
+          "rel_diff": -0.0038499280157409705
+        },
+        "baseline_0_05": {
+          "stl_volume_mm3": 2333.1164697326653,
+          "triangles": 1438,
+          "diff_mm3": -23.07802045967901,
+          "rel_diff": -0.009794616087823494,
+          "canonical_sha256": "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59"
+        },
+        "all_three_identical": true
+      }
+    }
+  }
+}

@@ -1,0 +1,1215 @@
+{
+  "document": "benchmark-metrology-results",
+  "report": "plate-experiment/benchmark-metrology-report.md",
+  "cli": "solidcraft-cli 0.52.0",
+  "harness": "metrology 1.2.1",
+  "generated_utc": "2026-12-02T06:01:31.979424+00:00",
+  "conditions": {
+    "primary": "3 repetitions per geometry case at --chord 0.05 mm (the chord that reproduces the staged artifacts byte for byte)",
+    "control": "3 repetitions per geometry case at default quality",
+    "tolerances": {
+      "volume_relative": 0.005,
+      "envelope_mm": 0.05,
+      "dimension_mm": 0.05
+    }
+  },
+  "cases": [
+    {
+      "id": "01-plate5",
+      "name": "Plate 5 mm baseline",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 24803.650459151,
+        "source": "analytic: 50x50x10 block minus pi*2.5^2*10 bore",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "5ea7c5c45e6120144b16309f1983605fc032d8bce1b306f7fcca671ca110dfaa",
+          "bytes": 128984,
+          "components": 1,
+          "volume_mm3": 24805.839833237813,
+          "envelope_mm": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "dimension:bore_diameter": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 2578,
+          "dimensions": [
+            {
+              "name": "bore_diameter",
+              "measured_mm": 4.989293740271347,
+              "check": true
+            }
+          ]
+        },
+        "step": {
+          "sha256": "0fdc7b19c2dd84afc61547268e6935bce98338aabec13dee374838e4853fcef5",
+          "bytes": 11426,
+          "components": 1,
+          "volume_mm3": 24803.650459150635,
+          "envelope_mm": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true,
+            "dimension:bore_diameter": true
+          },
+          "not_established": [],
+          "faces": 7,
+          "face_surface_types": {
+            "plane": 6,
+            "cylinder": 1
+          },
+          "cylindrical_diameters_mm": [
+            5.0
+          ],
+          "dimensions": [
+            {
+              "name": "bore_diameter",
+              "measured_mm": 5.0,
+              "check": true
+            }
+          ]
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 24804.306470443054,
+        "step_volume_mm3": 24803.650459150635,
+        "stl_relative": 2.644817516423422e-05,
+        "stl_components": 1,
+        "step_solids": 1
+      }
+    },
+    {
+      "id": "02-plate8",
+      "name": "Plate 8 mm repeat",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 24497.345175426,
+        "source": "analytic: 50x50x10 block minus pi*4^2*10 bore",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "a83dce4858a8f85892cd30c74a5806ba3a06021891e4e4d694771ccc6b833955",
+          "bytes": 95184,
+          "components": 1,
+          "volume_mm3": 24501.208556393514,
+          "envelope_mm": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "dimension:bore_diameter": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 1902,
+          "dimensions": [
+            {
+              "name": "bore_diameter",
+              "measured_mm": 7.991845320570571,
+              "check": true
+            }
+          ]
+        },
+        "step": {
+          "sha256": "6682dcd43b9dba1c27f2c3709c2a083bb8116e3e9f9f99a6f85cb1fcf6051a9f",
+          "bytes": 11426,
+          "components": 1,
+          "volume_mm3": 24497.345175425635,
+          "envelope_mm": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true,
+            "dimension:bore_diameter": true
+          },
+          "not_established": [],
+          "faces": 7,
+          "face_surface_types": {
+            "plane": 6,
+            "cylinder": 1
+          },
+          "cylindrical_diameters_mm": [
+            8.0
+          ],
+          "dimensions": [
+            {
+              "name": "bore_diameter",
+              "measured_mm": 8.0,
+              "check": true
+            }
+          ]
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 24498.509009404395,
+        "step_volume_mm3": 24497.345175425635,
+        "stl_relative": 4.750857572779763e-05,
+        "stl_components": 1,
+        "step_solids": 1
+      }
+    },
+    {
+      "id": "03-bracket",
+      "name": "Bracket, two mounting holes",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 22700.707993412303,
+        "source": "analytic: 60x40x6 base + 60x6x24 upright - 2*pi*3^2*6 holes",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "1aeb4a7c415670cf7e04bf3be246ccc12d871a6c50e8738facc6e5240d04410b",
+          "bytes": 126984,
+          "components": 1,
+          "volume_mm3": 22703.478176621054,
+          "envelope_mm": [
+            60.0,
+            40.0,
+            30.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "dimension:hole_1": true,
+            "dimension:hole_2": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 2538,
+          "dimensions": [
+            {
+              "name": "hole_1",
+              "measured_mm": 5.999912333025403,
+              "check": true
+            },
+            {
+              "name": "hole_2",
+              "measured_mm": 5.999911565882972,
+              "check": true
+            }
+          ]
+        },
+        "step": {
+          "sha256": "707631dfe84fd72177e6efec88b7d9dbdb26ad3f85b91aa7018a5db13f8c0a2b",
+          "bytes": 21449,
+          "components": 1,
+          "volume_mm3": 22700.707993412303,
+          "envelope_mm": [
+            60.0,
+            40.0,
+            30.0
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true,
+            "dimension:hole_1": true,
+            "dimension:hole_2": true
+          },
+          "not_established": [],
+          "faces": 10,
+          "face_surface_types": {
+            "plane": 8,
+            "cylinder": 2
+          },
+          "cylindrical_diameters_mm": [
+            6.0
+          ],
+          "dimensions": [
+            {
+              "name": "hole_1",
+              "measured_mm": 6.0,
+              "check": true
+            },
+            {
+              "name": "hole_2",
+              "measured_mm": 6.0,
+              "check": true
+            }
+          ]
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 22701.6032401596,
+        "step_volume_mm3": 22700.707993412303,
+        "stl_relative": 3.943695269571584e-05,
+        "stl_components": 1,
+        "step_solids": 1
+      }
+    },
+    {
+      "id": "04-enclosure",
+      "name": "Enclosure 80x60x30, 2 mm walls, open pocket",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 24832.0,
+        "source": "analytic: 80x60x30 block minus 76x56x28 pocket",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "57ff45a321613722dfbdcce3659fd984e7bba0fd22cb1e039e66dcb89e4db4e6",
+          "bytes": 33684,
+          "components": 1,
+          "volume_mm3": 24831.999999999996,
+          "envelope_mm": [
+            80.0,
+            60.0,
+            30.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 672,
+          "dimensions": []
+        },
+        "step": {
+          "sha256": "0095430dc3b9c38e9629811fa3262d5659a6e9ebff7ba3b0e16508a713b215d7",
+          "bytes": 17033,
+          "components": 1,
+          "volume_mm3": 24831.999999999964,
+          "envelope_mm": [
+            80.0,
+            60.0,
+            30.0
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "faces": 11,
+          "face_surface_types": {
+            "plane": 11
+          },
+          "cylindrical_diameters_mm": [],
+          "dimensions": []
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 24831.999999999996,
+        "step_volume_mm3": 24831.999999999964,
+        "stl_relative": -1.4650365685775261e-16,
+        "stl_components": 1,
+        "step_solids": 1
+      }
+    },
+    {
+      "id": "05-fit",
+      "name": "Precision fit, d10 bore / d9.9 shaft",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 17523.90805644007,
+        "source": "analytic: 40x40x10 plate - pi*5^2*10 bore + pi*4.95^2*30 shaft",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "6102b1be9639e413f75928b431dff37d8fbde5dbb5c73618cb00902adc08838e",
+          "bytes": 163884,
+          "components": 2,
+          "volume_mm3": 17506.505692914434,
+          "envelope_mm": [
+            40.0,
+            40.0,
+            30.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "dimension:bore_diameter": true,
+            "dimension:shaft_diameter": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 3276,
+          "dimensions": [
+            {
+              "name": "bore_diameter",
+              "measured_mm": 9.99992313468913,
+              "check": true
+            },
+            {
+              "name": "shaft_diameter",
+              "measured_mm": 9.863631090492607,
+              "check": true
+            }
+          ]
+        },
+        "step": {
+          "sha256": "f642179e5d912aff2524fec9bf89d7c14db6f515bfbc10b9fccdf1459ce82f91",
+          "bytes": 15410,
+          "components": 2,
+          "volume_mm3": 17523.908056440065,
+          "envelope_mm": [
+            40.0,
+            40.0,
+            30.0
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true,
+            "dimension:bore_diameter": true,
+            "dimension:shaft_diameter": true
+          },
+          "not_established": [],
+          "faces": 10,
+          "face_surface_types": {
+            "plane": 8,
+            "cylinder": 2
+          },
+          "cylindrical_diameters_mm": [
+            9.9,
+            10.0
+          ],
+          "dimensions": [
+            {
+              "name": "bore_diameter",
+              "measured_mm": 10.0,
+              "check": true
+            },
+            {
+              "name": "shaft_diameter",
+              "measured_mm": 9.9,
+              "check": true
+            }
+          ]
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 17523.53726909537,
+        "step_volume_mm3": 17523.908056440065,
+        "stl_relative": -2.1158941458955184e-05,
+        "stl_components": 2,
+        "step_solids": 2
+      }
+    },
+    {
+      "id": "06-thread",
+      "name": "Modeled M10x1.5 thread on a d10x30 stud",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 1949.8002205460784,
+        "source": "first-principles ISO 68-1 M10x1.5, 20 turns, minus ISO 4753 45 deg tip chamfer with groove truncated by the cone; derived in the breadth pass",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "f65120d070ecaac4650446b648a87f500d919b0c5e0e388b7b3c2f681c7d8813",
+          "bytes": 933884,
+          "components": 1,
+          "volume_mm3": 1944.3442760751266,
+          "envelope_mm": [
+            9.999598979949951,
+            9.998478412628174,
+            30.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 18676,
+          "dimensions": []
+        },
+        "step": {
+          "sha256": "3309417c51e373bc15c8167d36f2b4d224bf957cd8d9fdad57595727d71c54a4",
+          "bytes": 722608,
+          "components": 1,
+          "volume_mm3": 1949.7999179300516,
+          "envelope_mm": [
+            10.000000199999999,
+            10.000000199999999,
+            30.00000020000004
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "faces": 68,
+          "face_surface_types": {
+            "plane": 2,
+            "cylinder": 62,
+            "cone": 2,
+            "bspline": 2
+          },
+          "cylindrical_diameters_mm": [
+            8.376202,
+            10.0
+          ],
+          "dimensions": []
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "named_features": {
+        "root_diameter_mm": 8.376202,
+        "major_diameter_mm": 10.0,
+        "source": "STEP cylindrical faces (62 cylinders)",
+        "within_0.05_mm": true
+      },
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 1948.532048651569,
+        "step_volume_mm3": 1949.7999179300516,
+        "stl_relative": -0.0006504111965656539,
+        "stl_components": 1,
+        "step_solids": 1
+      }
+    },
+    {
+      "id": "07-cosmetic-thread",
+      "name": "Cosmetic thread control",
+      "verdict": "FAIL",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 2356.194490192345,
+        "source": "analytic: plain cylinder pi*5^2*30 (cosmetic thread adds no geometry)",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "57eab013dbd2afd2d24d402a7fcbc4f1c363f4aa9f8d64f4cdfac47acae634a4",
+          "bytes": 71984,
+          "components": 1,
+          "volume_mm3": 2333.1164697326644,
+          "envelope_mm": [
+            9.996165752410889,
+            9.994195938110352,
+            30.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "dimension:diameter": true,
+            "volume_within_tolerance": false
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 1438,
+          "dimensions": [
+            {
+              "name": "diameter",
+              "measured_mm": 9.964764644258091,
+              "check": true
+            }
+          ]
+        },
+        "step": {
+          "sha256": "d0d747dfdeccfb9ee99493f0194cbce0f5156170e619ca6f2e85caa691b35dcc",
+          "bytes": 5442,
+          "components": 1,
+          "volume_mm3": 2356.1944901923457,
+          "envelope_mm": [
+            10.0,
+            10.0,
+            30.0
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "faces": 3,
+          "face_surface_types": {
+            "cylinder": 1,
+            "plane": 2
+          },
+          "cylindrical_diameters_mm": [
+            10.0
+          ],
+          "dimensions": [
+            {
+              "name": "diameter",
+              "measured_mm": 10.0,
+              "check": true
+            }
+          ]
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "failure_reason": "STL volume -0.979% against the plain-cylinder reference at the 0.05 mm chord, outside the 0.5% gate applied to the STL itself; the STEP B-rep is exact and passes. The producer scopes 2% to STL-vs-B-rep consistency and passes the case on the B-rep; the difference is gate scope, not measurement. At default quality the STL is -0.066%.",
+      "chord": "0.05 mm (the chord that produced the staged artifacts)",
+      "direct_step_measurements": {
+        "diameter_mm": 10.0,
+        "method": "cylindrical face radius in the STEP B-rep",
+        "reason": "the configured diameter check is STL-only; the STEP face gives the exact value directly"
+      },
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 2354.6488535742124,
+        "step_volume_mm3": 2356.1944901923457,
+        "stl_relative": -0.0006559885546656517,
+        "stl_components": 1,
+        "step_solids": 1
+      }
+    },
+    {
+      "id": "08-loft",
+      "name": "Loft d30 to d10 over 20 mm",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 6806.7840827778855,
+        "source": "analytic: frustum (pi*h/3)(R^2+Rr+r^2), R=15, r=5, h=20",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "41c483861e53d1e561bac58c2c62f6a507c923b41b5c54094fdfb65f3198fb1b",
+          "bytes": 108884,
+          "components": 1,
+          "volume_mm3": 6791.435148942532,
+          "envelope_mm": [
+            30.0,
+            30.0,
+            20.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "dimension:base_diameter": true,
+            "dimension:top_diameter": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 2176,
+          "dimensions": [
+            {
+              "name": "base_diameter",
+              "measured_mm": 29.998948185682732,
+              "check": true
+            },
+            {
+              "name": "top_diameter",
+              "measured_mm": 10.000918649234126,
+              "check": true
+            }
+          ]
+        },
+        "step": {
+          "sha256": "e54374eff982606a1fc123f41d6c77a9433c01db86d44e88019f0a6279df61f4",
+          "bytes": 6973,
+          "components": 1,
+          "volume_mm3": 6806.784082777847,
+          "envelope_mm": [
+            30.000000200000002,
+            30.000000200000002,
+            20.000000200000006
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "faces": 3,
+          "face_surface_types": {
+            "cone": 1,
+            "plane": 2
+          },
+          "cylindrical_diameters_mm": [],
+          "dimensions": [
+            {
+              "name": "base_diameter",
+              "measured_mm": 30.0,
+              "check": true
+            },
+            {
+              "name": "top_diameter",
+              "measured_mm": 10.0,
+              "check": true
+            }
+          ]
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "direct_step_measurements": {
+        "base_diameter_mm": 30.0,
+        "top_diameter_mm": 10.0,
+        "method": "sampled the closed end-profile B-spline edges of both planar STEP faces (201 points each)",
+        "reason": "the section-based STEP extractor reports only circular loops; the loft ends are B-spline curves, so it returned no value for these two checks"
+      },
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 6803.425230605568,
+        "step_volume_mm3": 6806.784082777847,
+        "stl_relative": -0.0004934565473901362,
+        "stl_components": 1,
+        "step_solids": 1
+      }
+    },
+    {
+      "id": "09-assembly",
+      "name": "Two-component assembly with a distance mate",
+      "verdict": "PASS",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 18356.194490192345,
+        "source": "analytic: 40x40x10 base plus pi*5^2*30 pin",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "316a334ab8bb84377501b0755796692cf328d6919eeb2d0457a6dabfad0b3f25",
+          "bytes": 76884,
+          "components": 2,
+          "volume_mm3": 18333.114350840715,
+          "envelope_mm": [
+            64.99906921386719,
+            40.0,
+            40.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "dimension:pin_diameter": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 1536,
+          "dimensions": [
+            {
+              "name": "pin_diameter",
+              "measured_mm": 9.999898177512646,
+              "check": true
+            }
+          ]
+        },
+        "step": {
+          "sha256": "696212a87d7ded568bb6c98501c76c6cb215e1c8b25bc0aec299c5fb125d6c64",
+          "bytes": 14869,
+          "components": 2,
+          "volume_mm3": 18356.19449019234,
+          "envelope_mm": [
+            64.9999999881825,
+            40.0,
+            40.0
+          ],
+          "checks": {
+            "component_count_matches": true,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true,
+            "dimension:pin_diameter": true
+          },
+          "not_established": [],
+          "faces": 9,
+          "face_surface_types": {
+            "plane": 8,
+            "cylinder": 1
+          },
+          "cylindrical_diameters_mm": [
+            10.0
+          ],
+          "dimensions": [
+            {
+              "name": "pin_diameter",
+              "measured_mm": 10.0,
+              "check": true
+            }
+          ]
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "default_quality_control": {
+        "verdict": "PASS",
+        "stl_volume_mm3": 18354.648272299102,
+        "step_volume_mm3": 18356.19449019234,
+        "stl_relative": -8.423412020771243e-05,
+        "stl_components": 2,
+        "step_solids": 2
+      }
+    },
+    {
+      "id": "10-oversize-bore",
+      "name": "Oversize bore d50 in a 40 mm plate",
+      "verdict": "PASS (negative control: intended failure reproduced)",
+      "repetitions": 3,
+      "repetitions_identical": true,
+      "reference": {
+        "volume_mm3": 2761.8798547334213,
+        "source": "analytic: four corner slivers plus pi*4.95^2*30 shaft",
+        "relative_tolerance": 0.005
+      },
+      "artifacts": {
+        "stl": {
+          "sha256": "99a6a6ebd7da3f10ffac8f4d14e89fd24a2431288ce0ee917ef73a0793c4b556",
+          "bytes": 100984,
+          "components": 5,
+          "volume_mm3": 2741.973485717263,
+          "envelope_mm": [
+            40.0,
+            40.0,
+            30.0
+          ],
+          "checks": {
+            "closed_surface": true,
+            "every_edge_exactly_twice": true,
+            "consistent_outward_orientation": true,
+            "no_degenerate_triangles": true,
+            "component_count_matches": false,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": false
+          },
+          "not_established": [],
+          "watertight": null,
+          "triangles": 2018,
+          "dimensions": []
+        },
+        "step": {
+          "sha256": "ea6887ee63662245e494608ac2508d3e03610dd80c8976b9c1d1ce48279da2bb",
+          "bytes": 30949,
+          "components": 5,
+          "volume_mm3": 2761.8798547334213,
+          "envelope_mm": [
+            40.0,
+            40.0,
+            30.0
+          ],
+          "checks": {
+            "component_count_matches": false,
+            "envelope_within_tolerance": true,
+            "volume_within_tolerance": true
+          },
+          "not_established": [],
+          "faces": 23,
+          "face_surface_types": {
+            "plane": 18,
+            "cylinder": 5
+          },
+          "cylindrical_diameters_mm": [
+            9.9,
+            50.0
+          ],
+          "dimensions": []
+        }
+      },
+      "dimension_tolerance_mm": 0.05,
+      "envelope_tolerance_mm": 0.05,
+      "intended_failure": {
+        "expected_components_if_valid": 2,
+        "measured_components": 5,
+        "body_count_gate": "fails as intended",
+        "stl_volume_relative": -0.007207543435331559,
+        "step_volume_relative": 0.0
+      },
+      "default_quality_control": {
+        "verdict": "FAIL",
+        "stl_volume_mm3": 2760.68993538983,
+        "step_volume_mm3": 2761.8798547334213,
+        "stl_relative": -0.00043083675111781864,
+        "stl_components": 5,
+        "step_solids": 5
+      }
+    },
+    {
+      "id": "11-invalid-dimensions",
+      "name": "Invalid dimensions, -5 and 0 mm bore",
+      "verdict": "PASS",
+      "runs": [
+        {
+          "label": "11-negative-five",
+          "exit_code": 1,
+          "message": "error: step 7 (sketch.circle.center): invalid parameters for `sketch.circle.center`: radius must be positive",
+          "files_written": []
+        },
+        {
+          "label": "11-zero",
+          "exit_code": 1,
+          "message": "error: step 7 (sketch.circle.center): invalid parameters for `sketch.circle.center`: radius must be positive",
+          "files_written": []
+        }
+      ],
+      "expected": "both scripts refused verbatim, exit 1, no artifact written"
+    },
+    {
+      "id": "12-unknown-command-missing-sketch",
+      "name": "Unknown command and missing sketch",
+      "verdict": "PASS",
+      "runs": [
+        {
+          "label": "12-unknown-command",
+          "exit_code": 1,
+          "message": "error: step 2 (solid.not_a_command): unknown command `solid.not_a_command`",
+          "files_written": []
+        },
+        {
+          "label": "12-missing-sketch",
+          "exit_code": 1,
+          "message": "error: step 2 (solid.extrude): invalid parameters for `solid.extrude`: no sketch `NoSuchSketch`",
+          "files_written": []
+        }
+      ],
+      "expected": "both scripts refused verbatim, exit 1, no artifact written"
+    },
+    {
+      "id": "13-unsupported-writer",
+      "name": "Unsupported writer, fcstd",
+      "verdict": "PASS",
+      "runs": [
+        {
+          "label": "13-fcstd",
+          "exit_code": 1,
+          "message": "error: probe.fcstd: FreeCAD files cannot be exported yet: cadmpeg's FreeCAD writer only writes back a FreeCAD file it read, and makes no new one from a design",
+          "files_written": []
+        },
+        {
+          "label": "13-fcstd",
+          "exit_code": 1,
+          "message": "error: probe.fcstd: FreeCAD files cannot be exported yet: cadmpeg's FreeCAD writer only writes back a FreeCAD file it read, and makes no new one from a design",
+          "files_written": []
+        }
+      ],
+      "expected": "fcstd export refused verbatim, exit 1"
+    },
+    {
+      "id": "14-interrupted-build",
+      "name": "Interrupted build",
+      "verdict": "PASS",
+      "interrupted": {
+        "command": "run heavy-build.json --save build-saved.sc",
+        "killed_after_s": 2.0,
+        "exit_code": 1,
+        "last_good_before_sha256": "18F99B7717E04599BD825E5E855BE48BE318E9977AF179B3C935B1A5426A2189",
+        "last_good_after_sha256": "18F99B7717E04599BD825E5E855BE48BE318E9977AF179B3C935B1A5426A2189",
+        "last_good_unchanged": true,
+        "save_written": false,
+        "partial_files": []
+      },
+      "completion_control": {
+        "command": "run heavy-build.json --save saved.sc",
+        "exit_code": 0,
+        "elapsed_s": 4.86,
+        "save_bytes": 343231
+      }
+    },
+    {
+      "id": "15-determinism",
+      "name": "Deterministic cold rebuild and parameter change",
+      "verdict": "PASS",
+      "cold_runs": [
+        {
+          "run": "cold-1",
+          "raw_sha256": "45F1704BA76C6DD4AA6C7082CB4A26635CF76211720337ADA12580AEDDCC71D0",
+          "canonical_sha256": "631021DB897CFB9C063E030C54D73876F77735D5EF9A40DD92C2DC7B9CC4507B",
+          "triangles": 5520,
+          "header_hex": "536F6C696443726166742053544C206578706F72742020202020202020202020",
+          "header_text": "SolidCraft STL export"
+        },
+        {
+          "run": "cold-2",
+          "raw_sha256": "45F1704BA76C6DD4AA6C7082CB4A26635CF76211720337ADA12580AEDDCC71D0",
+          "canonical_sha256": "631021DB897CFB9C063E030C54D73876F77735D5EF9A40DD92C2DC7B9CC4507B",
+          "triangles": 5520,
+          "header_hex": "536F6C696443726166742053544C206578706F72742020202020202020202020",
+          "header_text": "SolidCraft STL export"
+        },
+        {
+          "run": "cold-3",
+          "raw_sha256": "45F1704BA76C6DD4AA6C7082CB4A26635CF76211720337ADA12580AEDDCC71D0",
+          "canonical_sha256": "631021DB897CFB9C063E030C54D73876F77735D5EF9A40DD92C2DC7B9CC4507B",
+          "triangles": 5520,
+          "header_hex": "536F6C696443726166742053544C206578706F72742020202020202020202020",
+          "header_text": "SolidCraft STL export"
+        }
+      ],
+      "cold_raw_bytes_equal": true,
+      "cold_canonical_equal": true,
+      "staged_cold_comparison": {
+        "headers": [
+          "SolidCraft STL cold-1",
+          "SolidCraft STL cold-2",
+          "SolidCraft STL cold-3"
+        ],
+        "canonical_equal": true,
+        "geometry_and_order_equal": true,
+        "first_differing_byte": 20,
+        "reason": "the 80-byte STL header carries a run label; the triangle records are byte-identical"
+      },
+      "changed_parameter_run": {
+        "step_cylindrical_diameters_mm": [
+          8.0
+        ],
+        "stl_section_diameter_mm": 7.9969681329750015,
+        "step_volume_mm3": 24497.345175425635,
+        "plate8_reference_mm3": 24497.345175426,
+        "volume_relative_to_plate8": -1.4850502293371264e-14,
+        "propagation": "bore_d 5 mm -> 8 mm; bore diameter and volume both move to the plate8 values"
+      }
+    }
+  ],
+  "summary": {
+    "pass": 14,
+    "fail": 1,
+    "failures": [
+      "07-cosmetic-thread: STL volume -0.979% at 0.05 mm chord"
+    ],
+    "negative_controls_reproduced": [
+      "10-oversize-bore"
+    ]
+  },
+  "chord_allowance": {
+    "06-thread": {
+      "chord-0.05": {
+        "chord_mm": 0.05,
+        "triangles": 18676,
+        "stl_volume_mm3": 1944.3442760751261,
+        "brep_volume_mm3": 1949.7999179300516,
+        "stl_vs_brep_relative": -0.0027980521512778155
+      },
+      "chord-0.01": {
+        "chord_mm": 0.01,
+        "triangles": 23160,
+        "stl_volume_mm3": 1947.791924744062,
+        "brep_volume_mm3": 1949.7999179300516,
+        "stl_vs_brep_relative": -0.001029845763929096
+      },
+      "chord-0.002": {
+        "chord_mm": 0.0025,
+        "triangles": 88512,
+        "stl_volume_mm3": 1949.1773043156747,
+        "brep_volume_mm3": 1949.7999179300516,
+        "stl_vs_brep_relative": -0.0003193217974066998
+      },
+      "default": {
+        "chord_mm": "default quality",
+        "triangles": 43742,
+        "stl_volume_mm3": 1948.532048651569,
+        "brep_volume_mm3": 1949.7999179300516,
+        "stl_vs_brep_relative": -0.0006502560938809138
+      }
+    },
+    "07-cosmetic-thread": {
+      "chord-0.05": {
+        "chord_mm": 0.05,
+        "triangles": 1438,
+        "stl_volume_mm3": 2333.1164697326644,
+        "brep_volume_mm3": 2356.1944901923457,
+        "stl_vs_brep_relative": -0.009794616087824453
+      },
+      "chord-0.01": {
+        "chord_mm": 0.01,
+        "triangles": 8884,
+        "stl_volume_mm3": 2353.109265396249,
+        "brep_volume_mm3": 2356.1944901923457,
+        "stl_vs_brep_relative": -0.00130941007159587
+      },
+      "chord-0.002": {
+        "chord_mm": 0.0025,
+        "triangles": 29024,
+        "stl_volume_mm3": 2355.2156411340497,
+        "brep_volume_mm3": 2356.1944901923457,
+        "stl_vs_brep_relative": -0.0004154364431163985
+      },
+      "default": {
+        "chord_mm": "default quality",
+        "triangles": 15038,
+        "stl_volume_mm3": 2354.6488535742124,
+        "brep_volume_mm3": 2356.1944901923457,
+        "stl_vs_brep_relative": -0.0006559885546660374
+      }
+    }
+  },
+  "case10_corners": {
+    "staged": {
+      "components": 5,
+      "volumes": [
+        113.84831358900374,
+        113.84832440450889,
+        113.84833796597316,
+        113.84834878147183,
+        2286.5801609763053
+      ],
+      "watertight": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "total": 2741.973485717263,
+      "corners": [
+        113.84831358900374,
+        113.84832440450889,
+        113.84833796597316,
+        113.84834878147183
+      ],
+      "shaft": 2286.5801609763053,
+      "corner_mean": 113.8483311852394,
+      "analytic_corner_mm3": 113.14340872398762
+    },
+    "fresh": {
+      "components": 5,
+      "volumes": [
+        113.21662837085591,
+        113.21663255376507,
+        113.21663330050767,
+        113.2166335982587,
+        2307.8234075664427
+      ],
+      "watertight": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "total": 2760.68993538983,
+      "corners": [
+        113.21662837085591,
+        113.21663255376507,
+        113.21663330050767,
+        113.2166335982587
+      ],
+      "shaft": 2307.8234075664427,
+      "corner_mean": 113.21663195584684,
+      "analytic_corner_mm3": 113.14340872398762
+    }
+  },
+  "totals": {
+    "cli_runs": 73,
+    "primary_runs": 30,
+    "default_control_runs": 30,
+    "chord_sensitivity_runs": 6,
+    "refusal_runs": 5,
+    "interrupt_tests": 2,
+    "cli_wall_time_primary_s": 16.81,
+    "cli_wall_time_default_geometry_s": 29.44,
+    "cli_wall_time_refusals_s": 0.15
+  },
+  "not_established": [],
+  "comparison_with_producer": {
+    "read_after_verdicts": true,
+    "outcome": "14 pass, case 10 negative control; only 07 differs, by gate scope",
+    "volume_agreement": "STEP values agree to printed precision; STL values agree at the same chord",
+    "case06_reference_difference": {
+      "producer_reference_mm3": 1954.2459172501735,
+      "producer_reference": "d10x30 cylinder minus 20-turn Pappus basic-profile groove, 0.5% band",
+      "mine_mm3": 1949.8002205460784,
+      "mine": "ISO 68-1 basic-profile solid",
+      "measured_brep_mm3": 1949.800215877297,
+      "relative_below_mine": -2.4e-09
+    },
+    "case14_last_good": {
+      "producer_sha256": "37C41A71481F0E8A78657F4A1448D5C4BDB6D792B131CF1947399B7E5B6A61DD",
+      "mine_sha256": "18F99B7717E04599BD825E5E855BE48BE318E9977AF179B3C935B1A5426A2189",
+      "note": "different valid documents at risk; both unchanged after the kill"
+    },
+    "canonical_hashes": "differ because the canonicalization methods differ; raw bytes for the same artifacts match",
+    "scope": "producer 267 calls / 136.92 s with save-cold-reopen per repetition; mine 73 calls / 53.3 s timed, driving build scripts directly"
+  },
+  "not_performed": [
+    "No physical or CMM measurement; only exported artifacts were measured.",
+    "No slicer or printer check.",
+    "No repeat of the refusal cases with other invalid values."
+  ]
+}

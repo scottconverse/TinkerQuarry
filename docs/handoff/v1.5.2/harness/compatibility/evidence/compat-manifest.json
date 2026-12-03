@@ -1,0 +1,941 @@
+{
+  "source": "WORKSPACE/solidcraft-phase1\\evidence\\promoted\\plate-5mm-rep1\\plate5-cachefree.sc",
+  "runs": [
+    {
+      "name": "p52-baseline-eval",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "eval",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+        "--json-out",
+        "WORKSPACE/solidcraft-compat\\evidence\\p52-baseline-eval.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.101
+    },
+    {
+      "name": "p52-baseline-faces",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+        "model.faces",
+        "{\"body\": \"Plate\"}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.099
+    },
+    {
+      "name": "v052-export-step",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+        "file.export_step",
+        "{\"path\": \"WORKSPACE/solidcraft-compat\\\\exports\\\\v052.step\"}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.087
+    },
+    {
+      "name": "v052-export-stl",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+        "file.export_stl",
+        "{\"path\": \"WORKSPACE/solidcraft-compat\\\\exports\\\\v052.stl\", \"chord\": 0.05}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.124
+    },
+    {
+      "name": "p53-open75-eval",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "eval",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+        "--json-out",
+        "WORKSPACE/solidcraft-compat\\evidence\\p53-open75-eval.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.222,
+      "warnings_or_stderr": ""
+    },
+    {
+      "name": "p53-save-as-76",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+        "file.save_as",
+        "{\"path\": \"WORKSPACE/solidcraft-compat\\\\copies\\\\plate5-v053-format76.sc\", \"cache\": false, \"overwrite\": true}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.076
+    },
+    {
+      "name": "textconv-plate5-v053-format76",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "textconv",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.039
+    },
+    {
+      "name": "p53-cold-reopen76-eval",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "eval",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc",
+        "--json-out",
+        "WORKSPACE/solidcraft-compat\\evidence\\p53-cold-reopen76-eval.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.075
+    },
+    {
+      "name": "p53-cold-reopen76-faces",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc",
+        "model.faces",
+        "{\"body\": \"Plate\"}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.305
+    },
+    {
+      "name": "v053-export-step",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc",
+        "file.export_step",
+        "{\"path\": \"WORKSPACE/solidcraft-compat\\\\exports\\\\v053.step\"}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.083
+    },
+    {
+      "name": "v053-export-stl",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc",
+        "file.export_stl",
+        "{\"path\": \"WORKSPACE/solidcraft-compat\\\\exports\\\\v053.stl\", \"chord\": 0.05}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.103
+    },
+    {
+      "name": "p52-open76-eval",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "eval",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76-reverse.sc",
+        "--json-out",
+        "WORKSPACE/solidcraft-compat\\evidence\\p52-open76-eval.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.084
+    },
+    {
+      "name": "p52-textconv76",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "textconv",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76-reverse.sc"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.023
+    },
+    {
+      "name": "p52-export76-stl",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76-reverse.sc",
+        "file.export_stl",
+        "{\"path\": \"WORKSPACE/solidcraft-compat\\\\exports\\\\v052-from76.stl\", \"chord\": 0.05}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.092
+    },
+    {
+      "name": "p52-save-from76",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "exec",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76-reverse-save-in.sc",
+        "file.save_as",
+        "{\"path\": \"WORKSPACE/solidcraft-compat\\\\copies\\\\plate5-v052-rewritten-from76.sc\", \"cache\": false, \"overwrite\": true}"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.079
+    },
+    {
+      "name": "textconv-plate5-v052-rewritten-from76",
+      "exe": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "textconv",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-rewritten-from76.sc"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.023
+    },
+    {
+      "name": "textconv-plate5-v052-rewritten-from76",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "textconv",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-rewritten-from76.sc"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.026
+    },
+    {
+      "name": "p53-open-p52-rewritten",
+      "exe": "WORKSPACE/solidcraft-compat\\tool\\solidcraft-cli-0.53.0-windows-x64\\solidcraft-cli.exe",
+      "args": [
+        "eval",
+        "--in",
+        "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-rewritten-from76.sc",
+        "--json-out",
+        "WORKSPACE/solidcraft-compat\\evidence\\p53-open-p52-rewritten.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 0.061
+    }
+  ],
+  "documents": {
+    "preserved_format75": {
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-format75.sc",
+      "bytes": 1010,
+      "sha256": "b8f6c3a2a3abbee77d054344721c25d03211cf7a618743c9bdf9f3a8f8ebae36"
+    },
+    "baseline_format75": {
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+      "bytes": 1010,
+      "sha256": "b8f6c3a2a3abbee77d054344721c25d03211cf7a618743c9bdf9f3a8f8ebae36"
+    },
+    "baseline_format75_after": {
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+      "bytes": 1010,
+      "sha256": "b8f6c3a2a3abbee77d054344721c25d03211cf7a618743c9bdf9f3a8f8ebae36"
+    },
+    "v052_exports": {
+      "step": {
+        "path": "WORKSPACE/solidcraft-compat\\exports\\v052.step",
+        "bytes": 11416,
+        "sha256": "487ac8dd2e8230252aeb7d9d19acd1cf404b84d0fb3be2193c49e43a93f0ac20"
+      },
+      "stl": {
+        "path": "WORKSPACE/solidcraft-compat\\exports\\v052.stl",
+        "bytes": 128984,
+        "sha256": "80def0ec10b9a42c54f1256fc1f92b3faeaf5bbec4bbb04002dfed02d808660f"
+      }
+    },
+    "upgraded_format76": {
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc",
+      "bytes": 1009,
+      "sha256": "3f7e92701cafbced01a08612a2c1c1189b05813111aaf6cb6248c533eb8851eb"
+    },
+    "baseline_after_save": {
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-baseline.sc",
+      "bytes": 1010,
+      "sha256": "b8f6c3a2a3abbee77d054344721c25d03211cf7a618743c9bdf9f3a8f8ebae36"
+    },
+    "upgraded_textconv": {
+      "returncode": 0,
+      "container_line": "{\"format\":\"solidcraft-container/1\"}",
+      "design_format": "solidcraft/76",
+      "text_chars": 2629
+    },
+    "v053_exports": {
+      "step": {
+        "path": "WORKSPACE/solidcraft-compat\\exports\\v053.step",
+        "bytes": 11416,
+        "sha256": "e51018137ee85444730abc83f25414e3660c0aceccb82d1ca1ecb7b111ce5d3e"
+      },
+      "stl": {
+        "path": "WORKSPACE/solidcraft-compat\\exports\\v053.stl",
+        "bytes": 128984,
+        "sha256": "05b728d3ee3ae4f5e172f3ce299cce2f8f0f27b71ca37bdb023968f015f2cd5e"
+      }
+    },
+    "reverse_copy": {
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76-reverse.sc",
+      "bytes": 1009,
+      "sha256": "3f7e92701cafbced01a08612a2c1c1189b05813111aaf6cb6248c533eb8851eb"
+    }
+  },
+  "metrics": {
+    "v052": {
+      "eval": {
+        "body_count": 1,
+        "bodies": [
+          {
+            "name": "Plate",
+            "closed": true,
+            "faces": 7,
+            "volume_mm3": 24803.65045915064,
+            "bbox": {
+              "max": [
+                50.0,
+                50.0,
+                10.000000000000002
+              ],
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "total_volume_mm3": 24803.65045915064,
+        "total_faces": 7,
+        "params": [
+          {
+            "name": "plate_w",
+            "expression": "50 mm",
+            "value": 50.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "plate_d",
+            "expression": "50 mm",
+            "value": 50.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "plate_h",
+            "expression": "10 mm",
+            "value": 10.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "bore_d",
+            "expression": "5 mm",
+            "value": 5.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "d4",
+            "expression": "bore_d",
+            "value": 5.0,
+            "model": true,
+            "error": null
+          }
+        ]
+      },
+      "faces": {
+        "face_count": 7,
+        "cylinders": [
+          {
+            "index": 6,
+            "name": "F3:side:bore_circle",
+            "radius": 2.5,
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin": [
+              25.0,
+              25.0,
+              0.0
+            ],
+            "area": 157.0796326794897
+          }
+        ],
+        "plane_normals": [
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "stl": {
+        "file": "WORKSPACE/solidcraft-compat\\exports\\v052.stl",
+        "encoding": "binary",
+        "triangles": 2578,
+        "bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.0
+          ]
+        },
+        "signed_volume_mm3": 24805.83983323774,
+        "edges": 3867,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "closed": true,
+        "inner_ring": {
+          "top": {
+            "count": 147,
+            "diameter_min": 4.999999430183347,
+            "diameter_max": 5.0000012619564815
+          },
+          "bottom": {
+            "count": 148,
+            "diameter_min": 4.999999430183347,
+            "diameter_max": 5.0000012619564815
+          }
+        },
+        "canonical_geometry_sha256": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce"
+      },
+      "step": {
+        "bytes": 11416,
+        "sha256": "487ac8dd2e8230252aeb7d9d19acd1cf404b84d0fb3be2193c49e43a93f0ac20",
+        "manifold_solid_brep": 1,
+        "advanced_brep_shape_representation": 1,
+        "product_entities": 1,
+        "cylindrical_surfaces": 1,
+        "cylinder_radii": [
+          2.5
+        ],
+        "face_count_shells": 7
+      }
+    },
+    "v053_open75": {
+      "eval": {
+        "body_count": 1,
+        "bodies": [
+          {
+            "name": "Plate",
+            "closed": true,
+            "faces": 7,
+            "volume_mm3": 24803.65045915064,
+            "bbox": {
+              "max": [
+                50.0,
+                50.0,
+                10.0
+              ],
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "total_volume_mm3": 24803.65045915064,
+        "total_faces": 7,
+        "params": [
+          {
+            "name": "plate_w",
+            "expression": "50 mm",
+            "value": 50.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "plate_d",
+            "expression": "50 mm",
+            "value": 50.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "plate_h",
+            "expression": "10 mm",
+            "value": 10.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "bore_d",
+            "expression": "5 mm",
+            "value": 5.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "d4",
+            "expression": "bore_d",
+            "value": 5.0,
+            "model": true,
+            "error": null
+          }
+        ]
+      }
+    },
+    "v053_upgraded": {
+      "eval": {
+        "body_count": 1,
+        "bodies": [
+          {
+            "name": "Plate",
+            "closed": true,
+            "faces": 7,
+            "volume_mm3": 24803.65045915064,
+            "bbox": {
+              "max": [
+                50.0,
+                50.0,
+                10.0
+              ],
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "total_volume_mm3": 24803.65045915064,
+        "total_faces": 7,
+        "params": [
+          {
+            "name": "plate_w",
+            "expression": "50 mm",
+            "value": 50.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "plate_d",
+            "expression": "50 mm",
+            "value": 50.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "plate_h",
+            "expression": "10 mm",
+            "value": 10.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "bore_d",
+            "expression": "5 mm",
+            "value": 5.0,
+            "model": false,
+            "error": null
+          },
+          {
+            "name": "d4",
+            "expression": "bore_d",
+            "value": 5.0,
+            "model": true,
+            "error": null
+          }
+        ]
+      },
+      "faces": {
+        "face_count": 7,
+        "cylinders": [
+          {
+            "index": 6,
+            "name": "F3:side:bore_circle",
+            "radius": 2.5,
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin": [
+              25.0,
+              25.0,
+              0.0
+            ],
+            "area": 157.0796326794897
+          }
+        ],
+        "plane_normals": [
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "stl": {
+        "file": "WORKSPACE/solidcraft-compat\\exports\\v053.stl",
+        "encoding": "binary",
+        "triangles": 2578,
+        "bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.0
+          ]
+        },
+        "signed_volume_mm3": 24805.83983323774,
+        "edges": 3867,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "closed": true,
+        "inner_ring": {
+          "top": {
+            "count": 147,
+            "diameter_min": 4.999999430183347,
+            "diameter_max": 5.0000012619564815
+          },
+          "bottom": {
+            "count": 148,
+            "diameter_min": 4.999999430183347,
+            "diameter_max": 5.0000012619564815
+          }
+        },
+        "canonical_geometry_sha256": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce"
+      },
+      "step": {
+        "bytes": 11416,
+        "sha256": "e51018137ee85444730abc83f25414e3660c0aceccb82d1ca1ecb7b111ce5d3e",
+        "manifold_solid_brep": 1,
+        "advanced_brep_shape_representation": 1,
+        "product_entities": 1,
+        "cylindrical_surfaces": 1,
+        "cylinder_radii": [
+          2.5
+        ],
+        "face_count_shells": 7
+      }
+    }
+  },
+  "source_before": {
+    "path": "WORKSPACE/solidcraft-phase1\\evidence\\promoted\\plate-5mm-rep1\\plate5-cachefree.sc",
+    "bytes": 1010,
+    "sha256": "b8f6c3a2a3abbee77d054344721c25d03211cf7a618743c9bdf9f3a8f8ebae36"
+  },
+  "save_as": {
+    "returncode": 0,
+    "json": {
+      "bytes": 1009,
+      "name": "plate5-v053-format76",
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc"
+    }
+  },
+  "reverse_eval": {
+    "returncode": 0
+  },
+  "reverse_textconv": {
+    "returncode": 0
+  },
+  "reverse_export": {
+    "returncode": 0,
+    "file_created": true
+  },
+  "reverse_save": {
+    "returncode": 0,
+    "output": {
+      "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-rewritten-from76.sc",
+      "bytes": 1021,
+      "sha256": "b77386344c203691c16f786f78959338282f22cb2e2a350cdc45af9993fd40c0"
+    },
+    "textconv_v052": {
+      "returncode": 0,
+      "container_line": "{\"format\":\"solidcraft-container/1\"}",
+      "design_format": "solidcraft/76",
+      "text_chars": 2637
+    },
+    "textconv_v053": {
+      "returncode": 0,
+      "container_line": "{\"format\":\"solidcraft-container/1\"}",
+      "design_format": "solidcraft/76",
+      "text_chars": 2637
+    },
+    "v053_reopen_eval": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "name": "Plate",
+          "closed": true,
+          "faces": 7,
+          "volume_mm3": 24803.65045915064,
+          "bbox": {
+            "max": [
+              50.0,
+              50.0,
+              10.0
+            ],
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "total_volume_mm3": 24803.65045915064,
+      "total_faces": 7,
+      "params": [
+        {
+          "name": "plate_w",
+          "expression": "50 mm",
+          "value": 50.0,
+          "model": false,
+          "error": null
+        },
+        {
+          "name": "plate_d",
+          "expression": "50 mm",
+          "value": 50.0,
+          "model": false,
+          "error": null
+        },
+        {
+          "name": "plate_h",
+          "expression": "10 mm",
+          "value": 10.0,
+          "model": false,
+          "error": null
+        },
+        {
+          "name": "bore_d",
+          "expression": "5 mm",
+          "value": 5.0,
+          "model": false,
+          "error": null
+        },
+        {
+          "name": "d4",
+          "expression": "bore_d",
+          "value": 5.0,
+          "model": true,
+          "error": null
+        }
+      ]
+    },
+    "v053_reopen_returncode": 0
+  },
+  "source_after": {
+    "path": "WORKSPACE/solidcraft-phase1\\evidence\\promoted\\plate-5mm-rep1\\plate5-cachefree.sc",
+    "bytes": 1010,
+    "sha256": "b8f6c3a2a3abbee77d054344721c25d03211cf7a618743c9bdf9f3a8f8ebae36"
+  },
+  "source_unchanged": true,
+  "preserved_copy_unchanged": true,
+  "baseline_unchanged_by_open": true,
+  "elapsed_s": 2.34,
+  "comparison": {
+    "volume_mm3": {
+      "v052": 24803.65045915064,
+      "v053": 24803.65045915064,
+      "equal": true
+    },
+    "body_count": {
+      "v052": 1,
+      "v053": 1,
+      "equal": true
+    },
+    "faces": {
+      "v052": 7,
+      "v053": 7,
+      "equal": true
+    },
+    "bbox": {
+      "v052": {
+        "max": [
+          50.0,
+          50.0,
+          10.000000000000002
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "v053": {
+        "max": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "equal": false
+    },
+    "closed": {
+      "v052": true,
+      "v053": true,
+      "equal": true
+    },
+    "stl_volume": {
+      "v052": 24805.83983323774,
+      "v053": 24805.83983323774,
+      "equal": true
+    },
+    "stl_bbox": {
+      "v052": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          50.0,
+          50.0,
+          10.0
+        ]
+      },
+      "v053": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          50.0,
+          50.0,
+          10.0
+        ]
+      },
+      "equal": true
+    },
+    "stl_closed": {
+      "v052": true,
+      "v053": true,
+      "equal": true
+    },
+    "stl_triangles": {
+      "v052": 2578,
+      "v053": 2578,
+      "equal": true
+    },
+    "stl_canonical": {
+      "v052": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+      "v053": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce",
+      "equal": true
+    },
+    "step_radii": {
+      "v052": [
+        2.5
+      ],
+      "v053": [
+        2.5
+      ],
+      "equal": true
+    },
+    "step_solids": {
+      "v052": 1,
+      "v053": 1,
+      "equal": true
+    },
+    "step_products": {
+      "v052": 1,
+      "v053": 1,
+      "equal": true
+    },
+    "cylinder_radius": {
+      "v052": [
+        2.5
+      ],
+      "v053": [
+        2.5
+      ],
+      "equal": true
+    }
+  }
+}

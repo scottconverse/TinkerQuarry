@@ -1,0 +1,35 @@
+{
+  "file": "WORKSPACE/solidcraft-compat\\exports\\v052-from76.stl",
+  "encoding": "binary",
+  "triangles": 2578,
+  "bbox": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      50.0,
+      50.0,
+      10.0
+    ]
+  },
+  "signed_volume_mm3": 24805.83983323774,
+  "edges": 3867,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "closed": true,
+  "inner_ring": {
+    "top": {
+      "count": 147,
+      "diameter_min": 4.999999430183347,
+      "diameter_max": 5.0000012619564815
+    },
+    "bottom": {
+      "count": 148,
+      "diameter_min": 4.999999430183347,
+      "diameter_max": 5.0000012619564815
+    }
+  },
+  "canonical_geometry_sha256": "3ca9f1611c598462aa57b9e8e197c9e40158e90aac328b9cf4ffa26420b188ce"
+}

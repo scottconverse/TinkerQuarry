@@ -1,0 +1,464 @@
+{
+  "ok": true,
+  "fixtures_dir": "self-test-breadth\\fixtures-breadth",
+  "cases": [
+    {
+      "id": "assembly-two-bodies",
+      "expected": "PASS",
+      "verdict": {
+        "stl": "PASS",
+        "step": "NOT SUPPLIED",
+        "overall": "PASS",
+        "reasons": []
+      },
+      "checks": {
+        "overall_matches": true,
+        "pass_has_no_unestablished_check": true,
+        "two_components_measured": true,
+        "volume_matches_reference": true
+      },
+      "measured": {
+        "stl_components": 2,
+        "stl_volume_mm3": 8000.0,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "assembly-wrong-component-count",
+      "expected": "FAIL",
+      "verdict": {
+        "stl": "FAIL",
+        "step": "NOT SUPPLIED",
+        "overall": "FAIL",
+        "reasons": [
+          "STL check failed: component_count_matches"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "intended_check_failed": true
+      },
+      "measured": {
+        "stl_components": 2,
+        "stl_volume_mm3": 8000.0,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": false,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "bracket-with-hole",
+      "expected": "PASS",
+      "verdict": {
+        "stl": "PASS",
+        "step": "NOT SUPPLIED",
+        "overall": "PASS",
+        "reasons": []
+      },
+      "checks": {
+        "overall_matches": true,
+        "pass_has_no_unestablished_check": true,
+        "measured_hole_is_6mm": true,
+        "volume_matches_mesh_exactly": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 5843.4373287745875,
+        "stl_dimensions": [
+          {
+            "name": "hole_diameter",
+            "measured_mm": 5.99999506187325
+          }
+        ],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "dimension:hole_diameter": true,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "bracket-wrong-diameter",
+      "expected": "FAIL",
+      "verdict": {
+        "stl": "FAIL",
+        "step": "NOT SUPPLIED",
+        "overall": "FAIL",
+        "reasons": [
+          "STL check failed: dimension:hole_diameter",
+          "STL check failed: volume_within_tolerance"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "intended_check_failed": true,
+        "measured_hole_is_5p5": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 5865.953135572953,
+        "stl_dimensions": [
+          {
+            "name": "hole_diameter",
+            "measured_mm": 5.499994610097991
+          }
+        ],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "dimension:hole_diameter": false,
+        "volume_within_tolerance": false
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "block-no-volume-reference",
+      "expected": "INCOMPLETE",
+      "verdict": {
+        "stl": "INCOMPLETE",
+        "step": "NOT SUPPLIED",
+        "overall": "INCOMPLETE",
+        "reasons": [
+          "STL check not established: volume_within_tolerance"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "reference_not_established": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 6000.0,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": null
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "assembly-step-and-stl",
+      "expected": "PASS",
+      "verdict": {
+        "stl": "PASS",
+        "step": "PASS",
+        "overall": "PASS",
+        "reasons": []
+      },
+      "checks": {
+        "overall_matches": true,
+        "pass_has_no_unestablished_check": true,
+        "step_two_solids": true,
+        "step_reader_is_ocp": true
+      },
+      "measured": {
+        "stl_components": 2,
+        "stl_volume_mm3": 8000.0,
+        "stl_dimensions": [],
+        "step_solids": 2,
+        "step_volume_mm3": 7999.999999999996
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      }
+    },
+    {
+      "id": "assembly-step-wrong-component-count",
+      "expected": "FAIL",
+      "verdict": {
+        "stl": "FAIL",
+        "step": "FAIL",
+        "overall": "FAIL",
+        "reasons": [
+          "STL check failed: component_count_matches",
+          "STEP check failed: component_count_matches"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "intended_check_failed": true
+      },
+      "measured": {
+        "stl_components": 2,
+        "stl_volume_mm3": 8000.0,
+        "stl_dimensions": [],
+        "step_solids": 2,
+        "step_volume_mm3": 7999.999999999996
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": false,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {
+        "component_count_matches": false,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      }
+    },
+    {
+      "id": "step-required-but-missing",
+      "expected": "INCOMPLETE",
+      "verdict": {
+        "stl": "PASS",
+        "step": "NOT SUPPLIED",
+        "overall": "INCOMPLETE",
+        "reasons": [
+          "STEP artifact not supplied but required"
+        ]
+      },
+      "checks": {
+        "overall_matches": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 5843.4373287745875,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "bracket-against-continuous-analytic",
+      "expected": "PASS",
+      "verdict": {
+        "stl": "PASS",
+        "step": "NOT SUPPLIED",
+        "overall": "PASS",
+        "reasons": []
+      },
+      "checks": {
+        "overall_matches": true,
+        "pass_has_no_unestablished_check": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 5843.4373287745875,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "bracket-wrong-volume-reference",
+      "expected": "FAIL",
+      "verdict": {
+        "stl": "FAIL",
+        "step": "NOT SUPPLIED",
+        "overall": "FAIL",
+        "reasons": [
+          "STL check failed: volume_within_tolerance"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "intended_check_failed": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 5843.4373287745875,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": false
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "bracket-wrong-envelope",
+      "expected": "FAIL",
+      "verdict": {
+        "stl": "FAIL",
+        "step": "NOT SUPPLIED",
+        "overall": "FAIL",
+        "reasons": [
+          "STL check failed: envelope_within_tolerance"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "intended_check_failed": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 5843.4373287745875,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": false,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "assembly-open-surface",
+      "expected": "FAIL",
+      "verdict": {
+        "stl": "FAIL",
+        "step": "NOT SUPPLIED",
+        "overall": "FAIL",
+        "reasons": [
+          "STL check failed: closed_surface",
+          "STL check failed: every_edge_exactly_twice",
+          "STL check failed: consistent_outward_orientation",
+          "STL check failed: volume_within_tolerance"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "intended_check_failed": true
+      },
+      "measured": {
+        "stl_components": 2,
+        "stl_volume_mm3": 9000.0,
+        "stl_dimensions": [],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": false,
+        "every_edge_exactly_twice": false,
+        "consistent_outward_orientation": false,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "volume_within_tolerance": false
+      },
+      "step_checks": {}
+    },
+    {
+      "id": "unsupported-dimension-kind",
+      "expected": "INCOMPLETE",
+      "verdict": {
+        "stl": "INCOMPLETE",
+        "step": "NOT SUPPLIED",
+        "overall": "INCOMPLETE",
+        "reasons": [
+          "STL check not established: dimension:thread_pitch"
+        ]
+      },
+      "checks": {
+        "overall_matches": true,
+        "reference_not_established": true
+      },
+      "measured": {
+        "stl_components": 1,
+        "stl_volume_mm3": 5843.4373287745875,
+        "stl_dimensions": [
+          {
+            "name": "thread_pitch",
+            "measured_mm": null
+          }
+        ],
+        "step_solids": null,
+        "step_volume_mm3": null
+      },
+      "stl_checks": {
+        "closed_surface": true,
+        "every_edge_exactly_twice": true,
+        "consistent_outward_orientation": true,
+        "no_degenerate_triangles": true,
+        "component_count_matches": true,
+        "envelope_within_tolerance": true,
+        "dimension:thread_pitch": null,
+        "volume_within_tolerance": true
+      },
+      "step_checks": {}
+    }
+  ]
+}

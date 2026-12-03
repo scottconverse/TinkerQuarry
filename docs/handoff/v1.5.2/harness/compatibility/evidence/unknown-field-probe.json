@@ -1,0 +1,35 @@
+{
+  "purpose": "synthetic top-level unknown-field preservation, not a real format-76 feature",
+  "source": {
+    "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76.sc",
+    "sha256": "3f7e92701cafbced01a08612a2c1c1189b05813111aaf6cb6248c533eb8851eb",
+    "format": "solidcraft/76"
+  },
+  "probe": {
+    "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v053-format76-unknownfield.sc",
+    "sha256": "3e5fa4facbfb21c73982a9cc4718721e94461d2e1ea717eb0d89c27be75375cd",
+    "field": {
+      "kept": true,
+      "n": 7
+    }
+  },
+  "save": {
+    "returncode": 0
+  },
+  "saved": {
+    "path": "WORKSPACE/solidcraft-compat\\copies\\plate5-v052-rewritten-unknownfield.sc",
+    "sha256": "743985d47948f82ea05006b8011eca79321e56cbd66ad9b58238011cb2cb6cb7",
+    "format": "solidcraft/76",
+    "name": "plate5-v052-rewritten-unknownfield",
+    "field_present": true,
+    "field_value": {
+      "kept": true,
+      "n": 7
+    }
+  },
+  "v053_reopen": {
+    "returncode": 0,
+    "body_count": 1,
+    "total_volume_mm3": 24803.65045915064
+  }
+}

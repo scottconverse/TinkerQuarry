@@ -1,0 +1,23 @@
+{
+  "object_type": "plate",
+  "user_intent": "create a rectangular plate of size 50x50mm and depth 10mm, with a central hole diameter of 5mm.",
+  "units": "mm",
+  "dimensions": {
+    "x_mm": 50.0,
+    "y_mm": 50.0,
+    "z_mm": 10.0
+  },
+  "features": [
+    {
+      "kind": "hole",
+      "description": "central hole diameter of 5mm.",
+      "critical": true
+    }
+  ],
+  "assumptions": [
+    "the central hole is centered at the center of the plate."
+  ],
+  "open_questions": [],
+  "printer_profile": null,
+  "material": null
+}

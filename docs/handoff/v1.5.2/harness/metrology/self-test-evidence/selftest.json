@@ -1,0 +1,238 @@
+{
+  "ok": true,
+  "cases": [
+    {
+      "path": "self-test\\fixtures\\synthetic-plate-5mm.stl",
+      "meta": {
+        "volume_mm3": 24804.210711669923,
+        "volume_mesh_mm3": 24804.21071166992,
+        "outer_polygon_area_mm2": 2500.0,
+        "inner_polygon_area_mm2": 19.578928833007737,
+        "segments": 48,
+        "diameter_mm": 5.0,
+        "triangles": 384,
+        "diameter_nominal_mm": 5.0,
+        "expected_pass": true
+      },
+      "checks": {
+        "passed": true,
+        "volume_matches_synthetic_analytic": true,
+        "diameter_matches_synthetic": true,
+        "top_and_bottom_sections_found": true
+      },
+      "result_summary": {
+        "passed": true,
+        "volume_mm3": 24804.210715755326,
+        "diameter_mm": 4.999997809263775,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        }
+      }
+    },
+    {
+      "path": "self-test\\fixtures\\synthetic-plate-8mm.stl",
+      "meta": {
+        "volume_mm3": 24498.779421875002,
+        "volume_mesh_mm3": 24498.779421875002,
+        "outer_polygon_area_mm2": 2500.0,
+        "inner_polygon_area_mm2": 50.122057812499804,
+        "segments": 48,
+        "diameter_mm": 8.0,
+        "triangles": 384,
+        "diameter_nominal_mm": 8.0,
+        "expected_pass": true
+      },
+      "checks": {
+        "passed": true,
+        "volume_matches_synthetic_analytic": true,
+        "diameter_matches_synthetic": true,
+        "top_and_bottom_sections_found": true
+      },
+      "result_summary": {
+        "passed": true,
+        "volume_mm3": 24498.77940520746,
+        "diameter_mm": 7.999996711302095,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        }
+      }
+    },
+    {
+      "path": "self-test\\fixtures\\synthetic-plate-5mm-ascii.stl",
+      "meta": {
+        "volume_mm3": 24804.210711669923,
+        "volume_mesh_mm3": 24804.21071166992,
+        "outer_polygon_area_mm2": 2500.0,
+        "inner_polygon_area_mm2": 19.578928833007737,
+        "segments": 48,
+        "diameter_mm": 5.0,
+        "triangles": 384,
+        "diameter_nominal_mm": 5.0,
+        "expected_pass": true,
+        "encoding": "ascii"
+      },
+      "checks": {
+        "passed": true,
+        "volume_matches_synthetic_analytic": true,
+        "diameter_matches_synthetic": true,
+        "top_and_bottom_sections_found": true
+      },
+      "result_summary": {
+        "passed": true,
+        "volume_mm3": 24804.210711809126,
+        "diameter_mm": 4.999997859651168,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        }
+      }
+    },
+    {
+      "path": "self-test\\fixtures\\synthetic-bad-open.stl",
+      "meta": {
+        "diameter_nominal_mm": 5.0,
+        "expected_pass": false,
+        "defect": "open surface"
+      },
+      "checks": {
+        "rejected": true,
+        "failing_checks": [
+          "closed_surface",
+          "every_edge_exactly_twice",
+          "consistent_outward_orientation",
+          "volume_within_tolerance"
+        ]
+      },
+      "result_summary": {
+        "passed": false,
+        "volume_mm3": 24529.934618139767,
+        "diameter_mm": 4.999997809263775,
+        "checks": {
+          "closed_surface": false,
+          "every_edge_exactly_twice": false,
+          "consistent_outward_orientation": false,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": false
+        }
+      }
+    },
+    {
+      "path": "self-test\\fixtures\\synthetic-bad-offcenter.stl",
+      "meta": {
+        "diameter_nominal_mm": 5.0,
+        "expected_pass": false,
+        "defect": "bore off centre by 1 mm"
+      },
+      "checks": {
+        "rejected": true,
+        "failing_checks": [
+          "bore_center_within_tolerance"
+        ]
+      },
+      "result_summary": {
+        "passed": false,
+        "volume_mm3": 24705.547469123703,
+        "diameter_mm": 4.999997809263798,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": false,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        }
+      }
+    },
+    {
+      "path": "self-test\\fixtures\\synthetic-bad-diameter.stl",
+      "meta": {
+        "diameter_nominal_mm": 5.0,
+        "expected_pass": false,
+        "defect": "4.9 mm bore"
+      },
+      "checks": {
+        "rejected": true,
+        "failing_checks": [
+          "diameter_within_tolerance"
+        ]
+      },
+      "result_summary": {
+        "passed": false,
+        "volume_mm3": 24811.9640069874,
+        "diameter_mm": 4.899997389543017,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": false,
+          "volume_within_tolerance": true
+        }
+      }
+    },
+    {
+      "path": "self-test\\fixtures\\synthetic-bad-twoparts.stl",
+      "meta": {
+        "diameter_nominal_mm": 5.0,
+        "expected_pass": false,
+        "defect": "second component"
+      },
+      "checks": {
+        "rejected": true,
+        "failing_checks": [
+          "exactly_one_component",
+          "envelope_within_tolerance"
+        ]
+      },
+      "result_summary": {
+        "passed": false,
+        "volume_mm3": 24808.710715755326,
+        "diameter_mm": 4.999997809263775,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": false,
+          "envelope_within_tolerance": false,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        }
+      }
+    }
+  ]
+}

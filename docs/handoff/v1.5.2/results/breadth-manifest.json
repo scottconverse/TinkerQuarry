@@ -1,0 +1,832 @@
+{
+  "title": "SolidCraft v0.52.0 breadth pass",
+  "date": "2026-12-01",
+  "pin": "v0.52.0 (commit 4ae1032cb75d15c45d07621107834ada04294aa7)",
+  "cli": {
+    "version": "solidcraft-cli 0.52.0",
+    "path": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+    "sha256": "9792a31853f7b6f29b8e535f9a7c130ca64b6ec59eb2e562acaa2a6c36fa136c",
+    "bytes": 311104512,
+    "design_format": "solidcraft/75",
+    "container_format": "solidcraft-container/1",
+    "command_count": 994
+  },
+  "method": [
+    "Each case in a fresh directory; one fresh CLI process per step.",
+    "Build with run; save cache-free with file.save_as cache:false; cold reopen with eval from design.sc only.",
+    "Measure body count, closure, per-body volume, envelope, faces and cylinders, parameters after reopen.",
+    "Export STEP and STL (chord 0.05 mm), measure STL independently with a stdlib STL reader.",
+    "Re-export to the same paths and compare hashes; every case passed byte-identical re-export.",
+    "Compare volume to closed-form analytic references; body count is a hard gate, exit status is not."
+  ],
+  "cases": {
+    "bracket": {
+      "status": "supported",
+      "checks": {
+        "passed": 33,
+        "total": 33,
+        "failed": 0
+      },
+      "body_count": 1,
+      "bodies": [
+        {
+          "name": "Bracket",
+          "volume_mm3": 22700.707993412303,
+          "closed": true,
+          "bbox": {
+            "max": [
+              60.0,
+              40.0,
+              30.0
+            ],
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "faces": 10
+        }
+      ],
+      "envelope": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          30.0
+        ]
+      },
+      "brep_volume_mm3": 22700.707993412303,
+      "stl_volume_mm3": 22703.478176621007,
+      "stl_volume_rel_error": 0.00012203069655395825,
+      "step": {
+        "bytes": 21449,
+        "products": 1,
+        "solids": 1,
+        "faces": 10,
+        "cyl": 2,
+        "cone": 0,
+        "bspline": 0,
+        "torus": 0
+      },
+      "timeline_warnings": [],
+      "stl_export_warnings": [],
+      "not_exercised": [
+        "fillets/chamfers",
+        "counterbores",
+        "hole callouts"
+      ],
+      "files": {
+        "design": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\bracket\\design.sc",
+          "bytes": 1083,
+          "sha256": "d4802962230c1f9711f39e716e5e2d54f47228c698c578cced5cdc29997c7d88"
+        },
+        "step": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\bracket\\export.step",
+          "bytes": 21449,
+          "products": 1,
+          "solids": 1,
+          "faces": 10,
+          "cyl": 2,
+          "cone": 0,
+          "bspline": 0,
+          "torus": 0,
+          "sha256": "707631dfe84fd72177e6efec88b7d9dbdb26ad3f85b91aa7018a5db13f8c0a2b"
+        },
+        "stl": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\bracket\\export.stl",
+          "bytes": 126984,
+          "sha256": "1aeb4a7c415670cf7e04bf3be246ccc12d871a6c50e8738facc6e5240d04410b",
+          "triangles": 2538,
+          "warnings": []
+        },
+        "manifest": "WORKSPACE/solidcraft-breadth\\cases\\bracket\\manifest.json"
+      },
+      "reference": "60x40x6 base + 60x6x24 upright - 2 holes d6 through the 6 mm base"
+    },
+    "enclosure": {
+      "status": "supported",
+      "checks": {
+        "passed": 31,
+        "total": 31,
+        "failed": 0
+      },
+      "body_count": 1,
+      "bodies": [
+        {
+          "name": "Enclosure",
+          "volume_mm3": 24831.999999999985,
+          "closed": true,
+          "bbox": {
+            "max": [
+              80.0,
+              60.0,
+              30.0
+            ],
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "faces": 11
+        }
+      ],
+      "envelope": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          80.0,
+          60.0,
+          30.0
+        ]
+      },
+      "brep_volume_mm3": 24831.999999999985,
+      "stl_volume_mm3": 24831.99999999999,
+      "stl_volume_rel_error": 1.465036568577527e-16,
+      "step": {
+        "bytes": 17033,
+        "products": 1,
+        "solids": 1,
+        "faces": 11,
+        "cyl": 0,
+        "cone": 0,
+        "bspline": 0,
+        "torus": 0
+      },
+      "timeline_warnings": [],
+      "stl_export_warnings": [],
+      "not_exercised": [
+        "solid.shell command (pocket cut used instead)",
+        "fillets",
+        "wall thickness analysis"
+      ],
+      "files": {
+        "design": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\enclosure\\design.sc",
+          "bytes": 666,
+          "sha256": "92a013c7884f4f0aee33378e116762efb2e29e2e35cddf2f86885add90cb69d8"
+        },
+        "step": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\enclosure\\export.step",
+          "bytes": 17033,
+          "products": 1,
+          "solids": 1,
+          "faces": 11,
+          "cyl": 0,
+          "cone": 0,
+          "bspline": 0,
+          "torus": 0,
+          "sha256": "0095430dc3b9c38e9629811fa3262d5659a6e9ebff7ba3b0e16508a713b215d7"
+        },
+        "stl": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\enclosure\\export.stl",
+          "bytes": 33684,
+          "sha256": "57ff45a321613722dfbdcce3659fd984e7bba0fd22cb1e039e66dcb89e4db4e6",
+          "triangles": 672,
+          "warnings": []
+        },
+        "manifest": "WORKSPACE/solidcraft-breadth\\cases\\enclosure\\manifest.json"
+      },
+      "reference": "80x60x30 outer - 76x56x28 pocket, 2 mm walls, 2 mm floor, open top"
+    },
+    "fit": {
+      "status": "supported",
+      "checks": {
+        "passed": 39,
+        "total": 39,
+        "failed": 0
+      },
+      "body_count": 2,
+      "bodies": [
+        {
+          "name": "FitPlate",
+          "volume_mm3": 15214.601836602551,
+          "closed": true,
+          "bbox": {
+            "max": [
+              40.0,
+              40.0,
+              10.000000000000002
+            ],
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "faces": 7
+        },
+        {
+          "name": "Shaft",
+          "volume_mm3": 2309.3062198375183,
+          "closed": true,
+          "bbox": {
+            "max": [
+              24.950000000000003,
+              24.950000000000003,
+              25.0
+            ],
+            "min": [
+              15.049999999999997,
+              15.049999999999997,
+              -5.0
+            ]
+          },
+          "faces": 3
+        }
+      ],
+      "envelope": {
+        "min": [
+          0.0,
+          0.0,
+          -5.0
+        ],
+        "max": [
+          40.0,
+          40.0,
+          25.0
+        ]
+      },
+      "brep_volume_mm3": 17523.90805644007,
+      "stl_volume_mm3": 17506.505692914478,
+      "stl_volume_rel_error": 0.0009930640739235887,
+      "step": {
+        "bytes": 15410,
+        "products": 1,
+        "solids": 2,
+        "faces": 10,
+        "cyl": 2,
+        "cone": 0,
+        "bspline": 0,
+        "torus": 0
+      },
+      "timeline_warnings": [],
+      "stl_export_warnings": [],
+      "not_exercised": [
+        "tolerance stack/FEA",
+        "assembly fit solve",
+        "surface finish"
+      ],
+      "files": {
+        "design": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\fit\\design.sc",
+          "bytes": 1094,
+          "sha256": "2977d6719677c615e9dec86de65df5e7deb75f464dcd9dfaa9b002bca63d3119"
+        },
+        "step": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\fit\\export.step",
+          "bytes": 15410,
+          "products": 1,
+          "solids": 2,
+          "faces": 10,
+          "cyl": 2,
+          "cone": 0,
+          "bspline": 0,
+          "torus": 0,
+          "sha256": "f642179e5d912aff2524fec9bf89d7c14db6f515bfbc10b9fccdf1459ce82f91"
+        },
+        "stl": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\fit\\export.stl",
+          "bytes": 163884,
+          "sha256": "6102b1be9639e413f75928b431dff37d8fbde5dbb5c73618cb00902adc08838e",
+          "triangles": 3276,
+          "warnings": []
+        },
+        "manifest": "WORKSPACE/solidcraft-breadth\\cases\\fit\\manifest.json"
+      },
+      "reference": "40x40x10 plate - bore d10; shaft d9.9 x 30 coaxial, 0.1 mm diametral clearance",
+      "control": {
+        "oversize_bore": {
+          "bore_d": 50,
+          "plate": [
+            40,
+            40,
+            10
+          ],
+          "body_count": 5,
+          "volumes": [
+            113.14340872397547,
+            113.14340872397531,
+            113.14340872397544,
+            113.14340872397543,
+            2309.3062198375183
+          ],
+          "warnings": [],
+          "design_sha256": "5012d6e3dafc859e25a45efa8252d2fd13e14bf35c1fab2431ea2bed46a3ae00"
+        }
+      }
+    },
+    "thread": {
+      "status": "supported",
+      "checks": {
+        "passed": 33,
+        "total": 33,
+        "failed": 0
+      },
+      "body_count": 1,
+      "bodies": [
+        {
+          "name": "Stud",
+          "volume_mm3": 1949.800215877297,
+          "closed": true,
+          "bbox": {
+            "max": [
+              4.999999999999999,
+              4.999999999999999,
+              30.000000000000025
+            ],
+            "min": [
+              -4.999999999999999,
+              -5.0,
+              0.0
+            ]
+          },
+          "faces": 7
+        }
+      ],
+      "envelope": {
+        "min": [
+          -4.999999999999999,
+          -5.0,
+          0.0
+        ],
+        "max": [
+          4.999999999999999,
+          4.999999999999999,
+          30.000000000000025
+        ]
+      },
+      "brep_volume_mm3": 1949.800215877297,
+      "stl_volume_mm3": 1944.3442760750738,
+      "stl_volume_rel_error": 0.0027982045328517413,
+      "step": {
+        "bytes": 722608,
+        "products": 1,
+        "solids": 1,
+        "faces": 68,
+        "cyl": 43,
+        "cone": 1,
+        "bspline": 2,
+        "torus": 0
+      },
+      "timeline_warnings": [],
+      "stl_export_warnings": [
+        "Stud: face 1: smallest angle 2.78°, short of the 25° asked (stopped by: Narrow, Corner)",
+        "Stud: face 20: smallest angle 2.80°, short of the 25° asked (stopped by: Narrow, Corner)",
+        "Stud: face 21: smallest angle 17.85°, short of the 25° asked (stopped by: Rounds)",
+        "Stud: face 23: smallest angle 8.77°, short of the 25° asked (stopped by: Corner, Narrow)",
+        "Stud: face 24: smallest angle 18.62°, short of the 25° asked (stopped by: Rounds)",
+        "Stud: face 25: smallest angle 3.25°, short of the 25° asked (stopped by: Narrow, Corner)",
+        "Stud: face 26: smallest angle 3.25°, short of the 25° asked (stopped by: Rounds, Corner)",
+        "Stud: face 27: smallest angle 5.44°, short of the 25° asked (stopped by: Rounds, Corner)",
+        "Stud: face 67: smallest angle 3.27°, short of the 25° asked (stopped by: Narrow, Corner)"
+      ],
+      "not_exercised": [
+        "left-hand and multi-start threads",
+        "other thread forms",
+        "tapped holes",
+        "thread runout ease_out"
+      ],
+      "files": {
+        "design": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\thread\\design.sc",
+          "bytes": 707,
+          "sha256": "724b99820524d3ed704dfba24c284fa01f0ea32d916d4bef0600959fdf92b756"
+        },
+        "step": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\thread\\export.step",
+          "bytes": 722608,
+          "products": 1,
+          "solids": 1,
+          "faces": 68,
+          "cyl": 43,
+          "cone": 1,
+          "bspline": 2,
+          "torus": 0,
+          "sha256": "3309417c51e373bc15c8167d36f2b4d224bf957cd8d9fdad57595727d71c54a4"
+        },
+        "stl": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\thread\\export.stl",
+          "bytes": 933884,
+          "sha256": "f65120d070ecaac4650446b648a87f500d919b0c5e0e388b7b3c2f681c7d8813",
+          "triangles": 18676,
+          "warnings": [
+            "Stud: face 1: smallest angle 2.78°, short of the 25° asked (stopped by: Narrow, Corner)",
+            "Stud: face 20: smallest angle 2.80°, short of the 25° asked (stopped by: Narrow, Corner)",
+            "Stud: face 21: smallest angle 17.85°, short of the 25° asked (stopped by: Rounds)",
+            "Stud: face 23: smallest angle 8.77°, short of the 25° asked (stopped by: Corner, Narrow)",
+            "Stud: face 24: smallest angle 18.62°, short of the 25° asked (stopped by: Rounds)",
+            "Stud: face 25: smallest angle 3.25°, short of the 25° asked (stopped by: Narrow, Corner)",
+            "Stud: face 26: smallest angle 3.25°, short of the 25° asked (stopped by: Rounds, Corner)",
+            "Stud: face 27: smallest angle 5.44°, short of the 25° asked (stopped by: Rounds, Corner)",
+            "Stud: face 67: smallest angle 3.27°, short of the 25° asked (stopped by: Narrow, Corner)"
+          ]
+        },
+        "manifest": "WORKSPACE/solidcraft-breadth\\cases\\thread\\manifest.json"
+      },
+      "reference": "d10 x 30 cylinder = 2356.194490192 mm3; modeled M10x1.5 thread cuts the profile",
+      "control": {
+        "cosmetic": {
+          "volume_mm3": 2356.1944901923443,
+          "faces": 3,
+          "threads": [
+            {
+              "axis": [
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "axis_point": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "body": "Stud",
+              "designation": "M10",
+              "end": 30.000000000000004,
+              "feature": 2,
+              "form": "metric",
+              "hand": "right",
+              "internal": false,
+              "major_diameter": 10.0,
+              "pitch": 1.5,
+              "radius": 5.0,
+              "start": 0.0,
+              "starts": 1
+            }
+          ],
+          "step": {
+            "bytes": 5442,
+            "products": 1,
+            "solids": 1,
+            "faces": 3,
+            "cyl": 1,
+            "cone": 0,
+            "bspline": 0,
+            "torus": 0
+          },
+          "design_sha256": "5979b2a628ea87cd2e76769248b12da09c2e40d33762abacc23556a45666c0a6"
+        },
+        "cosmetic_tip_refusal": "control-tip exit 1: error: step 4 (solid.thread): a chamfered tip is cut only on a modelled thread",
+        "modeled_volume_mm3": 1949.800215877297,
+        "plain_cylinder_volume_mm3": 2356.194490192345,
+        "removed_mm3": 406.3942743150478,
+        "pappus_groove_mm3": 401.9485729421725
+      }
+    },
+    "loft": {
+      "status": "supported",
+      "checks": {
+        "passed": 28,
+        "total": 28,
+        "failed": 0
+      },
+      "body_count": 1,
+      "bodies": [
+        {
+          "name": "Frustum",
+          "volume_mm3": 6806.784082777884,
+          "closed": true,
+          "bbox": {
+            "max": [
+              15.0,
+              15.0,
+              20.000000000000004
+            ],
+            "min": [
+              -15.0,
+              -15.0,
+              0.0
+            ]
+          },
+          "faces": 3
+        }
+      ],
+      "envelope": {
+        "min": [
+          -15.0,
+          -15.0,
+          0.0
+        ],
+        "max": [
+          15.0,
+          15.0,
+          20.000000000000004
+        ]
+      },
+      "brep_volume_mm3": 6806.784082777884,
+      "stl_volume_mm3": 6791.435148942532,
+      "stl_volume_rel_error": 0.0022549464840800446,
+      "step": {
+        "bytes": 6973,
+        "products": 1,
+        "solids": 1,
+        "faces": 3,
+        "cyl": 0,
+        "cone": 1,
+        "bspline": 0,
+        "torus": 0
+      },
+      "timeline_warnings": [],
+      "stl_export_warnings": [],
+      "not_exercised": [
+        "guide rails",
+        "multi-section lofts",
+        "sweep",
+        "shell"
+      ],
+      "files": {
+        "design": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\loft\\design.sc",
+          "bytes": 908,
+          "sha256": "ab015136b417349a5d5c885008098ed395ce879001e6ccdf39950a7c9690162c"
+        },
+        "step": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\loft\\export.step",
+          "bytes": 6973,
+          "products": 1,
+          "solids": 1,
+          "faces": 3,
+          "cyl": 0,
+          "cone": 1,
+          "bspline": 0,
+          "torus": 0,
+          "sha256": "e54374eff982606a1fc123f41d6c77a9433c01db86d44e88019f0a6279df61f4"
+        },
+        "stl": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\loft\\export.stl",
+          "bytes": 108884,
+          "sha256": "41c483861e53d1e561bac58c2c62f6a507c923b41b5c54094fdfb65f3198fb1b",
+          "triangles": 2176,
+          "warnings": []
+        },
+        "manifest": "WORKSPACE/solidcraft-breadth\\cases\\loft\\manifest.json"
+      },
+      "reference": "circular frustum d30 -> d10 over 20 mm, V = pi*h/3*(R^2+Rr+r^2)"
+    },
+    "assembly": {
+      "status": "supported",
+      "checks": {
+        "passed": 35,
+        "total": 35,
+        "failed": 0
+      },
+      "body_count": 2,
+      "bodies": [
+        {
+          "name": "Base",
+          "volume_mm3": 16000.0,
+          "closed": true,
+          "bbox": {
+            "max": [
+              40.0,
+              40.0,
+              10.0
+            ],
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "faces": 6
+        },
+        {
+          "name": "Pin",
+          "volume_mm3": 2356.194490192346,
+          "closed": true,
+          "bbox": {
+            "max": [
+              64.9999999881825,
+              25.000000000000004,
+              40.00000000000001
+            ],
+            "min": [
+              54.99999998818249,
+              14.999999999999996,
+              10.0
+            ]
+          },
+          "faces": 3
+        }
+      ],
+      "envelope": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          64.9999999881825,
+          40.0,
+          40.00000000000001
+        ]
+      },
+      "brep_volume_mm3": 18356.194490192345,
+      "stl_volume_mm3": 18333.11435084076,
+      "stl_volume_rel_error": 0.0012573488128990102,
+      "step": {
+        "bytes": 14863,
+        "products": 3,
+        "solids": 2,
+        "faces": 9,
+        "cyl": 1,
+        "cone": 0,
+        "bspline": 0,
+        "torus": 0
+      },
+      "timeline_warnings": [],
+      "stl_export_warnings": [],
+      "not_exercised": [
+        "rigid/revolute joints",
+        "joint motion",
+        "BOM and mass properties",
+        "assembly STEP re-import"
+      ],
+      "files": {
+        "design": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\assembly\\design.sc",
+          "bytes": 1332,
+          "sha256": "8b5290b31aa8782e077df736136671a2e90e6d37ca5364ba2914d85914ff353b"
+        },
+        "step": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\assembly\\export.step",
+          "bytes": 14863,
+          "products": 3,
+          "solids": 2,
+          "faces": 9,
+          "cyl": 1,
+          "cone": 0,
+          "bspline": 0,
+          "torus": 0,
+          "sha256": "1893844a7232106ff5b0f01c3c6c6fdb88ea5b00178f7bfa836d760056683546"
+        },
+        "stl": {
+          "path": "WORKSPACE/solidcraft-breadth\\cases\\assembly\\export.stl",
+          "bytes": 76884,
+          "sha256": "316a334ab8bb84377501b0755796692cf328d6919eeb2d0457a6dabfad0b3f25",
+          "triangles": 1536,
+          "warnings": []
+        },
+        "manifest": "WORKSPACE/solidcraft-breadth\\cases\\assembly\\manifest.json"
+      },
+      "reference": "build-script.json contains the distance mate (Seat, offset 0) after component.from_bodies; declared envelope 0,0,0-65,40,40, pin z 10-40"
+    }
+  },
+  "controls": {
+    "oversize_bore": {
+      "case": "fit",
+      "setup": "40x40x10 plate, bore d50, shaft d9.9",
+      "exit_status": 0,
+      "warnings": [],
+      "body_count": 5,
+      "volumes_mm3": [
+        113.14340872397547,
+        113.14340872397531,
+        113.14340872397544,
+        113.14340872397543,
+        2309.3062198375183
+      ],
+      "finding": "Exit 0 and no warnings; the plate silently split into four corner pieces plus the shaft. The body-count gate catches it."
+    },
+    "cosmetic_thread": {
+      "volume_mm3": 2356.1944901923443,
+      "body_faces": 3,
+      "step": {
+        "bytes": 5442,
+        "products": 1,
+        "solids": 1,
+        "faces": 3,
+        "cyl": 1,
+        "cone": 0,
+        "bspline": 0,
+        "torus": 0
+      },
+      "threads": [
+        {
+          "axis": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "axis_point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "body": "Stud",
+          "designation": "M10",
+          "end": 30.000000000000004,
+          "feature": 2,
+          "form": "metric",
+          "hand": "right",
+          "internal": false,
+          "major_diameter": 10.0,
+          "pitch": 1.5,
+          "radius": 5.0,
+          "start": 0.0,
+          "starts": 1
+        }
+      ],
+      "finding": "Cosmetic thread leaves the cylinder geometry unchanged and is reported by model.threads."
+    },
+    "cosmetic_tip_refusal": {
+      "error": "control-tip exit 1: error: step 4 (solid.thread): a chamfered tip is cut only on a modelled thread",
+      "finding": "A chamfered tip is refused on a cosmetic thread with a named reason."
+    },
+    "export_repeatability": {
+      "finding": "All six cases re-exported STEP and STL to the same paths byte-identically."
+    }
+  },
+  "totals": {
+    "checks": 199,
+    "passed": 199,
+    "failed": 0
+  },
+  "recommendation": {
+    "run_full_benchmark": true,
+    "why": "All six breadth cases are supported, but breadth does not exercise failure, interruption, parameter propagation or repeatability enough. The oversize-bore control still exits 0 with no warnings and five bodies, so the benchmark must gate on geometry and body count.",
+    "must_include": [
+      "Plate 5 mm baseline and 8 mm repeat (existing regression anchor)",
+      "Bracket with two mounting holes (join + cut, 1 body)",
+      "Enclosure 80x60x30 with 2 mm walls and open pocket (1 body)",
+      "Precision fit d10 bore / d9.9 shaft, 0.1 mm diametral clearance (2 bodies)",
+      "Modeled M10x1.5 thread on d10 x 30 stud (1 body, pitch/root/volume)",
+      "Cosmetic M10 thread control (geometry unchanged, model.threads populated)",
+      "Loft d30 to d10 over 20 mm (conical side, exact frustum volume)",
+      "Two-component assembly with a distance mate (2 bodies, STEP assembly of 3 products)",
+      "Oversize bore d50 in 40 mm plate: expect exit 0, no warnings, 5 bodies, and a failed body-count gate",
+      "Invalid dimensions: -5 mm bore and 0 mm bore, verbatim refusals",
+      "Unknown command and missing sketch, verbatim refusals",
+      "Unsupported writer (fcstd), verbatim refusal",
+      "Interrupted build: kill mid-run, no save, last-good document unchanged",
+      "Deterministic cold rebuild: three cache-free rebuilds, identical canonical mesh hash",
+      "Parameter propagation: change bore_d and rebuild, bore and derived shaft follow"
+    ],
+    "gate": "A case passes only when body count, closure, volume against reference, envelope and bore/feature dimensions match. Exit status and warning list are recorded but never sufficient."
+  },
+  "corrections": [
+    {
+      "date": "2026-12-02",
+      "case": "assembly",
+      "issue": "The first published build-script.json did not contain the seating mate; the mate was a separate exec call. The artifact had the pin at z 10-40, but the script alone placed it at z 0.",
+      "change": "build-script.json now includes assembly.constraint.create distance mate Seat, offset 0, between base top [20,20,10] and pin bottom [60,20,0], after component.from_bodies.",
+      "script_sha256": "905496c36aae9a0a4f497cf3571b644ec07072042db9075e916f582dd0a579ee",
+      "declared_envelope": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          64.9999999881825,
+          40.0,
+          40.00000000000001
+        ]
+      },
+      "pin_z_range": [
+        10.0,
+        40.00000000000001
+      ],
+      "rebuilt_checks": {
+        "passed": 35,
+        "total": 35,
+        "failed": 0
+      },
+      "artifact_hashes_unchanged": true,
+      "artifact_hashes": {
+        "design": "8b5290b31aa8782e077df736136671a2e90e6d37ca5364ba2914d85914ff353b",
+        "step": "1893844a7232106ff5b0f01c3c6c6fdb88ea5b00178f7bfa836d760056683546",
+        "stl": "316a334ab8bb84377501b0755796692cf328d6919eeb2d0457a6dabfad0b3f25"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "case": "thread",
+      "issue": "The first report mixed STEP face counts with surface-entity counts and said 4 B-spline surfaces.",
+      "change": "Reported separately: 68 advanced faces = 62 cylindrical, 2 conical, 2 planar, 2 B-spline; surface entities = 43 cylindrical, 1 conical, 2 planar, 2 B-spline.",
+      "advanced_faces": {
+        "total": 68,
+        "cylindrical": 62,
+        "conical": 2,
+        "planar": 2,
+        "bspline": 2
+      },
+      "surface_entities": {
+        "cylindrical": 43,
+        "conical": 1,
+        "planar": 2,
+        "bspline": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "generated_utc": "2026-12-02T05:57:55Z",
+  "cli": "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+  "chord_mm": 0.02,
+  "cases": {
+    "06-thread": [
+      {
+        "rep": 1,
+        "exit": 0,
+        "ms": 5859.2,
+        "stl_path": "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-1\\export-chord002.stl",
+        "measure_exit": 0,
+        "brep_volume_mm3": 1949.800215877297,
+        "stl_volume_mm3": 1947.5396232260762,
+        "triangles": 24112,
+        "old_triangles": 18676,
+        "closed": true,
+        "open_edges": 0,
+        "diff_mm3": -2.2605926512208043,
+        "rel_diff": -0.0011593970668444453,
+        "canonical_sha256": "cb7a9e94d07ce4a017c4419cc8d598896e7cc437c8ec6ba8ad8fd89dd668d781",
+        "stl_sha256": "925900c435aa0dbfb5f2395b7f5ef02e42e0d2543e6525bdd534b30eb997cb30",
+        "bytes": 1205684,
+        "baseline_0_05": {
+          "stl_volume_mm3": 1944.3442760750738,
+          "triangles": 18676,
+          "diff_mm3": -5.455939802223156,
+          "rel_diff": -0.0027982045328517413,
+          "canonical_sha256": "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d"
+        },
+        "improvement_rel": -0.001638807466007296,
+        "cwd": "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-1",
+        "argv": [
+          "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+          "exec",
+          "--in",
+          "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-1\\design.sc",
+          "file.export_stl",
+          "{\"path\": \"WORKSPACE/solidcraft-benchmark\\\\cases\\\\06-thread\\\\rep-1\\\\export-chord002.stl\", \"chord\": 0.02}"
+        ]
+      },
+      {
+        "rep": 2,
+        "exit": 0,
+        "ms": 5727.1,
+        "stl_path": "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-2\\export-chord002.stl",
+        "measure_exit": 0,
+        "brep_volume_mm3": 1949.800215877297,
+        "stl_volume_mm3": 1947.5396232260762,
+        "triangles": 24112,
+        "old_triangles": 18676,
+        "closed": true,
+        "open_edges": 0,
+        "diff_mm3": -2.2605926512208043,
+        "rel_diff": -0.0011593970668444453,
+        "canonical_sha256": "cb7a9e94d07ce4a017c4419cc8d598896e7cc437c8ec6ba8ad8fd89dd668d781",
+        "stl_sha256": "925900c435aa0dbfb5f2395b7f5ef02e42e0d2543e6525bdd534b30eb997cb30",
+        "bytes": 1205684,
+        "baseline_0_05": {
+          "stl_volume_mm3": 1944.3442760750738,
+          "triangles": 18676,
+          "diff_mm3": -5.455939802223156,
+          "rel_diff": -0.0027982045328517413,
+          "canonical_sha256": "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d"
+        },
+        "improvement_rel": -0.001638807466007296,
+        "cwd": "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-2",
+        "argv": [
+          "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+          "exec",
+          "--in",
+          "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-2\\design.sc",
+          "file.export_stl",
+          "{\"path\": \"WORKSPACE/solidcraft-benchmark\\\\cases\\\\06-thread\\\\rep-2\\\\export-chord002.stl\", \"chord\": 0.02}"
+        ]
+      },
+      {
+        "rep": 3,
+        "exit": 0,
+        "ms": 4837.6,
+        "stl_path": "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-3\\export-chord002.stl",
+        "measure_exit": 0,
+        "brep_volume_mm3": 1949.800215877297,
+        "stl_volume_mm3": 1947.5396232260762,
+        "triangles": 24112,
+        "old_triangles": 18676,
+        "closed": true,
+        "open_edges": 0,
+        "diff_mm3": -2.2605926512208043,
+        "rel_diff": -0.0011593970668444453,
+        "canonical_sha256": "cb7a9e94d07ce4a017c4419cc8d598896e7cc437c8ec6ba8ad8fd89dd668d781",
+        "stl_sha256": "925900c435aa0dbfb5f2395b7f5ef02e42e0d2543e6525bdd534b30eb997cb30",
+        "bytes": 1205684,
+        "baseline_0_05": {
+          "stl_volume_mm3": 1944.3442760750738,
+          "triangles": 18676,
+          "diff_mm3": -5.455939802223156,
+          "rel_diff": -0.0027982045328517413,
+          "canonical_sha256": "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d"
+        },
+        "improvement_rel": -0.001638807466007296,
+        "cwd": "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-3",
+        "argv": [
+          "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+          "exec",
+          "--in",
+          "WORKSPACE/solidcraft-benchmark\\cases\\06-thread\\rep-3\\design.sc",
+          "file.export_stl",
+          "{\"path\": \"WORKSPACE/solidcraft-benchmark\\\\cases\\\\06-thread\\\\rep-3\\\\export-chord002.stl\", \"chord\": 0.02}"
+        ]
+      }
+    ],
+    "07-cosmetic-thread": [
+      {
+        "rep": 1,
+        "exit": 0,
+        "ms": 131.0,
+        "stl_path": "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-1\\export-chord002.stl",
+        "measure_exit": 0,
+        "brep_volume_mm3": 2356.1944901923443,
+        "stl_volume_mm3": 2347.1233110140183,
+        "triangles": 3650,
+        "old_triangles": 1438,
+        "closed": true,
+        "open_edges": 0,
+        "diff_mm3": -9.07117917832602,
+        "rel_diff": -0.0038499280157409705,
+        "canonical_sha256": "f929c5e876608547cac293460c8b98586c7f3ba2c39d200bb3a92058ecd327bc",
+        "stl_sha256": "8620a631c7bac83025abc7ecd1ddd98c99f9ca5c2fd87f36793e5f6a51e55847",
+        "bytes": 182584,
+        "baseline_0_05": {
+          "stl_volume_mm3": 2333.1164697326653,
+          "triangles": 1438,
+          "diff_mm3": -23.07802045967901,
+          "rel_diff": -0.009794616087823494,
+          "canonical_sha256": "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59"
+        },
+        "improvement_rel": -0.005944688072082524,
+        "cwd": "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-1",
+        "argv": [
+          "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+          "exec",
+          "--in",
+          "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-1\\design.sc",
+          "file.export_stl",
+          "{\"path\": \"WORKSPACE/solidcraft-benchmark\\\\cases\\\\07-cosmetic-thread\\\\rep-1\\\\export-chord002.stl\", \"chord\": 0.02}"
+        ]
+      },
+      {
+        "rep": 2,
+        "exit": 0,
+        "ms": 119.9,
+        "stl_path": "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-2\\export-chord002.stl",
+        "measure_exit": 0,
+        "brep_volume_mm3": 2356.1944901923443,
+        "stl_volume_mm3": 2347.1233110140183,
+        "triangles": 3650,
+        "old_triangles": 1438,
+        "closed": true,
+        "open_edges": 0,
+        "diff_mm3": -9.07117917832602,
+        "rel_diff": -0.0038499280157409705,
+        "canonical_sha256": "f929c5e876608547cac293460c8b98586c7f3ba2c39d200bb3a92058ecd327bc",
+        "stl_sha256": "8620a631c7bac83025abc7ecd1ddd98c99f9ca5c2fd87f36793e5f6a51e55847",
+        "bytes": 182584,
+        "baseline_0_05": {
+          "stl_volume_mm3": 2333.1164697326653,
+          "triangles": 1438,
+          "diff_mm3": -23.07802045967901,
+          "rel_diff": -0.009794616087823494,
+          "canonical_sha256": "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59"
+        },
+        "improvement_rel": -0.005944688072082524,
+        "cwd": "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-2",
+        "argv": [
+          "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+          "exec",
+          "--in",
+          "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-2\\design.sc",
+          "file.export_stl",
+          "{\"path\": \"WORKSPACE/solidcraft-benchmark\\\\cases\\\\07-cosmetic-thread\\\\rep-2\\\\export-chord002.stl\", \"chord\": 0.02}"
+        ]
+      },
+      {
+        "rep": 3,
+        "exit": 0,
+        "ms": 122.8,
+        "stl_path": "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-3\\export-chord002.stl",
+        "measure_exit": 0,
+        "brep_volume_mm3": 2356.1944901923443,
+        "stl_volume_mm3": 2347.1233110140183,
+        "triangles": 3650,
+        "old_triangles": 1438,
+        "closed": true,
+        "open_edges": 0,
+        "diff_mm3": -9.07117917832602,
+        "rel_diff": -0.0038499280157409705,
+        "canonical_sha256": "f929c5e876608547cac293460c8b98586c7f3ba2c39d200bb3a92058ecd327bc",
+        "stl_sha256": "8620a631c7bac83025abc7ecd1ddd98c99f9ca5c2fd87f36793e5f6a51e55847",
+        "bytes": 182584,
+        "baseline_0_05": {
+          "stl_volume_mm3": 2333.1164697326653,
+          "triangles": 1438,
+          "diff_mm3": -23.07802045967901,
+          "rel_diff": -0.009794616087823494,
+          "canonical_sha256": "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59"
+        },
+        "improvement_rel": -0.005944688072082524,
+        "cwd": "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-3",
+        "argv": [
+          "WORKSPACE/solidcraft-phase1\\tool\\solidcraft-cli-0.52.0-windows-x64\\solidcraft-cli.exe",
+          "exec",
+          "--in",
+          "WORKSPACE/solidcraft-benchmark\\cases\\07-cosmetic-thread\\rep-3\\design.sc",
+          "file.export_stl",
+          "{\"path\": \"WORKSPACE/solidcraft-benchmark\\\\cases\\\\07-cosmetic-thread\\\\rep-3\\\\export-chord002.stl\", \"chord\": 0.02}"
+        ]
+      }
+    ]
+  },
+  "purpose": "Fine-chord check for cases 06 and 07 at 0.02 mm, separate from the 267-call main benchmark",
+  "additional_cli_calls": 6,
+  "main_benchmark_cli_calls": 267,
+  "main_benchmark_wall_clock_s": 136.92,
+  "summaries": {
+    "06-thread": {
+      "brep_volume_mm3": 1949.800215877297,
+      "fine_0_02": {
+        "triangles": 24112,
+        "stl_volume_mm3": 1947.5396232260762,
+        "rel_diff": -0.0011593970668444453
+      },
+      "baseline_0_05": {
+        "stl_volume_mm3": 1944.3442760750738,
+        "triangles": 18676,
+        "diff_mm3": -5.455939802223156,
+        "rel_diff": -0.0027982045328517413,
+        "canonical_sha256": "3783d9ba918a1aeba84cac21033d37e7002033ac0ad0361bc0761d36ad55ef6d"
+      },
+      "all_three_identical": true
+    },
+    "07-cosmetic-thread": {
+      "brep_volume_mm3": 2356.1944901923443,
+      "fine_0_02": {
+        "triangles": 3650,
+        "stl_volume_mm3": 2347.1233110140183,
+        "rel_diff": -0.0038499280157409705
+      },
+      "baseline_0_05": {
+        "stl_volume_mm3": 2333.1164697326653,
+        "triangles": 1438,
+        "diff_mm3": -23.07802045967901,
+        "rel_diff": -0.009794616087823494,
+        "canonical_sha256": "93ffc44cabcc863785faa809a47e98f53e1bab95feb3b1228f1dd67a45730e59"
+      },
+      "all_three_identical": true
+    }
+  }
+}

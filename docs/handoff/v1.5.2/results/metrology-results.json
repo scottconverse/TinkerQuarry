@@ -1,0 +1,1708 @@
+{
+  "harness": {
+    "version": "1.0.0",
+    "root": "WORKSPACE/solidcraft-metrology\\harness",
+    "file_sha256": {
+      "metrology\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "metrology\\cli.py": "62fd8f8a7454aae431f0c7a2b53e36bfdecc1867ae811a7352a4e844b8ccbcd9",
+      "metrology\\crosscheck.py": "e8056ba2c5ad264b2c6b958cc20b45a2c8495c49d21e468741d16a2a5988ad85",
+      "metrology\\printproof.py": "655d6f01e158d376d7fad3cff75dae6374336b0d3f3c6a3afdb275347234a92e",
+      "metrology\\report.py": "eb3dc7fe9007be0d0a4a7662f8ced26efdf1ed6e3727d98d132796ead12a8f7b",
+      "metrology\\selftest.py": "d016212dda1178e9b2696e8de2769f68a1b950325746057ef5268b93b23231ea",
+      "metrology\\spec.py": "1dbfe24a915766628895df330aefb062b7236a00eb335b32a123efea6acb37c7",
+      "metrology\\step.py": "44ddea5d6f48d4f4baa7c21dc1a578239a41e51d285edc8cc495b0f92a5597ac",
+      "metrology\\stl.py": "4400e26f5e7fff5d6c30e913a85cc0844c3f99b6215a58ce1a162c3120d19ff6",
+      "metrology\\synthetic.py": "efb65be1d3aa9e801812e23b6d3f257b351c26a900d16f1bdcfa592cd5677209"
+    }
+  },
+  "environment": {
+    "generated_utc": "2026-12-02T04:49:39.662910+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "python_executable": "WORKSPACE/solidcraft-metrology\\.venv312\\Scripts\\python.exe",
+    "numpy": "2.5.5",
+    "trimesh": "5.2.2",
+    "cadquery": "2.8.0",
+    "OCP": "7.9.3.1",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "git": "git version 2.56.0.windows.2",
+    "printproof3d": {
+      "exit_code": 0
+    },
+    "printproof3d_commit": "6f29b4bf52aeab3b19b9e754d999fe9272bd60c8"
+  },
+  "spec": {
+    "analytic_volumes_mm3": {
+      "5.0": 24803.6505,
+      "8.0": 24497.3452
+    },
+    "envelope_mm": [
+      50.0,
+      50.0,
+      10.0
+    ],
+    "tolerances": {
+      "diameter_mm": 0.05,
+      "volume_relative": 0.005,
+      "envelope_mm": 0.05,
+      "bore_center_mm": 0.05,
+      "bore_max_radius_mm": 10.0,
+      "section_inset_mm": 0.001,
+      "weld_mm": 1e-06
+    },
+    "tolerances_stated_by_assignment": [
+      "diameter_mm",
+      "volume_relative"
+    ],
+    "tolerances_harness_choice": [
+      "envelope_mm",
+      "bore_center_mm"
+    ]
+  },
+  "cases": [
+    {
+      "id": "plate-5mm-rep1",
+      "diameter_nominal_mm": 5.0,
+      "artifacts": {
+        "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep1/plate5.stl",
+        "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep1/plate5.step"
+      },
+      "stl": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep1/plate5.stl",
+        "sha256": "11f36572cd86c4363f65d5a0f7fd5534c1c6bae68611d16adcddd7124b9ee1b4",
+        "loader": {
+          "format": "binary",
+          "declared_triangles": 5520
+        },
+        "diameter_nominal_mm": 5.0,
+        "triangles": 5520,
+        "vertices_raw": 16560,
+        "vertices_welded": 2760,
+        "weld_tolerance_mm": 1e-06,
+        "topology": {
+          "undirected_edge_count": 8280,
+          "undirected_edges_appearing_twice": 8280,
+          "boundary_edge_count": 0,
+          "nonmanifold_edge_count": 0,
+          "edges_not_appearing_exactly_twice": 0,
+          "duplicate_directed_edges": 0,
+          "consistent_orientation": true,
+          "vertices_in_edge_graph": 2760
+        },
+        "components": 1,
+        "bounding_box": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "extent": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "tolerance_mm": 0.05
+        },
+        "surface_area_mm2": 7117.886585820628,
+        "signed_volume_mm3": 24804.306470443054,
+        "analytic_volume_mm3": 24803.6505,
+        "volume_error_mm3": 0.6559704430546844,
+        "volume_error_relative": 2.6446528225943374e-05,
+        "volume_error_percent": 0.002644652822594337,
+        "volume_tolerance_relative": 0.005,
+        "bore_sections": {
+          "bottom": {
+            "label": "bottom",
+            "plane_z_mm": 0.001,
+            "segment_count": 148,
+            "loop_count": 1,
+            "vertices_with_degree_not_two": 2,
+            "loops": [
+              {
+                "point_count": 90,
+                "fit_center_xy": [
+                  25.0000056132483,
+                  25.000011023842994
+                ],
+                "fit_radius_mm": 2.4999635275070444,
+                "fit_diameter_mm": 4.999927055014089,
+                "area_mm2": 19.54365654189155,
+                "perimeter_mm": 15.689637053213357,
+                "area_equivalent_diameter_mm": 4.988362091694866,
+                "inscribed_diameter_mm": 4.9734529179129625,
+                "center_distance_from_axis_mm": 1.2370677865556315e-05,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 2.4998315282581913,
+                  "max": 2.5000005722620804,
+                  "mean": 2.499963999841508
+                },
+                "vertex_diameter_mm": {
+                  "min": 4.999644514005206,
+                  "max": 5.000025521998487,
+                  "mean": 4.999927054354236,
+                  "std": 8.125829470408029e-05,
+                  "p01": 4.999684398847482,
+                  "p50": 4.99995495472127,
+                  "p99": 5.000021179627486
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 90,
+              "fit_center_xy": [
+                25.0000056132483,
+                25.000011023842994
+              ],
+              "fit_radius_mm": 2.4999635275070444,
+              "fit_diameter_mm": 4.999927055014089,
+              "area_mm2": 19.54365654189155,
+              "perimeter_mm": 15.689637053213357,
+              "area_equivalent_diameter_mm": 4.988362091694866,
+              "inscribed_diameter_mm": 4.9734529179129625,
+              "center_distance_from_axis_mm": 1.2370677865556315e-05,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 2.4998315282581913,
+                "max": 2.5000005722620804,
+                "mean": 2.499963999841508
+              },
+              "vertex_diameter_mm": {
+                "min": 4.999644514005206,
+                "max": 5.000025521998487,
+                "mean": 4.999927054354236,
+                "std": 8.125829470408029e-05,
+                "p01": 4.999684398847482,
+                "p50": 4.99995495472127,
+                "p99": 5.000021179627486
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 90,
+                "fit_center_xy": [
+                  25.0000056132483,
+                  25.000011023842994
+                ],
+                "fit_diameter_mm": 4.999927055014089,
+                "center_distance_from_axis_mm": 1.2370677865556315e-05
+              }
+            ]
+          },
+          "top": {
+            "label": "top",
+            "plane_z_mm": 9.999,
+            "segment_count": 145,
+            "loop_count": 2,
+            "vertices_with_degree_not_two": 0,
+            "loops": [
+              {
+                "point_count": 58,
+                "fit_center_xy": [
+                  25.374552959489936,
+                  25.014565349264476
+                ],
+                "fit_radius_mm": 28.786211122122204,
+                "fit_diameter_mm": 57.57242224424441,
+                "area_mm2": 2500.0,
+                "perimeter_mm": 200.00000000000003,
+                "area_equivalent_diameter_mm": 56.41895835477563,
+                "inscribed_diameter_mm": 49.25089408102013,
+                "center_distance_from_axis_mm": 0.37483605597896497,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 25.0,
+                  "max": 35.35533905932738,
+                  "mean": 28.56927631292193
+                },
+                "vertex_diameter_mm": {
+                  "min": 49.25090269606701,
+                  "max": 71.2627930271213,
+                  "mean": 57.119333087947865,
+                  "std": 7.208716297485544,
+                  "p01": 49.25090312653496,
+                  "p50": 55.246169445657955,
+                  "p99": 71.2394859652787
+                }
+              },
+              {
+                "point_count": 87,
+                "fit_center_xy": [
+                  25.000010758368738,
+                  25.000008357316236
+                ],
+                "fit_radius_mm": 2.499958223217418,
+                "fit_diameter_mm": 4.999916446434836,
+                "area_mm2": 19.534208750245284,
+                "perimeter_mm": 15.687741525407487,
+                "area_equivalent_diameter_mm": 4.98715620929643,
+                "inscribed_diameter_mm": 4.973424008732185,
+                "center_distance_from_axis_mm": 1.3623040504225387e-05,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 2.4998009883779795,
+                  "max": 2.5000000505375963,
+                  "mean": 2.49995933639207
+                },
+                "vertex_diameter_mm": {
+                  "min": 4.999614477830299,
+                  "max": 5.000026596033474,
+                  "mean": 4.999916445625963,
+                  "std": 8.992713802712388e-05,
+                  "p01": 4.99967539510023,
+                  "p50": 4.999957574726341,
+                  "p99": 5.00002411134575
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 87,
+              "fit_center_xy": [
+                25.000010758368738,
+                25.000008357316236
+              ],
+              "fit_radius_mm": 2.499958223217418,
+              "fit_diameter_mm": 4.999916446434836,
+              "area_mm2": 19.534208750245284,
+              "perimeter_mm": 15.687741525407487,
+              "area_equivalent_diameter_mm": 4.98715620929643,
+              "inscribed_diameter_mm": 4.973424008732185,
+              "center_distance_from_axis_mm": 1.3623040504225387e-05,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 2.4998009883779795,
+                "max": 2.5000000505375963,
+                "mean": 2.49995933639207
+              },
+              "vertex_diameter_mm": {
+                "min": 4.999614477830299,
+                "max": 5.000026596033474,
+                "mean": 4.999916445625963,
+                "std": 8.992713802712388e-05,
+                "p01": 4.99967539510023,
+                "p50": 4.999957574726341,
+                "p99": 5.00002411134575
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 87,
+                "fit_center_xy": [
+                  25.000010758368738,
+                  25.000008357316236
+                ],
+                "fit_diameter_mm": 4.999916446434836,
+                "center_distance_from_axis_mm": 1.3623040504225387e-05
+              }
+            ]
+          }
+        },
+        "bore_diameter_estimates_mm": {
+          "mean_least_squares_fit": 4.999921750724463,
+          "section_fit_values": [
+            4.999916446434836,
+            4.999927055014089
+          ],
+          "worst_vertex_diameter_deviation": 0.0003855221697008915
+        },
+        "diameter_tolerance_mm": 0.05,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true
+      },
+      "trimesh_crosscheck": {
+        "trimesh_version": "5.2.2",
+        "triangles": 5520,
+        "vertices": 2760,
+        "watertight": true,
+        "winding_consistent": true,
+        "volume_mm3": 24804.306470443054,
+        "bounding_box_extent": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "body_count": 1,
+        "euler_number": 0
+      },
+      "step": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep1/plate5.step",
+        "sha256": "e7ce24fcc960df865ad5dc67663faf70b13e66d8da316819319b538b21a8c905",
+        "diameter_nominal_mm": 5.0,
+        "analytic_volume_mm3": 24803.6505,
+        "header_file_name": "FILE_NAME('plate5.step','',(''),(''),'SolidCraft','SolidCraft','');",
+        "header_schema": "FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));",
+        "reader": "cadquery/OCP",
+        "cadquery_version": "2.8.0",
+        "ocp_version": "7.9.3.1",
+        "solid_count": 1,
+        "face_count": 7,
+        "face_surface_types": {
+          "plane": 6,
+          "cylinder": 1
+        },
+        "cylindrical_faces": [
+          {
+            "radius_mm": 2.5,
+            "diameter_mm": 5.0,
+            "axis_location": [
+              25.0,
+              25.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "cylindrical_face_count": 1,
+        "brep_volume_mm3": 24803.65045915064,
+        "bounding_box": {
+          "min": [
+            -1e-07,
+            -1e-07,
+            -1e-07
+          ],
+          "max": [
+            50.0000001,
+            50.0000001,
+            10.0000001
+          ],
+          "extent": [
+            50.0000002,
+            50.0000002,
+            10.000000199999999
+          ]
+        },
+        "limitations": [],
+        "cylindrical_face_match": [
+          {
+            "radius_within_tolerance": true,
+            "axis_is_vertical": true,
+            "axis_centered_at_25_25": true
+          }
+        ],
+        "matching_cylindrical_face_count": 1,
+        "volume_error_mm3": -4.0849361539585516e-05,
+        "volume_error_relative": -1.646909253925567e-09,
+        "checks": {
+          "cylindrical_face_present": true,
+          "all_cylindrical_faces_match_bore": true,
+          "exactly_one_solid": true,
+          "envelope_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true,
+        "not_established": []
+      },
+      "printproof3d": {
+        "command": [
+          "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+          "validate-model",
+          "--model",
+          "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep1/plate5.stl",
+          "--printer",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_printer.json",
+          "--material",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_material.json"
+        ],
+        "exe": "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+        "version": {
+          "exit_code": 0
+        },
+        "ran": true,
+        "exit_code": 1,
+        "stdout_sha256": "b8c490526f59a51f2d082f5495482b92901e05e60942347eefd8fe9b3f63d93d",
+        "stdout_bytes": 317988,
+        "raw_output_path": "WORKSPACE/solidcraft-metrology\\results\\plate-5mm-rep1.printproof3d.json",
+        "parsed_stdout_json": {
+          "status": "warning",
+          "target_printer_profile": "Metrology_SyntheticTestRig",
+          "target_material_profile": "Metrology Reference PLA",
+          "model": {
+            "file_name": "plate5.stl",
+            "units": "mm",
+            "bounding_box": {
+              "min_x": 0.0,
+              "min_y": 0.0,
+              "min_z": 0.0,
+              "max_x": 50.0,
+              "max_y": 50.0,
+              "max_z": 10.0
+            }
+          },
+          "issues": [
+            {
+              "id": "OVERHANG_UNSUPPORTED",
+              "severity": "major",
+              "message": "Found 831 steep unsupported overhang triangles exceeding material limits (45.0°).",
+              "location": {
+                "region": "overhangs",
+                "geometry": {
+                  "type": "triangles",
+                  "triangle_count": 831,
+                  "triangles_omitted": true
+                }
+              },
+              "suggested_fixes": [
+                "Add support structures in your slicer software.",
+                "Reorient the model to reduce overhang angles."
+              ]
+            }
+          ],
+          "confidence_level": "high",
+          "sliced_settings_assumed": null
+        },
+        "status": "nonzero_exit",
+        "note": "PrintProof3D output is reported as produced. It is not a geometry metrology result and does not substitute for the STL/STEP checks."
+      },
+      "verdict": {
+        "stl": "PASS",
+        "step": "PASS",
+        "printproof3d": "reported",
+        "overall": "PASS",
+        "reasons": []
+      }
+    },
+    {
+      "id": "plate-5mm-rep2",
+      "diameter_nominal_mm": 5.0,
+      "artifacts": {
+        "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep2/plate5.stl",
+        "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep2/plate5.step"
+      },
+      "stl": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep2/plate5.stl",
+        "sha256": "11f36572cd86c4363f65d5a0f7fd5534c1c6bae68611d16adcddd7124b9ee1b4",
+        "loader": {
+          "format": "binary",
+          "declared_triangles": 5520
+        },
+        "diameter_nominal_mm": 5.0,
+        "triangles": 5520,
+        "vertices_raw": 16560,
+        "vertices_welded": 2760,
+        "weld_tolerance_mm": 1e-06,
+        "topology": {
+          "undirected_edge_count": 8280,
+          "undirected_edges_appearing_twice": 8280,
+          "boundary_edge_count": 0,
+          "nonmanifold_edge_count": 0,
+          "edges_not_appearing_exactly_twice": 0,
+          "duplicate_directed_edges": 0,
+          "consistent_orientation": true,
+          "vertices_in_edge_graph": 2760
+        },
+        "components": 1,
+        "bounding_box": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "extent": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "tolerance_mm": 0.05
+        },
+        "surface_area_mm2": 7117.886585820628,
+        "signed_volume_mm3": 24804.306470443054,
+        "analytic_volume_mm3": 24803.6505,
+        "volume_error_mm3": 0.6559704430546844,
+        "volume_error_relative": 2.6446528225943374e-05,
+        "volume_error_percent": 0.002644652822594337,
+        "volume_tolerance_relative": 0.005,
+        "bore_sections": {
+          "bottom": {
+            "label": "bottom",
+            "plane_z_mm": 0.001,
+            "segment_count": 148,
+            "loop_count": 1,
+            "vertices_with_degree_not_two": 2,
+            "loops": [
+              {
+                "point_count": 90,
+                "fit_center_xy": [
+                  25.0000056132483,
+                  25.000011023842994
+                ],
+                "fit_radius_mm": 2.4999635275070444,
+                "fit_diameter_mm": 4.999927055014089,
+                "area_mm2": 19.54365654189155,
+                "perimeter_mm": 15.689637053213357,
+                "area_equivalent_diameter_mm": 4.988362091694866,
+                "inscribed_diameter_mm": 4.9734529179129625,
+                "center_distance_from_axis_mm": 1.2370677865556315e-05,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 2.4998315282581913,
+                  "max": 2.5000005722620804,
+                  "mean": 2.499963999841508
+                },
+                "vertex_diameter_mm": {
+                  "min": 4.999644514005206,
+                  "max": 5.000025521998487,
+                  "mean": 4.999927054354236,
+                  "std": 8.125829470408029e-05,
+                  "p01": 4.999684398847482,
+                  "p50": 4.99995495472127,
+                  "p99": 5.000021179627486
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 90,
+              "fit_center_xy": [
+                25.0000056132483,
+                25.000011023842994
+              ],
+              "fit_radius_mm": 2.4999635275070444,
+              "fit_diameter_mm": 4.999927055014089,
+              "area_mm2": 19.54365654189155,
+              "perimeter_mm": 15.689637053213357,
+              "area_equivalent_diameter_mm": 4.988362091694866,
+              "inscribed_diameter_mm": 4.9734529179129625,
+              "center_distance_from_axis_mm": 1.2370677865556315e-05,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 2.4998315282581913,
+                "max": 2.5000005722620804,
+                "mean": 2.499963999841508
+              },
+              "vertex_diameter_mm": {
+                "min": 4.999644514005206,
+                "max": 5.000025521998487,
+                "mean": 4.999927054354236,
+                "std": 8.125829470408029e-05,
+                "p01": 4.999684398847482,
+                "p50": 4.99995495472127,
+                "p99": 5.000021179627486
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 90,
+                "fit_center_xy": [
+                  25.0000056132483,
+                  25.000011023842994
+                ],
+                "fit_diameter_mm": 4.999927055014089,
+                "center_distance_from_axis_mm": 1.2370677865556315e-05
+              }
+            ]
+          },
+          "top": {
+            "label": "top",
+            "plane_z_mm": 9.999,
+            "segment_count": 145,
+            "loop_count": 2,
+            "vertices_with_degree_not_two": 0,
+            "loops": [
+              {
+                "point_count": 58,
+                "fit_center_xy": [
+                  25.374552959489936,
+                  25.014565349264476
+                ],
+                "fit_radius_mm": 28.786211122122204,
+                "fit_diameter_mm": 57.57242224424441,
+                "area_mm2": 2500.0,
+                "perimeter_mm": 200.00000000000003,
+                "area_equivalent_diameter_mm": 56.41895835477563,
+                "inscribed_diameter_mm": 49.25089408102013,
+                "center_distance_from_axis_mm": 0.37483605597896497,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 25.0,
+                  "max": 35.35533905932738,
+                  "mean": 28.56927631292193
+                },
+                "vertex_diameter_mm": {
+                  "min": 49.25090269606701,
+                  "max": 71.2627930271213,
+                  "mean": 57.119333087947865,
+                  "std": 7.208716297485544,
+                  "p01": 49.25090312653496,
+                  "p50": 55.246169445657955,
+                  "p99": 71.2394859652787
+                }
+              },
+              {
+                "point_count": 87,
+                "fit_center_xy": [
+                  25.000010758368738,
+                  25.000008357316236
+                ],
+                "fit_radius_mm": 2.499958223217418,
+                "fit_diameter_mm": 4.999916446434836,
+                "area_mm2": 19.534208750245284,
+                "perimeter_mm": 15.687741525407487,
+                "area_equivalent_diameter_mm": 4.98715620929643,
+                "inscribed_diameter_mm": 4.973424008732185,
+                "center_distance_from_axis_mm": 1.3623040504225387e-05,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 2.4998009883779795,
+                  "max": 2.5000000505375963,
+                  "mean": 2.49995933639207
+                },
+                "vertex_diameter_mm": {
+                  "min": 4.999614477830299,
+                  "max": 5.000026596033474,
+                  "mean": 4.999916445625963,
+                  "std": 8.992713802712388e-05,
+                  "p01": 4.99967539510023,
+                  "p50": 4.999957574726341,
+                  "p99": 5.00002411134575
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 87,
+              "fit_center_xy": [
+                25.000010758368738,
+                25.000008357316236
+              ],
+              "fit_radius_mm": 2.499958223217418,
+              "fit_diameter_mm": 4.999916446434836,
+              "area_mm2": 19.534208750245284,
+              "perimeter_mm": 15.687741525407487,
+              "area_equivalent_diameter_mm": 4.98715620929643,
+              "inscribed_diameter_mm": 4.973424008732185,
+              "center_distance_from_axis_mm": 1.3623040504225387e-05,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 2.4998009883779795,
+                "max": 2.5000000505375963,
+                "mean": 2.49995933639207
+              },
+              "vertex_diameter_mm": {
+                "min": 4.999614477830299,
+                "max": 5.000026596033474,
+                "mean": 4.999916445625963,
+                "std": 8.992713802712388e-05,
+                "p01": 4.99967539510023,
+                "p50": 4.999957574726341,
+                "p99": 5.00002411134575
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 87,
+                "fit_center_xy": [
+                  25.000010758368738,
+                  25.000008357316236
+                ],
+                "fit_diameter_mm": 4.999916446434836,
+                "center_distance_from_axis_mm": 1.3623040504225387e-05
+              }
+            ]
+          }
+        },
+        "bore_diameter_estimates_mm": {
+          "mean_least_squares_fit": 4.999921750724463,
+          "section_fit_values": [
+            4.999916446434836,
+            4.999927055014089
+          ],
+          "worst_vertex_diameter_deviation": 0.0003855221697008915
+        },
+        "diameter_tolerance_mm": 0.05,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true
+      },
+      "trimesh_crosscheck": {
+        "trimesh_version": "5.2.2",
+        "triangles": 5520,
+        "vertices": 2760,
+        "watertight": true,
+        "winding_consistent": true,
+        "volume_mm3": 24804.306470443054,
+        "bounding_box_extent": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "body_count": 1,
+        "euler_number": 0
+      },
+      "step": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep2/plate5.step",
+        "sha256": "e7ce24fcc960df865ad5dc67663faf70b13e66d8da316819319b538b21a8c905",
+        "diameter_nominal_mm": 5.0,
+        "analytic_volume_mm3": 24803.6505,
+        "header_file_name": "FILE_NAME('plate5.step','',(''),(''),'SolidCraft','SolidCraft','');",
+        "header_schema": "FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));",
+        "reader": "cadquery/OCP",
+        "cadquery_version": "2.8.0",
+        "ocp_version": "7.9.3.1",
+        "solid_count": 1,
+        "face_count": 7,
+        "face_surface_types": {
+          "plane": 6,
+          "cylinder": 1
+        },
+        "cylindrical_faces": [
+          {
+            "radius_mm": 2.5,
+            "diameter_mm": 5.0,
+            "axis_location": [
+              25.0,
+              25.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "cylindrical_face_count": 1,
+        "brep_volume_mm3": 24803.65045915064,
+        "bounding_box": {
+          "min": [
+            -1e-07,
+            -1e-07,
+            -1e-07
+          ],
+          "max": [
+            50.0000001,
+            50.0000001,
+            10.0000001
+          ],
+          "extent": [
+            50.0000002,
+            50.0000002,
+            10.000000199999999
+          ]
+        },
+        "limitations": [],
+        "cylindrical_face_match": [
+          {
+            "radius_within_tolerance": true,
+            "axis_is_vertical": true,
+            "axis_centered_at_25_25": true
+          }
+        ],
+        "matching_cylindrical_face_count": 1,
+        "volume_error_mm3": -4.0849361539585516e-05,
+        "volume_error_relative": -1.646909253925567e-09,
+        "checks": {
+          "cylindrical_face_present": true,
+          "all_cylindrical_faces_match_bore": true,
+          "exactly_one_solid": true,
+          "envelope_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true,
+        "not_established": []
+      },
+      "printproof3d": {
+        "command": [
+          "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+          "validate-model",
+          "--model",
+          "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep2/plate5.stl",
+          "--printer",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_printer.json",
+          "--material",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_material.json"
+        ],
+        "exe": "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+        "version": {
+          "exit_code": 0
+        },
+        "ran": true,
+        "exit_code": 1,
+        "stdout_sha256": "b8c490526f59a51f2d082f5495482b92901e05e60942347eefd8fe9b3f63d93d",
+        "stdout_bytes": 317988,
+        "raw_output_path": "WORKSPACE/solidcraft-metrology\\results\\plate-5mm-rep2.printproof3d.json",
+        "parsed_stdout_json": {
+          "status": "warning",
+          "target_printer_profile": "Metrology_SyntheticTestRig",
+          "target_material_profile": "Metrology Reference PLA",
+          "model": {
+            "file_name": "plate5.stl",
+            "units": "mm",
+            "bounding_box": {
+              "min_x": 0.0,
+              "min_y": 0.0,
+              "min_z": 0.0,
+              "max_x": 50.0,
+              "max_y": 50.0,
+              "max_z": 10.0
+            }
+          },
+          "issues": [
+            {
+              "id": "OVERHANG_UNSUPPORTED",
+              "severity": "major",
+              "message": "Found 831 steep unsupported overhang triangles exceeding material limits (45.0°).",
+              "location": {
+                "region": "overhangs",
+                "geometry": {
+                  "type": "triangles",
+                  "triangle_count": 831,
+                  "triangles_omitted": true
+                }
+              },
+              "suggested_fixes": [
+                "Add support structures in your slicer software.",
+                "Reorient the model to reduce overhang angles."
+              ]
+            }
+          ],
+          "confidence_level": "high",
+          "sliced_settings_assumed": null
+        },
+        "status": "nonzero_exit",
+        "note": "PrintProof3D output is reported as produced. It is not a geometry metrology result and does not substitute for the STL/STEP checks."
+      },
+      "verdict": {
+        "stl": "PASS",
+        "step": "PASS",
+        "printproof3d": "reported",
+        "overall": "PASS",
+        "reasons": []
+      }
+    },
+    {
+      "id": "plate-5mm-rep3",
+      "diameter_nominal_mm": 5.0,
+      "artifacts": {
+        "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep3/plate5.stl",
+        "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep3/plate5.step"
+      },
+      "stl": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep3/plate5.stl",
+        "sha256": "11f36572cd86c4363f65d5a0f7fd5534c1c6bae68611d16adcddd7124b9ee1b4",
+        "loader": {
+          "format": "binary",
+          "declared_triangles": 5520
+        },
+        "diameter_nominal_mm": 5.0,
+        "triangles": 5520,
+        "vertices_raw": 16560,
+        "vertices_welded": 2760,
+        "weld_tolerance_mm": 1e-06,
+        "topology": {
+          "undirected_edge_count": 8280,
+          "undirected_edges_appearing_twice": 8280,
+          "boundary_edge_count": 0,
+          "nonmanifold_edge_count": 0,
+          "edges_not_appearing_exactly_twice": 0,
+          "duplicate_directed_edges": 0,
+          "consistent_orientation": true,
+          "vertices_in_edge_graph": 2760
+        },
+        "components": 1,
+        "bounding_box": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "extent": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "tolerance_mm": 0.05
+        },
+        "surface_area_mm2": 7117.886585820628,
+        "signed_volume_mm3": 24804.306470443054,
+        "analytic_volume_mm3": 24803.6505,
+        "volume_error_mm3": 0.6559704430546844,
+        "volume_error_relative": 2.6446528225943374e-05,
+        "volume_error_percent": 0.002644652822594337,
+        "volume_tolerance_relative": 0.005,
+        "bore_sections": {
+          "bottom": {
+            "label": "bottom",
+            "plane_z_mm": 0.001,
+            "segment_count": 148,
+            "loop_count": 1,
+            "vertices_with_degree_not_two": 2,
+            "loops": [
+              {
+                "point_count": 90,
+                "fit_center_xy": [
+                  25.0000056132483,
+                  25.000011023842994
+                ],
+                "fit_radius_mm": 2.4999635275070444,
+                "fit_diameter_mm": 4.999927055014089,
+                "area_mm2": 19.54365654189155,
+                "perimeter_mm": 15.689637053213357,
+                "area_equivalent_diameter_mm": 4.988362091694866,
+                "inscribed_diameter_mm": 4.9734529179129625,
+                "center_distance_from_axis_mm": 1.2370677865556315e-05,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 2.4998315282581913,
+                  "max": 2.5000005722620804,
+                  "mean": 2.499963999841508
+                },
+                "vertex_diameter_mm": {
+                  "min": 4.999644514005206,
+                  "max": 5.000025521998487,
+                  "mean": 4.999927054354236,
+                  "std": 8.125829470408029e-05,
+                  "p01": 4.999684398847482,
+                  "p50": 4.99995495472127,
+                  "p99": 5.000021179627486
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 90,
+              "fit_center_xy": [
+                25.0000056132483,
+                25.000011023842994
+              ],
+              "fit_radius_mm": 2.4999635275070444,
+              "fit_diameter_mm": 4.999927055014089,
+              "area_mm2": 19.54365654189155,
+              "perimeter_mm": 15.689637053213357,
+              "area_equivalent_diameter_mm": 4.988362091694866,
+              "inscribed_diameter_mm": 4.9734529179129625,
+              "center_distance_from_axis_mm": 1.2370677865556315e-05,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 2.4998315282581913,
+                "max": 2.5000005722620804,
+                "mean": 2.499963999841508
+              },
+              "vertex_diameter_mm": {
+                "min": 4.999644514005206,
+                "max": 5.000025521998487,
+                "mean": 4.999927054354236,
+                "std": 8.125829470408029e-05,
+                "p01": 4.999684398847482,
+                "p50": 4.99995495472127,
+                "p99": 5.000021179627486
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 90,
+                "fit_center_xy": [
+                  25.0000056132483,
+                  25.000011023842994
+                ],
+                "fit_diameter_mm": 4.999927055014089,
+                "center_distance_from_axis_mm": 1.2370677865556315e-05
+              }
+            ]
+          },
+          "top": {
+            "label": "top",
+            "plane_z_mm": 9.999,
+            "segment_count": 145,
+            "loop_count": 2,
+            "vertices_with_degree_not_two": 0,
+            "loops": [
+              {
+                "point_count": 58,
+                "fit_center_xy": [
+                  25.374552959489936,
+                  25.014565349264476
+                ],
+                "fit_radius_mm": 28.786211122122204,
+                "fit_diameter_mm": 57.57242224424441,
+                "area_mm2": 2500.0,
+                "perimeter_mm": 200.00000000000003,
+                "area_equivalent_diameter_mm": 56.41895835477563,
+                "inscribed_diameter_mm": 49.25089408102013,
+                "center_distance_from_axis_mm": 0.37483605597896497,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 25.0,
+                  "max": 35.35533905932738,
+                  "mean": 28.56927631292193
+                },
+                "vertex_diameter_mm": {
+                  "min": 49.25090269606701,
+                  "max": 71.2627930271213,
+                  "mean": 57.119333087947865,
+                  "std": 7.208716297485544,
+                  "p01": 49.25090312653496,
+                  "p50": 55.246169445657955,
+                  "p99": 71.2394859652787
+                }
+              },
+              {
+                "point_count": 87,
+                "fit_center_xy": [
+                  25.000010758368738,
+                  25.000008357316236
+                ],
+                "fit_radius_mm": 2.499958223217418,
+                "fit_diameter_mm": 4.999916446434836,
+                "area_mm2": 19.534208750245284,
+                "perimeter_mm": 15.687741525407487,
+                "area_equivalent_diameter_mm": 4.98715620929643,
+                "inscribed_diameter_mm": 4.973424008732185,
+                "center_distance_from_axis_mm": 1.3623040504225387e-05,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 2.4998009883779795,
+                  "max": 2.5000000505375963,
+                  "mean": 2.49995933639207
+                },
+                "vertex_diameter_mm": {
+                  "min": 4.999614477830299,
+                  "max": 5.000026596033474,
+                  "mean": 4.999916445625963,
+                  "std": 8.992713802712388e-05,
+                  "p01": 4.99967539510023,
+                  "p50": 4.999957574726341,
+                  "p99": 5.00002411134575
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 87,
+              "fit_center_xy": [
+                25.000010758368738,
+                25.000008357316236
+              ],
+              "fit_radius_mm": 2.499958223217418,
+              "fit_diameter_mm": 4.999916446434836,
+              "area_mm2": 19.534208750245284,
+              "perimeter_mm": 15.687741525407487,
+              "area_equivalent_diameter_mm": 4.98715620929643,
+              "inscribed_diameter_mm": 4.973424008732185,
+              "center_distance_from_axis_mm": 1.3623040504225387e-05,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 2.4998009883779795,
+                "max": 2.5000000505375963,
+                "mean": 2.49995933639207
+              },
+              "vertex_diameter_mm": {
+                "min": 4.999614477830299,
+                "max": 5.000026596033474,
+                "mean": 4.999916445625963,
+                "std": 8.992713802712388e-05,
+                "p01": 4.99967539510023,
+                "p50": 4.999957574726341,
+                "p99": 5.00002411134575
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 87,
+                "fit_center_xy": [
+                  25.000010758368738,
+                  25.000008357316236
+                ],
+                "fit_diameter_mm": 4.999916446434836,
+                "center_distance_from_axis_mm": 1.3623040504225387e-05
+              }
+            ]
+          }
+        },
+        "bore_diameter_estimates_mm": {
+          "mean_least_squares_fit": 4.999921750724463,
+          "section_fit_values": [
+            4.999916446434836,
+            4.999927055014089
+          ],
+          "worst_vertex_diameter_deviation": 0.0003855221697008915
+        },
+        "diameter_tolerance_mm": 0.05,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true
+      },
+      "trimesh_crosscheck": {
+        "trimesh_version": "5.2.2",
+        "triangles": 5520,
+        "vertices": 2760,
+        "watertight": true,
+        "winding_consistent": true,
+        "volume_mm3": 24804.306470443054,
+        "bounding_box_extent": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "body_count": 1,
+        "euler_number": 0
+      },
+      "step": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep3/plate5.step",
+        "sha256": "e7ce24fcc960df865ad5dc67663faf70b13e66d8da316819319b538b21a8c905",
+        "diameter_nominal_mm": 5.0,
+        "analytic_volume_mm3": 24803.6505,
+        "header_file_name": "FILE_NAME('plate5.step','',(''),(''),'SolidCraft','SolidCraft','');",
+        "header_schema": "FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));",
+        "reader": "cadquery/OCP",
+        "cadquery_version": "2.8.0",
+        "ocp_version": "7.9.3.1",
+        "solid_count": 1,
+        "face_count": 7,
+        "face_surface_types": {
+          "plane": 6,
+          "cylinder": 1
+        },
+        "cylindrical_faces": [
+          {
+            "radius_mm": 2.5,
+            "diameter_mm": 5.0,
+            "axis_location": [
+              25.0,
+              25.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "cylindrical_face_count": 1,
+        "brep_volume_mm3": 24803.65045915064,
+        "bounding_box": {
+          "min": [
+            -1e-07,
+            -1e-07,
+            -1e-07
+          ],
+          "max": [
+            50.0000001,
+            50.0000001,
+            10.0000001
+          ],
+          "extent": [
+            50.0000002,
+            50.0000002,
+            10.000000199999999
+          ]
+        },
+        "limitations": [],
+        "cylindrical_face_match": [
+          {
+            "radius_within_tolerance": true,
+            "axis_is_vertical": true,
+            "axis_centered_at_25_25": true
+          }
+        ],
+        "matching_cylindrical_face_count": 1,
+        "volume_error_mm3": -4.0849361539585516e-05,
+        "volume_error_relative": -1.646909253925567e-09,
+        "checks": {
+          "cylindrical_face_present": true,
+          "all_cylindrical_faces_match_bore": true,
+          "exactly_one_solid": true,
+          "envelope_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true,
+        "not_established": []
+      },
+      "printproof3d": {
+        "command": [
+          "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+          "validate-model",
+          "--model",
+          "WORKSPACE/solidcraft-metrology/artifacts/plate-5mm-rep3/plate5.stl",
+          "--printer",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_printer.json",
+          "--material",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_material.json"
+        ],
+        "exe": "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+        "version": {
+          "exit_code": 0
+        },
+        "ran": true,
+        "exit_code": 1,
+        "stdout_sha256": "b8c490526f59a51f2d082f5495482b92901e05e60942347eefd8fe9b3f63d93d",
+        "stdout_bytes": 317988,
+        "raw_output_path": "WORKSPACE/solidcraft-metrology\\results\\plate-5mm-rep3.printproof3d.json",
+        "parsed_stdout_json": {
+          "status": "warning",
+          "target_printer_profile": "Metrology_SyntheticTestRig",
+          "target_material_profile": "Metrology Reference PLA",
+          "model": {
+            "file_name": "plate5.stl",
+            "units": "mm",
+            "bounding_box": {
+              "min_x": 0.0,
+              "min_y": 0.0,
+              "min_z": 0.0,
+              "max_x": 50.0,
+              "max_y": 50.0,
+              "max_z": 10.0
+            }
+          },
+          "issues": [
+            {
+              "id": "OVERHANG_UNSUPPORTED",
+              "severity": "major",
+              "message": "Found 831 steep unsupported overhang triangles exceeding material limits (45.0°).",
+              "location": {
+                "region": "overhangs",
+                "geometry": {
+                  "type": "triangles",
+                  "triangle_count": 831,
+                  "triangles_omitted": true
+                }
+              },
+              "suggested_fixes": [
+                "Add support structures in your slicer software.",
+                "Reorient the model to reduce overhang angles."
+              ]
+            }
+          ],
+          "confidence_level": "high",
+          "sliced_settings_assumed": null
+        },
+        "status": "nonzero_exit",
+        "note": "PrintProof3D output is reported as produced. It is not a geometry metrology result and does not substitute for the STL/STEP checks."
+      },
+      "verdict": {
+        "stl": "PASS",
+        "step": "PASS",
+        "printproof3d": "reported",
+        "overall": "PASS",
+        "reasons": []
+      }
+    },
+    {
+      "id": "plate-8mm-01",
+      "diameter_nominal_mm": 8.0,
+      "artifacts": {
+        "stl": "WORKSPACE/solidcraft-metrology/artifacts/plate-8mm-01/plate8.stl",
+        "step": "WORKSPACE/solidcraft-metrology/artifacts/plate-8mm-01/plate8.step"
+      },
+      "stl": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-8mm-01/plate8.stl",
+        "sha256": "86fd3232a8ba63523ba90edaa03868c67a69579de0c1583fc9baffcf5f65dae5",
+        "loader": {
+          "format": "binary",
+          "declared_triangles": 4736
+        },
+        "diameter_nominal_mm": 8.0,
+        "triangles": 4736,
+        "vertices_raw": 14208,
+        "vertices_welded": 2368,
+        "weld_tolerance_mm": 1e-06,
+        "topology": {
+          "undirected_edge_count": 7104,
+          "undirected_edges_appearing_twice": 7104,
+          "boundary_edge_count": 0,
+          "nonmanifold_edge_count": 0,
+          "edges_not_appearing_exactly_twice": 0,
+          "duplicate_directed_edges": 0,
+          "consistent_orientation": true,
+          "vertices_in_edge_graph": 2368
+        },
+        "components": 1,
+        "bounding_box": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "extent": [
+            50.0,
+            50.0,
+            10.0
+          ],
+          "tolerance_mm": 0.05
+        },
+        "surface_area_mm2": 7150.820240576924,
+        "signed_volume_mm3": 24498.509009404395,
+        "analytic_volume_mm3": 24497.3452,
+        "volume_error_mm3": 1.163809404395579,
+        "volume_error_relative": 4.750757255098724e-05,
+        "volume_error_percent": 0.004750757255098724,
+        "volume_tolerance_relative": 0.005,
+        "bore_sections": {
+          "bottom": {
+            "label": "bottom",
+            "plane_z_mm": 0.001,
+            "segment_count": 183,
+            "loop_count": 1,
+            "vertices_with_degree_not_two": 4,
+            "loops": [
+              {
+                "point_count": 124,
+                "fit_center_xy": [
+                  25.000000990925262,
+                  25.000002145157158
+                ],
+                "fit_radius_mm": 3.9999804454196597,
+                "fit_diameter_mm": 7.999960890839319,
+                "area_mm2": 50.18535021093061,
+                "perimeter_mm": 25.122708291339805,
+                "area_equivalent_diameter_mm": 7.993620734994874,
+                "inscribed_diameter_mm": 7.989279712757621,
+                "center_distance_from_axis_mm": 2.3629710336205494e-06,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 3.999925936685204,
+                  "max": 4.000000872528982,
+                  "mean": 3.9999804799547767
+                },
+                "vertex_diameter_mm": {
+                  "min": 7.999856163146819,
+                  "max": 8.000006466331357,
+                  "mean": 7.99996089073086,
+                  "std": 4.1621878113998534e-05,
+                  "p01": 7.999864812392319,
+                  "p50": 7.999980467636561,
+                  "p99": 8.000005672121723
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 124,
+              "fit_center_xy": [
+                25.000000990925262,
+                25.000002145157158
+              ],
+              "fit_radius_mm": 3.9999804454196597,
+              "fit_diameter_mm": 7.999960890839319,
+              "area_mm2": 50.18535021093061,
+              "perimeter_mm": 25.122708291339805,
+              "area_equivalent_diameter_mm": 7.993620734994874,
+              "inscribed_diameter_mm": 7.989279712757621,
+              "center_distance_from_axis_mm": 2.3629710336205494e-06,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 3.999925936685204,
+                "max": 4.000000872528982,
+                "mean": 3.9999804799547767
+              },
+              "vertex_diameter_mm": {
+                "min": 7.999856163146819,
+                "max": 8.000006466331357,
+                "mean": 7.99996089073086,
+                "std": 4.1621878113998534e-05,
+                "p01": 7.999864812392319,
+                "p50": 7.999980467636561,
+                "p99": 8.000005672121723
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 124,
+                "fit_center_xy": [
+                  25.000000990925262,
+                  25.000002145157158
+                ],
+                "fit_diameter_mm": 7.999960890839319,
+                "center_distance_from_axis_mm": 2.3629710336205494e-06
+              }
+            ]
+          },
+          "top": {
+            "label": "top",
+            "plane_z_mm": 9.999,
+            "segment_count": 190,
+            "loop_count": 1,
+            "vertices_with_degree_not_two": 10,
+            "loops": [
+              {
+                "point_count": 130,
+                "fit_center_xy": [
+                  24.99999842300179,
+                  24.999999740802895
+                ],
+                "fit_radius_mm": 3.9999795517228884,
+                "fit_diameter_mm": 7.999959103445777,
+                "area_mm2": 50.185365831905045,
+                "perimeter_mm": 25.122716049197358,
+                "area_equivalent_diameter_mm": 7.993621979064457,
+                "inscribed_diameter_mm": 7.989287429209197,
+                "center_distance_from_axis_mm": 1.5981572164732246e-06,
+                "radial_distance_from_nominal_center_mm": {
+                  "min": 3.9998647785046977,
+                  "max": 4.000000968131294,
+                  "mean": 3.9999795180066076
+                },
+                "vertex_diameter_mm": {
+                  "min": 7.999731680148894,
+                  "max": 8.00000451848293,
+                  "mean": 7.999959103287844,
+                  "std": 5.0278785651649114e-05,
+                  "p01": 7.999791333183462,
+                  "p50": 7.999980645729035,
+                  "p99": 8.000003732498357
+                }
+              }
+            ],
+            "bore": {
+              "point_count": 130,
+              "fit_center_xy": [
+                24.99999842300179,
+                24.999999740802895
+              ],
+              "fit_radius_mm": 3.9999795517228884,
+              "fit_diameter_mm": 7.999959103445777,
+              "area_mm2": 50.185365831905045,
+              "perimeter_mm": 25.122716049197358,
+              "area_equivalent_diameter_mm": 7.993621979064457,
+              "inscribed_diameter_mm": 7.989287429209197,
+              "center_distance_from_axis_mm": 1.5981572164732246e-06,
+              "radial_distance_from_nominal_center_mm": {
+                "min": 3.9998647785046977,
+                "max": 4.000000968131294,
+                "mean": 3.9999795180066076
+              },
+              "vertex_diameter_mm": {
+                "min": 7.999731680148894,
+                "max": 8.00000451848293,
+                "mean": 7.999959103287844,
+                "std": 5.0278785651649114e-05,
+                "p01": 7.999791333183462,
+                "p50": 7.999980645729035,
+                "p99": 8.000003732498357
+              }
+            },
+            "bore_candidates": [
+              {
+                "point_count": 130,
+                "fit_center_xy": [
+                  24.99999842300179,
+                  24.999999740802895
+                ],
+                "fit_diameter_mm": 7.999959103445777,
+                "center_distance_from_axis_mm": 1.5981572164732246e-06
+              }
+            ]
+          }
+        },
+        "bore_diameter_estimates_mm": {
+          "mean_least_squares_fit": 7.999959997142549,
+          "section_fit_values": [
+            7.999959103445777,
+            7.999960890839319
+          ],
+          "worst_vertex_diameter_deviation": 0.0002683198511057583
+        },
+        "diameter_tolerance_mm": 0.05,
+        "checks": {
+          "closed_surface": true,
+          "every_edge_exactly_twice": true,
+          "consistent_outward_orientation": true,
+          "no_degenerate_triangles": true,
+          "exactly_one_component": true,
+          "envelope_within_tolerance": true,
+          "bore_center_within_tolerance": true,
+          "diameter_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true
+      },
+      "trimesh_crosscheck": {
+        "trimesh_version": "5.2.2",
+        "triangles": 4736,
+        "vertices": 2368,
+        "watertight": true,
+        "winding_consistent": true,
+        "volume_mm3": 24498.509009404388,
+        "bounding_box_extent": [
+          50.0,
+          50.0,
+          10.0
+        ],
+        "body_count": 1,
+        "euler_number": 0
+      },
+      "step": {
+        "path": "WORKSPACE/solidcraft-metrology/artifacts/plate-8mm-01/plate8.step",
+        "sha256": "d5fd2ef3669e4bb1bcef160fc04544192c08b10c449de47df5b2e2d4cfd408f8",
+        "diameter_nominal_mm": 8.0,
+        "analytic_volume_mm3": 24497.3452,
+        "header_file_name": "FILE_NAME('plate8.step','',(''),(''),'SolidCraft','SolidCraft','');",
+        "header_schema": "FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));",
+        "reader": "cadquery/OCP",
+        "cadquery_version": "2.8.0",
+        "ocp_version": "7.9.3.1",
+        "solid_count": 1,
+        "face_count": 7,
+        "face_surface_types": {
+          "plane": 6,
+          "cylinder": 1
+        },
+        "cylindrical_faces": [
+          {
+            "radius_mm": 4.0,
+            "diameter_mm": 8.0,
+            "axis_location": [
+              25.0,
+              25.0,
+              0.0
+            ],
+            "axis_direction": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "cylindrical_face_count": 1,
+        "brep_volume_mm3": 24497.34517542563,
+        "bounding_box": {
+          "min": [
+            -1e-07,
+            -1e-07,
+            -1e-07
+          ],
+          "max": [
+            50.0000001,
+            50.0000001,
+            10.0000001
+          ],
+          "extent": [
+            50.0000002,
+            50.0000002,
+            10.000000199999999
+          ]
+        },
+        "limitations": [],
+        "cylindrical_face_match": [
+          {
+            "radius_within_tolerance": true,
+            "axis_is_vertical": true,
+            "axis_centered_at_25_25": true
+          }
+        ],
+        "matching_cylindrical_face_count": 1,
+        "volume_error_mm3": -2.4574368580942973e-05,
+        "volume_error_relative": -1.003144152164822e-09,
+        "checks": {
+          "cylindrical_face_present": true,
+          "all_cylindrical_faces_match_bore": true,
+          "exactly_one_solid": true,
+          "envelope_within_tolerance": true,
+          "volume_within_tolerance": true
+        },
+        "passed": true,
+        "not_established": []
+      },
+      "printproof3d": {
+        "command": [
+          "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+          "validate-model",
+          "--model",
+          "WORKSPACE/solidcraft-metrology/artifacts/plate-8mm-01/plate8.stl",
+          "--printer",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_printer.json",
+          "--material",
+          "WORKSPACE/solidcraft-metrology/profiles/metrology_material.json"
+        ],
+        "exe": "WORKSPACE/solidcraft-metrology/PrintProof3D/target/release/printproof3d.exe",
+        "version": {
+          "exit_code": 0
+        },
+        "ran": true,
+        "exit_code": 1,
+        "stdout_sha256": "aceb1103535902f1be95cdd465b094ba294e1d7c849ce2bb25bd44ba3410beac",
+        "stdout_bytes": 162348,
+        "raw_output_path": "WORKSPACE/solidcraft-metrology\\results\\plate-8mm-01.printproof3d.json",
+        "parsed_stdout_json": {
+          "status": "warning",
+          "target_printer_profile": "Metrology_SyntheticTestRig",
+          "target_material_profile": "Metrology Reference PLA",
+          "model": {
+            "file_name": "plate8.stl",
+            "units": "mm",
+            "bounding_box": {
+              "min_x": 0.0,
+              "min_y": 0.0,
+              "min_z": 0.0,
+              "max_x": 50.0,
+              "max_y": 50.0,
+              "max_z": 10.0
+            }
+          },
+          "issues": [
+            {
+              "id": "OVERHANG_UNSUPPORTED",
+              "severity": "major",
+              "message": "Found 423 steep unsupported overhang triangles exceeding material limits (45.0°).",
+              "location": {
+                "region": "overhangs",
+                "geometry": {
+                  "type": "triangles",
+                  "triangle_count": 423,
+                  "triangles_omitted": true
+                }
+              },
+              "suggested_fixes": [
+                "Add support structures in your slicer software.",
+                "Reorient the model to reduce overhang angles."
+              ]
+            }
+          ],
+          "confidence_level": "high",
+          "sliced_settings_assumed": null
+        },
+        "status": "nonzero_exit",
+        "note": "PrintProof3D output is reported as produced. It is not a geometry metrology result and does not substitute for the STL/STEP checks."
+      },
+      "verdict": {
+        "stl": "PASS",
+        "step": "PASS",
+        "printproof3d": "reported",
+        "overall": "PASS",
+        "reasons": []
+      }
+    }
+  ],
+  "not_performed": [
+    "SolidCraft was not run by this harness; artifact provenance was not verified.",
+    "Native .sc documents were hashed and sized only; their content and feature history were not read or validated.",
+    "The claimed feature history (Plate / Bore / Bore Cut, driving parameter) cannot be established from STL or STEP geometry and was not verified.",
+    "No GUI, desktop or interactive SolidCraft edit was performed or observed.",
+    "No physical measurement, CMM, caliper or printed-part check was performed.",
+    "No slicer or manufacturing validation was performed.",
+    "No repeat beyond the artifacts supplied (three 5 mm runs, one 8 mm run) was performed.",
+    "No material, structural, or print-fit claim is made.",
+    "PrintProof3D was run with harness-authored generic printer/material profiles, not a real machine profile."
+  ]
+}

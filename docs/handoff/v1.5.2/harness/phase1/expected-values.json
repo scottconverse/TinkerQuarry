@@ -1,0 +1,30 @@
+{
+  "design": "50 x 50 x 10 mm slab, centered through-bore",
+  "explicit_parameters": {
+    "plate_w": "50 mm",
+    "plate_d": "50 mm",
+    "plate_h": "10 mm",
+    "bore_d_5mm": "5 mm",
+    "bore_d_8mm": "8 mm"
+  },
+  "analytic": {
+    "volume_5mm_mm3": 24803.65045915064,
+    "volume_8mm_mm3": 24497.345175425635,
+    "envelope_mm": [
+      50,
+      50,
+      10
+    ],
+    "center_mm": [
+      25,
+      25
+    ]
+  },
+  "tolerances": {
+    "diameter_mm": 0.05,
+    "volume_relative": 0.005,
+    "bbox_absolute_mm": 1e-06
+  },
+  "native_format": "solidcraft/75",
+  "container_format": "solidcraft-container/1"
+}
