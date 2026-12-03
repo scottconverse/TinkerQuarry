@@ -5,11 +5,13 @@ All notable user-facing changes to TinkerQuarry are documented here.
 This project follows the spirit of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 uses separate version numbers for the product, engine, share web app, and shared helper package.
 
-## [1.5.1] - unreleased
+## [1.5.2] - 2026-12-02
 
-A correctness and honesty release. v1.5.0 was published, then failed a full multi-role review
-and was moved back to pre-release with v1.4.0 restored as the current release. This version
-exists to fix what that review found. **It is not finished — see "Known open" below.**
+A correctness release for the plate, bore, and ornament-cap templates, plus the installer licence
+payload and the release-proof hardening that landed after v1.5.1. It ships **KimCad engine 0.9.5**;
+the engine delta from v1.5.1 is the connected-part rule and the ornament-cap fix below. The
+SolidCraft adapter prototype is not part of this release: it is off by default and is not bundled
+in the installer.
 
 ### Fixed
 
@@ -17,10 +19,8 @@ exists to fix what that review found. **It is not finished — see "Known open" 
   built a plate with a 49 mm hole: the prompt binder let the plate's 50 mm diameter claim the
   bore, and a bore the planner recorded as a typed feature was ignored (5 mm asked, 8 mm built).
   The bore now comes from a named dimension, then the bounding box, then a typed hole/bore
-  feature, then the family default — and a bore that cannot fit its part is refused with a
-  sentence instead of being clamped into a different part. A 60 mm bore in a 50 mm plate used to
-  split it into four bodies with only a warning; it is now a clarification, and a template render
-  that comes apart is a failure rather than a part.
+  feature, then the family default, and a bore that cannot fit its part is refused with a
+  sentence instead of being clamped into a different part.
 - **A stated plate diameter was ignored.** "A 50 mm diameter plate with a 5 mm bore" built the
   60 x 40 family default with the right bore: the plate's own diameter described nothing. It now
   sets the plate's width and depth together, so the part is the 50 mm square that was asked for
@@ -31,6 +31,36 @@ exists to fix what that review found. **It is not finished — see "Known open" 
   bore was reported as 80 mm, the slider maximum) and presented an unstated dimension as if you
   had asked for it. It now quotes the value as stated, and labels a dimension the request never
   supplied as the family default.
+- **A template that came apart was shipped as a part.** A 60 mm bore in a 50 mm plate split it
+  into four separate bodies with only a warning. A template render whose result is not a single
+  connected part is now a failure instead of an output, and the impossible fit is a clarification.
+- **The ornament cap's hang loop was a separate, floating ring.** The loop's bottom arc met the
+  cap crown at a single tangent point — no shared volume — so the renderer produced two bodies,
+  and the connected-part rule above then refused the part. A small connector now fuses the loop to
+  the crown; the declared 22 × 22 × 26 mm envelope is unchanged.
+
+### Changed
+
+- The installer now ships `THIRD_PARTY_LICENSES.md` beside its own licence file, and the licence
+  gate inspects the native engines in `tools/` and the front end's npm dependencies instead of
+  Python only. A binary or package that nothing documents is now a failure, not a silent ship.
+  Each native engine also carries its own licence text beside the binary (GPL-2.0-or-later and
+  AGPL-3.0 require the text to travel with it), the front-end notice table lists the full
+  production closure rather than the direct dependencies only, and the gate reports distinct
+  distribution records so its count no longer varies between runs on the same tree.
+- The release proof now binds installer signing to a published gate run at the exact tag
+  commit, and the engine payload injected into the build is checked byte-for-byte against the
+  tag's recorded staging manifest. Signing can no longer proceed on an operator-supplied claim.
+
+## [1.5.1] - 2026-07-23
+
+A correctness and honesty release. v1.5.0 was published, then failed a full multi-role review
+and was moved back to pre-release with v1.4.0 restored as the then-current release. v1.5.1 fixed
+what that review found and shipped on 2026-07-23 as an unsigned beta (the release-gate runner was
+not yet stood up).
+
+### Fixed
+
 - **The app showed error codes instead of English.** When the engine replied without a report,
   the UI rendered the literal text `model_unavailable` or `clarification_needed` instead of the
   sentence the engine had actually sent — and the engine's clarifying question was read by no
@@ -62,13 +92,6 @@ exists to fix what that review found. **It is not finished — see "Known open" 
 - The full release proof now runs automatically on a schedule and on every version tag, and
   installer signing refuses to proceed unless that proof succeeded at the exact commit being
   signed. Previously it had never run once — it was a script someone had to remember.
-- The installer now ships `THIRD_PARTY_LICENSES.md` beside its own licence file, and the licence
-  gate inspects the native engines in `tools/` and the front end's npm dependencies instead of
-  Python only. A binary or package that nothing documents is now a failure, not a silent ship.
-  Each native engine also carries its own licence text beside the binary (GPL-2.0-or-later and
-  AGPL-3.0 require the text to travel with it), the front-end notice table lists the full
-  production closure rather than the direct dependencies only, and the gate reports distinct
-  distribution records so its count no longer varies between runs on the same tree.
 
 ### Known open
 

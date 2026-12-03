@@ -1,12 +1,13 @@
 # TinkerQuarry Status Matrix
 
-**As of:** 2026-07-23
-**Product release:** **v1.5.1 is the current release**, superseding v1.4.0. v1.5.0 was published,
-failed its gate, and remains withdrawn to pre-release. v1.5.1 ships as an unsigned beta (like v1.4.0);
-code signing returns once the release-gate runner is stood up.
-**Engine:** KimCad 0.9.4
-**Current gate:** the v1.5.0 figures below are the historical record of THAT release's gate run.
-They are not a claim about this branch.
+**As of:** 2026-12-02
+**Product release:** **v1.5.2 is the current release**, superseding v1.5.1. v1.5.1 shipped as an
+unsigned beta on 2026-07-23; v1.5.2's installer is code-signed with Azure Trusted Signing. v1.5.0 was
+published, failed its gate, and remains withdrawn to pre-release.
+**Engine:** KimCad 0.9.5
+**Current gate:** the v1.5.2 evidence below is the local full release-gate run on the tagged commit.
+The GitHub Actions release gate could not run for this release because no self-hosted runner is
+registered; that gap is disclosed on the release page.
 
 ## Plain-English Truth
 
@@ -32,24 +33,24 @@ intended behavior.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| Full repo gate | Passed 2026-07-16 (v1.5.0 release gate) | `pnpm test:gate` exit 0 on the release tree |
-| GauntletGate v1.5.0 | **DO NOT ADVANCE** — 51 findings | 2 Blocker / 10 Critical / 18 Major / 19 Minor / 2 Nit. v1.5.0 was moved back to pre-release and v1.4.0 restored as the then-current release; the fixes shipped in v1.5.1, which is now the current release. The full punch list is a local review artifact and is deliberately not published here. |
-| UI unit coverage | Passed | full Jest suite green on the v1.5.1 release commit (see PR #33 CI — count not pinned here to avoid drift) |
-| Web unit coverage | Passed | full Jest suite green on the v1.5.1 release commit (see PR #33 CI) |
-| Engine coverage | Passed | 1796 pytest tests, 0 skipped, in the gate run |
-| Browser e2e | Passed | 7 Playwright tests (accessibility, manufacturing flow, workspace, mobile/tablet) |
-| Rust/Tauri tests | Passed | `pnpm test:rust` in gate |
-| Rust dependency audit | Passed with scoped upstream exception | `pnpm test:rust:audit` ignores only `RUSTSEC-2026-0194` and `RUSTSEC-2026-0195`, both from the currently latest `plist -> quick-xml` dependency path |
-| Native release build | Passed | `scripts\native-release.cmd` (VsDevCmd; unattended-safe) built the NSIS installer in-repo |
-| Tauri runtime smoke | Passed | `pnpm test:e2e:tauri` against a fresh isolated profile: engine health `0.9.4`, OpenSCAD + OrcaSlicer present |
-| Installed NSIS smoke | Passed | `pnpm test:e2e:tauri:installed`: installs the built setup.exe into a temp dir and drives the native build/slice/send workflow; engine health `0.9.4` |
+| Full repo gate | Passed 2026-12-02 (v1.5.2 release gate) | `pnpm test:release` exit 0 on the tagged v1.5.2 tree |
+| GauntletGate v1.5.0 | **DO NOT ADVANCE** — 51 findings | 2 Blocker / 10 Critical / 18 Major / 19 Minor / 2 Nit. v1.5.0 was moved back to pre-release and v1.4.0 restored as the then-current release; the fixes shipped in v1.5.1. The full punch list is a local review artifact and is deliberately not published here. |
+| UI unit coverage | Passed | full Jest suite green in the v1.5.2 local release gate |
+| Web unit coverage | Passed | full Jest suite green in the v1.5.2 local release gate |
+| Engine coverage | Passed | full engine pytest lane green, `--strict-no-skips`, in the v1.5.2 local release gate |
+| Browser e2e | Passed | Playwright lane green in the v1.5.2 local release gate |
+| Rust/Tauri tests | Passed | `pnpm test:rust` in the v1.5.2 gate |
+| Rust dependency audit | Passed with scoped exceptions | `pnpm test:rust:audit` ignores `RUSTSEC-2026-0194` and `RUSTSEC-2026-0195` (the upstream-unfixed `plist -> quick-xml` path) and `RUSTSEC-2026-0462` (`rmcp` Streamable HTTP client response buffering). The app enables only rmcp's server features (`server`, `transport-streamable-http-server`); no client transport feature is enabled directly or transitively, so the vulnerable client code is not compiled. The fix requires a major rmcp 3.x port, tracked separately. `url` 2.5.9 and `cookie` 0.18.3 are upgraded for their advisories rather than ignored. |
+| Native release build | Passed | `scripts\native-release.cmd` built `TinkerQuarry_1.5.2_x64-setup.exe` |
+| Tauri runtime smoke | Passed | `pnpm test:e2e:tauri` against a fresh isolated profile: engine health `0.9.5`, OpenSCAD + OrcaSlicer present |
+| Installed NSIS smoke | Passed | `pnpm test:e2e:tauri:installed`: installs the built setup.exe into a temp dir and drives the native build/slice/send workflow; engine health `0.9.5` |
 
 Each release's installer, its SHA-256 (`SHA256SUMS.txt`), and its release manifest live on that
 release's own page; the manifest pins the exact commit the artifacts were built from. Start from
 the [releases page](https://github.com/scottconverse/TinkerQuarry/releases).
 
 **Do not install v1.5.0.** It is published but was moved back to pre-release after failing its
-gate; **v1.5.1 is the current release**. This document previously linked v1.5.0 as the place to
+gate; **v1.5.2 is the current release**. This document previously linked v1.5.0 as the place to
 get the installer, which was a live instruction to download a build we had already withdrawn.
 
 ## Product Surfaces
@@ -78,8 +79,9 @@ get the installer, which was a live instruction to download a build we had alrea
 Known limits:
 
 - Windows is the supported beta package target.
-- The beta installer is signed (Azure Trusted Signing) as of v1.5.0; SmartScreen may still warn
-  while the certificate builds reputation.
+- The beta installer is code-signed with Azure Trusted Signing as of v1.5.2 (v1.5.1 shipped
+  unsigned); SmartScreen may still warn while the certificate builds reputation. Check the
+  signature with `signtool verify /pa /v <installer.exe>`.
 - Real hardware connector certification remains field-validation work beyond the mock connector.
 - Visual inspection is advisory and does not replace deterministic geometry checks.
 - STEP reverse-to-parametric import is not implemented yet; STEP is currently an export lane.
@@ -89,12 +91,12 @@ Known limits:
 
 | Surface | Version |
 | --- | ---: |
-| Product / desktop release | v1.5.1 (current release, supersedes v1.4.0) |
-| `package.json` | 1.5.1 |
-| `apps/ui/package.json` | 1.5.1 |
-| `apps/ui/src-tauri/tauri.conf.json` | 1.5.1 |
-| `apps/ui/src-tauri/Cargo.toml` | 1.5.1 |
-| KimCad engine | 0.9.4 |
+| Product / desktop release | v1.5.2 (current release, supersedes v1.5.1) |
+| `package.json` | 1.5.2 |
+| `apps/ui/package.json` | 1.5.2 |
+| `apps/ui/src-tauri/tauri.conf.json` | 1.5.2 |
+| `apps/ui/src-tauri/Cargo.toml` | 1.5.2 |
+| KimCad engine | 0.9.5 |
 | `apps/web` | 0.6.0 |
 | `packages/shared` | 0.4.0 |
 

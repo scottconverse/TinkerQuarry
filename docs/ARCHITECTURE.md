@@ -1,7 +1,7 @@
 # TinkerQuarry Architecture
 
 **Product:** TinkerQuarry v1.5.0 Windows beta
-**Engine:** KimCad 0.9.4
+**Engine:** KimCad 0.9.5
 **Last updated:** 2026-07-18
 
 TinkerQuarry is a desktop-first, local-first AI CAD system for functional 3D-printed parts. The

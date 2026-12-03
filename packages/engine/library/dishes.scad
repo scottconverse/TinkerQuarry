@@ -523,9 +523,8 @@ module ornament_cap(cap_d = 22, cap_h = 12, neck_d = 14, loop_od = 14, loop_t = 
         // vertical hang loop: an annulus (loop_od OD, loop_t wall thickness) extruded along
         // its own thickness loop_t then stood vertical with rotate([90,0,0]) so its ring plane
         // is the XZ plane. The loop center is placed so the ring TOP reaches exactly
-        // cap_h + loop_od; its bottom arc sits at cap_h, where the ring solid overlaps the cap
-        // crown and fuses without a z-fight gap (loop_od <= cap_d guarantees that overlap). The
-        // ring spans loop_od in X (<= cap_d) and loop_od in Z; thickness loop_t runs along Y.
+        // cap_h + loop_od and its bottom arc lands at cap_h. The ring spans loop_od in X
+        // (<= cap_d) and loop_od in Z; thickness loop_t runs along Y.
         loop_id = loop_od - 2 * loop_t;                          // inner bore of the ring
         translate([0, loop_t / 2, cap_h + loop_od / 2])
             rotate([90, 0, 0])
@@ -534,6 +533,13 @@ module ornament_cap(cap_d = 22, cap_h = 12, neck_d = 14, loop_od = 14, loop_t = 
                         circle(d = loop_od, $fn = fn);
                         circle(d = loop_id, $fn = fn);
                     }
+        // connector: the ring's bottom arc only TOUCHES the cap crown at one point, which is
+        // zero volume, so OpenSCAD (correctly) emitted the loop as a second, floating body.
+        // A small tab from inside the crown up into the ring's solid bottom gives a real
+        // volumetric overlap without changing the declared envelope (it stays inside both
+        // the cap diameter and the loop height).
+        translate([-loop_t / 2, 0, cap_h - 1])
+            cube([loop_t, loop_t, 1.5]);
     }
 }
 

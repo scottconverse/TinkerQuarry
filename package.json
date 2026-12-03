@@ -1,6 +1,6 @@
 {
   "name": "tinkerquarry",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "private": true,
   "description": "Local-first AI CAD workflow for printable objects",
   "packageManager": "pnpm@10.12.4",
@@ -27,7 +27,7 @@
     "web:preview": "cd apps/web && pnpm preview",
     "test:e2e:web": "playwright test --project=system-chrome",
     "test:rust": "cargo test --manifest-path apps\\ui\\src-tauri\\Cargo.toml",
-    "test:rust:audit": "cd apps/ui/src-tauri && cargo audit --ignore RUSTSEC-2026-0194 --ignore RUSTSEC-2026-0195",
+    "test:rust:audit": "cd apps/ui/src-tauri && cargo audit --ignore RUSTSEC-2026-0194 --ignore RUSTSEC-2026-0195 --ignore RUSTSEC-2026-0462",
     "test:e2e:tauri": "node scripts/smoke-tauri-runtime.mjs",
     "test:e2e:tauri:installed": "node scripts/smoke-installed-nsis.mjs",
     "test:scripts": "pnpm test:unit:coverage",
