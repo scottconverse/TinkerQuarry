@@ -78,8 +78,9 @@ get the installer, which was a live instruction to download a build we had alrea
 Known limits:
 
 - Windows is the supported beta package target.
-- The beta installer is signed (Azure Trusted Signing) as of v1.5.0; SmartScreen may still warn
-  while the certificate builds reputation.
+- The current release (v1.5.1) is an unsigned beta; code signing (Azure Trusted Signing) was
+  introduced in v1.5.0, but that build was withdrawn, and signing returns to the shipped line in a
+  later build.
 - Real hardware connector certification remains field-validation work beyond the mock connector.
 - Visual inspection is advisory and does not replace deterministic geometry checks.
 - STEP reverse-to-parametric import is not implemented yet; STEP is currently an export lane.
